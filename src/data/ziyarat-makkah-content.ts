@@ -237,7 +237,7 @@ export const TRUST_POINTS = [
 export const ZIYARAT_FAQS = [
     { question: 'How many ziyarat places are in Makkah?', answer: 'There are about 14 main sites. The Royal Commission has opened 27 historical sites to visitors in total.' },
     { question: 'Is ziyarat part of Umrah?', answer: 'No. It is optional and done after your Umrah.' },
-    { question: 'How long does a Makkah ziyarat tour take?', answer: '3 to 4 hours for the main sites, or 6 to 8 hours with the museums.' },
+    { question: 'How long does a ziyarat trip in Makkah take?', answer: '3 to 4 hours for the main sites, or 6 to 8 hours with the museums.' },
     { question: 'Can elderly pilgrims climb to the Cave of Hira?', answer: 'It is about 1,200 steep steps. Elderly pilgrims should visit the Hira Cultural District at the foot of the mountain instead.' },
     { question: 'Do I need a ticket or permit for ziyarat places?', answer: 'No permit is needed for open air sites. Only the Revelation Exhibition and the Holy Quran Museum charge a small entry fee.' },
     { question: 'Private or group tour for families?', answer: 'Private. You set the pace, stop for prayer and rest when your parents need it.' },

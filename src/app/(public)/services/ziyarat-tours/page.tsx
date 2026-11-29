@@ -22,7 +22,7 @@ const TITLE = 'Ziyarat Places in Makkah: 14 Sites, Map and Prices';
 const DESCRIPTION = 'Visit 14 ziyarat places in Makkah with true history, distance from the Haram and best timings. Private Makkah ziyarat tour with hotel pickup.';
 const HERO_IMAGE = '/images/routes/makkah-ziyarat-hero.png';
 
-const WHATSAPP = getWhatsAppLink('Salam Ahsas Cab, I would like to book a Makkah ziyarat tour. Hotel: , Date: , People: ');
+const WHATSAPP = getWhatsAppLink('Salam Ahsas Cab, I would like to book a ziyarat trip in Makkah. Hotel: , Date: , People: ');
 const ROUTE_MAP_URL =
     'https://www.google.com/maps/dir/?api=1&origin=Jannat+al+Mualla+Makkah&destination=Jabal+Thawr+Makkah' +
     '&waypoints=Jabal+al+Nour+Makkah%7CMina+Makkah%7CMuzdalifah+Makkah%7CJabal+al+Rahmah+Arafat&travelmode=driving';
@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
         title: TITLE,
         description: DESCRIPTION,
         keywords: [
-            'ziyarat places in Makkah', 'Makkah ziyarat tour', 'ziyarat in Makkah', 'Makkah ziyarat tour price',
+            'ziyarat places in Makkah', 'ziyarat in Makkah', 'ziyarat tour price Makkah',
             'Cave of Hira', 'Jabal Thawr', 'Hira Cultural District', 'مزارات مكة المكرمة', 'زيارة جبل النور',
         ],
         canonicalUrl: PATH,
@@ -238,7 +238,7 @@ export default function ZiyaratToursPage() {
                 />
                 <p className="mb-4 font-semibold text-secondary">Choose the tour that fits your group:</p>
                 <DataTable
-                    caption="Makkah ziyarat tours by group size"
+                    caption="Ziyarat tours in Makkah by group size"
                     stickyFirstColumn
                     headers={['Tour', 'Best for', 'Vehicle', 'Time', 'Price']}
                     rows={TOURS.map((t) => [
@@ -253,7 +253,7 @@ export default function ZiyaratToursPage() {
                     <SubHeading>Easy or comfortable?</SubHeading>
                     <p className="leading-relaxed text-slate-700">
                         Easy tours ziyarat Makkah drivers run are quick drive-past trips, good if you are short on time.
-                        Comfortable Makkah ziyarat tours add longer stops, cold water, a guide who explains each site, and time for
+                        Comfortable tours add longer stops, cold water, a guide who explains each site, and time for
                         the Hira Cultural District. Families with parents almost always pick comfort.
                     </p>
                 </div>
@@ -261,7 +261,7 @@ export default function ZiyaratToursPage() {
                     Ready to pick a tour? Send your hotel name, date and group size on WhatsApp ({BUSINESS_PHONE.display}) and get
                     one fixed price before you travel. See full details on our{' '}
                     <Link href="/routes/makkah-ziyarat-taxi" className="font-semibold text-gold underline underline-offset-4">
-                        Makkah ziyarat tour price page
+                        full ziyarat price page
                     </Link>
                     .
                 </CtaBox>
@@ -272,7 +272,7 @@ export default function ZiyaratToursPage() {
                 <div className="grid items-center gap-10 lg:grid-cols-2">
                     <div>
                         <SectionHeading
-                            title="What Happens on Your Makkah Ziyarat Tour Day"
+                            title="What Happens on Your Ziyarat Day in Makkah"
                             intro="Your day runs on one simple plan, so your parents never wait in the sun."
                         />
                         <ol className="relative space-y-6 border-l-2 border-primary/40 pl-6">
@@ -293,7 +293,7 @@ export default function ZiyaratToursPage() {
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] shadow-lg">
                         <Image
                             src="/images/fleet/staria.png"
-                            alt="Hyundai Staria family van used for Makkah ziyarat tours"
+                            alt="Hyundai Staria family van used for ziyarat trips in Makkah"
                             fill
                             sizes="(max-width: 1024px) 100vw, 50vw"
                             className="object-cover"
@@ -350,7 +350,7 @@ export default function ZiyaratToursPage() {
                     ))}
                 </div>
 
-                <CtaBox button="Book your Makkah ziyarat tour">
+                <CtaBox button="Book your ziyarat trip">
                     Want all 14 sites in one easy morning? Our guide plans the order around traffic and prayer times.
                 </CtaBox>
             </Section>
@@ -397,7 +397,7 @@ export default function ZiyaratToursPage() {
             {/* Route */}
             <Section id="route" tone="muted">
                 <SectionHeading
-                    title="Best Makkah Ziyarat Tour Route: 3 Hour and Full Day Plans"
+                    title="Best Ziyarat Route in Makkah: 3 Hour and Full Day Plans"
                     intro="The best route starts north and loops east, so you never drive back over the same road."
                 />
                 <div className="grid gap-5 lg:grid-cols-2">
@@ -443,7 +443,7 @@ export default function ZiyaratToursPage() {
             {/* Prices */}
             <Section id="prices">
                 <SectionHeading
-                    title="Makkah Ziyarat Tour Packages and Prices 2026"
+                    title="Ziyarat Packages and Prices in Makkah 2026"
                     intro={`Our Makkah ziyarat tour packages start from SAR ${ZIYARAT_PRICE_FROM} for a private car, with one fixed price for the whole vehicle, not per person.`}
                 />
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -460,7 +460,7 @@ export default function ZiyaratToursPage() {
                 </p>
                 <div className="mt-10 grid gap-5 md:grid-cols-2">
                     <Card>
-                        <SubHeading>Makkah ziyarat tour price: what changes the cost</SubHeading>
+                        <SubHeading>What changes the ziyarat price</SubHeading>
                         <CheckList items={PRICE_FACTORS} />
                     </Card>
                     <Card>
@@ -481,8 +481,8 @@ export default function ZiyaratToursPage() {
             {/* Transport and guide */}
             <Section id="transport" tone="muted">
                 <SectionHeading
-                    title="Makkah Ziyarat Tour Transportation Services and Guide"
-                    intro="Our Makkah ziyarat tour transportation services use licensed cars and vans driven by drivers who know every site road, from Kudai to Al Shara'i."
+                    title="Ziyarat Transport Services and Guide in Makkah"
+                    intro="Our ziyarat transport in Makkah uses licensed cars and vans driven by drivers who know every site road, from Kudai to Al Shara'i."
                 />
                 <div className="grid gap-5 lg:grid-cols-3">
                     <Card className="lg:col-span-1">
@@ -496,7 +496,7 @@ export default function ZiyaratToursPage() {
                         </ul>
                     </Card>
                     <Card>
-                        <SubHeading>Makkah ziyarat tour guide</SubHeading>
+                        <SubHeading>Your ziyarat guide</SubHeading>
                         <p className="leading-relaxed text-slate-700">
                             Your guide tells the story at each stop in Urdu, English or Arabic. He also marks which stories are
                             authentic and which are popular tales.
@@ -614,7 +614,7 @@ export default function ZiyaratToursPage() {
                 <SectionHeading
                     dark
                     center
-                    title="Book Your Makkah Ziyarat Tour Today"
+                    title="Book Your Ziyarat Trip in Makkah Today"
                     intro="Tell us three things on WhatsApp: your hotel, your date and how many people. We send one fixed price, your driver's details and a 6:30 AM pickup time."
                 />
                 <div className="flex flex-col justify-center gap-3 sm:flex-row">
