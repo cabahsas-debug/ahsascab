@@ -8,9 +8,14 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import GlassCard from '@/components/ui/GlassCard';
 import ContactGrid from '@/components/contact/ContactGrid';
 import { constructMetadata } from '@/lib/metadata';
-import { getSettings } from '@/lib/settings-storage';
 import { businessSchemaId } from '@/lib/schema-server';
-import { BUSINESS_ADDRESS_LINE, BUSINESS_MAP_URL, BUSINESS_PHONE } from '@/lib/contact';
+import Link from 'next/link';
+import { BUSINESS_ADDRESS_LINE, BUSINESS_EMAIL, BUSINESS_MAP_URL, BUSINESS_PHONE } from '@/lib/contact';
+import { getWhatsAppLink } from '@/lib/whatsapp';
+import { CheckList, DataTable, Section, SectionHeading } from '@/components/home/sections/ui';
+import { BusinessDetails, FaqList, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
+import { GOOGLE_RATING } from '@/data/home-content';
+import { CONTACT_FAQS, CONTACT_HOURS, POPULAR_ROUTES, QUOTE_CHECKLIST } from '@/data/about-content';
 
 export async function generateMetadata() {
     return constructMetadata({
@@ -29,25 +34,29 @@ export async function generateMetadata() {
 }
 
 export default async function ContactPage() {
-    const settings = await getSettings();
-
     const phone1 = BUSINESS_PHONE.display;
-    const email = settings?.contact.email || 'info@ahsascab.com';
+    const email = BUSINESS_EMAIL;
     const address = BUSINESS_ADDRESS_LINE;
+    const whatsapp = getWhatsAppLink('Salam Ahsas Cab, I would like a fixed price. Pickup: , Drop off: , Date: , People: ');
 
     const baseUrl = getBaseUrl();
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": "ContactPage",
-        "@id": `${baseUrl}/contact#webpage`,
-        "url": `${baseUrl}/contact`,
-        "name": "Contact Ahsas Cab",
-        "about": { "@id": businessSchemaId(baseUrl) },
-        "mainEntity": { "@id": businessSchemaId(baseUrl) }
+        "@graph": [
+            {
+                "@type": "ContactPage",
+                "@id": `${baseUrl}/contact#webpage`,
+                "url": `${baseUrl}/contact`,
+                "name": "Contact Ahsas Cab",
+                "about": { "@id": businessSchemaId(baseUrl) },
+                "mainEntity": { "@id": businessSchemaId(baseUrl) }
+            },
+            faqPageSchema(CONTACT_FAQS, `${baseUrl}/contact#faq`)
+        ]
     };
 
     return (
-        <div className="bg-slate-50 min-h-screen pb-20">
+        <main className="bg-slate-50 min-h-screen font-sans">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -67,7 +76,7 @@ export default async function ContactPage() {
                             { icon: Clock, text: "24/7 Service", sub: "خدمة على مدار الساعة" },
                             { icon: ShieldCheck, text: "Licensed & Safe", sub: "مرخص ومؤمن" },
                             { icon: Globe, text: "Multilingual", sub: "دعم متعدد اللغات" },
-                            { icon: Star, text: "Top Rated", sub: "أعلى تقييم" }
+                            { icon: Star, text: `Rated ${GOOGLE_RATING.score} on Google`, sub: "أعلى تقييم" }
                         ].map((item, idx) => (
                             <div key={idx} className="bg-white p-4 rounded-xl shadow-lg border border-slate-100 text-center transform hover:-translate-y-1 transition-transform duration-300">
                                 <div className="w-10 h-10 mx-auto mb-2 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
@@ -134,7 +143,56 @@ export default async function ContactPage() {
                     </div>
                 </div>
             </div>
-        </div >
+
+            {/* Fast quote */}
+            <Section tone="muted" className="mt-6">
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <SectionHeading
+                            eyebrow="Fast quote"
+                            title="Get a Fixed Price in One Message"
+                            intro="Send these details on WhatsApp and we reply with one fixed price for the whole car, usually within 5 minutes."
+                        />
+                        <CheckList items={QUOTE_CHECKLIST} />
+                        <WhatsAppButton href={whatsapp} className="mt-6">Get my price on WhatsApp</WhatsAppButton>
+                    </div>
+                    <div>
+                        <SectionHeading eyebrow="Popular routes" title="Fixed Fares People Ask About Most" />
+                        <ul className="divide-y divide-slate-200 rounded-[15px] border border-slate-200 bg-white">
+                            {POPULAR_ROUTES.map((r) => (
+                                <li key={r.href}>
+                                    <Link href={r.href} className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-slate-50">
+                                        <span className="font-medium text-secondary">{r.label}</span>
+                                        <span className="whitespace-nowrap text-sm font-bold text-amber-700">from SAR {r.price}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-3 text-sm text-slate-500">Camry prices per car. Larger vehicles cost more.</p>
+                    </div>
+                </div>
+            </Section>
+
+            {/* Hours */}
+            <Section>
+                <SectionHeading eyebrow="Hours" title="When You Can Reach Us" />
+                <DataTable caption="Ahsas Cab contact hours" headers={['Channel', 'Hours', 'Details']} rows={CONTACT_HOURS} stickyFirstColumn />
+            </Section>
+
+            {/* Business details */}
+            <Section tone="muted">
+                <SectionHeading eyebrow="Business details" title="Our Office in Makkah" />
+                <div className="max-w-3xl">
+                    <BusinessDetails />
+                </div>
+            </Section>
+
+            {/* FAQ */}
+            <Section id="faq">
+                <SectionHeading center title="Questions Before You Contact Us" />
+                <FaqList items={CONTACT_FAQS} />
+            </Section>
+        </main>
     );
 }
 

@@ -60,6 +60,7 @@ export default function ContactForm() {
                         type="text"
                         id="name"
                         name="name"
+                        maxLength={100}
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-12 pr-4 py-4 focus:ring-4 focus:ring-secondary/10 focus:border-secondary outline-none transition-all placeholder:text-slate-400 text-navy font-medium"
                         placeholder="e.g. Abdullah Ahmed"
                         required
@@ -78,6 +79,7 @@ export default function ContactForm() {
                         type="email"
                         id="email"
                         name="email"
+                        maxLength={254}
                         className={`w-full bg-slate-50 border rounded-xl pl-12 pr-4 py-4 outline-none transition-all placeholder:text-slate-400 text-navy font-medium ${emailError ? 'border-red-500 focus:ring-red-500/50' : 'border-slate-200 focus:ring-4 focus:ring-secondary/10 focus:border-secondary'}`}
                         placeholder="your@email.com"
                         required
@@ -97,6 +99,7 @@ export default function ContactForm() {
                     <textarea
                         id="message"
                         name="message"
+                        maxLength={2000}
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-12 pr-4 py-4 h-32 resize-none focus:ring-4 focus:ring-secondary/10 focus:border-secondary outline-none transition-all placeholder:text-slate-400 text-navy font-medium"
                         placeholder="How can we help you? (كيف يمكننا مساعدتك؟)"
                         required

@@ -1,6 +1,7 @@
 // Shared building blocks for long-form service pages (ziyarat, airport transfers).
-import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
-import { BUSINESS_PHONE } from '@/lib/contact';
+import { ChevronDown, MessageCircle, Phone, Star } from 'lucide-react';
+import { BUSINESS_ADDRESS, BUSINESS_ADDRESS_LINE, BUSINESS_EMAIL, BUSINESS_MAP_URL, BUSINESS_PHONE, BUSINESS_SOCIAL } from '@/lib/contact';
+import { REVIEWS } from '@/data/home-content';
 import { cn } from '@/lib/utils';
 
 export interface FaqItem {
@@ -108,4 +109,58 @@ export function faqPageSchema(items: FaqItem[], id: string) {
             acceptedAnswer: { '@type': 'Answer', text: f.answer },
         })),
     };
+}
+
+/** Real Google reviews from the homepage data. */
+export function ReviewCards() {
+    return (
+        <div className="grid gap-5 md:grid-cols-3">
+            {REVIEWS.map((r) => (
+                <div key={r.author} className="rounded-[15px] border border-slate-200 bg-white p-6 md:p-7 shadow-sm">
+                    <div className="mb-3 flex gap-0.5 text-amber-500" aria-label="5 stars">
+                        {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" aria-hidden />)}
+                    </div>
+                    <blockquote className="leading-relaxed text-slate-700">&ldquo;{r.quote}&rdquo;</blockquote>
+                    <p className="mt-3 text-sm font-semibold text-secondary">{r.author}, {r.year}</p>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+/** Name, address, phone and hours, the same everywhere they appear. */
+export function BusinessDetails() {
+    const rows: { label: string; value: React.ReactNode }[] = [
+        { label: 'Business name', value: <>Ahsas Cab <span lang="ar" dir="rtl">(احساس الرحلات)</span></> },
+        {
+            label: 'Office',
+            value: (
+                <a href={BUSINESS_MAP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-amber-700 hover:underline underline-offset-4">
+                    {BUSINESS_ADDRESS_LINE} (Plus code {BUSINESS_ADDRESS.plusCode})
+                </a>
+            ),
+        },
+        { label: 'Phone and WhatsApp', value: <a href={BUSINESS_PHONE.href} className="hover:text-amber-700 hover:underline underline-offset-4">{BUSINESS_PHONE.display}</a> },
+        { label: 'Email', value: <a href={`mailto:${BUSINESS_EMAIL}`} className="hover:text-amber-700 hover:underline underline-offset-4">{BUSINESS_EMAIL}</a> },
+        { label: 'Office hours', value: 'Daily, 9 AM to 10 PM (bookings 24/7 on WhatsApp)' },
+        {
+            label: 'Follow us',
+            value: (
+                <span className="flex flex-wrap gap-3">
+                    <a href={BUSINESS_SOCIAL.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-amber-700 hover:underline underline-offset-4">Facebook</a>
+                    <a href={BUSINESS_SOCIAL.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-amber-700 hover:underline underline-offset-4">YouTube</a>
+                </span>
+            ),
+        },
+    ];
+    return (
+        <dl className="divide-y divide-slate-200 rounded-[15px] border border-slate-200 bg-white px-5 md:px-6">
+            {rows.map((r) => (
+                <div key={r.label} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-4">
+                    <dt className="text-sm font-semibold text-slate-500">{r.label}</dt>
+                    <dd className="text-slate-800">{r.value}</dd>
+                </div>
+            ))}
+        </dl>
+    );
 }

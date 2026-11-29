@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin, Star } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { constructMetadata } from '@/lib/metadata';
 import { getBaseUrl } from '@/lib/url-utils';
 import { businessSchemaId } from '@/lib/schema-server';
@@ -10,8 +10,8 @@ import { getWhatsAppLink } from '@/lib/whatsapp';
 import Hero from '@/components/common/Hero';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
-import { CallButton, CtaBox, FaqList, NumberedList, PageToc, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
-import { DRIVERS, GOOGLE_RATING, REVIEWS } from '@/data/home-content';
+import { CallButton, CtaBox, FaqList, NumberedList, PageToc, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
+import { DRIVERS, GOOGLE_RATING } from '@/data/home-content';
 import {
     AIRPORT_FAQS, AIRPORT_WORDS, COMPARISON, INCLUDED, JEDDAH_AREAS, LUGGAGE_ROWS, MAKKAH_AREAS, ON_YOUR_TERMS, OUR_SERVICES,
     PRICE_FROM_JEDDAH, PRICE_HIGH, PRICE_ROWS, PRICE_VEHICLES, QUICK_FACTS, STEPS, TERMINALS, UMRAH_TIPS,
@@ -443,17 +443,7 @@ export default function AirportTransfersPage() {
                     title="What Our Passengers Say"
                     intro={`Rated ${GOOGLE_RATING.score} out of 5 from ${GOOGLE_RATING.count} Google reviews.`}
                 />
-                <div className="grid gap-5 md:grid-cols-3">
-                    {REVIEWS.map((r) => (
-                        <Card key={r.author}>
-                            <div className="mb-3 flex gap-0.5 text-amber-500" aria-label="5 stars">
-                                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" aria-hidden />)}
-                            </div>
-                            <blockquote className="leading-relaxed text-slate-700">&ldquo;{r.quote}&rdquo;</blockquote>
-                            <p className="mt-3 text-sm font-semibold text-secondary">{r.author}, {r.year}</p>
-                        </Card>
-                    ))}
-                </div>
+                <ReviewCards />
             </Section>
 
             {/* FAQ */}

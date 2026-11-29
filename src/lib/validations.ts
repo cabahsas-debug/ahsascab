@@ -45,9 +45,10 @@ export const VehicleSchema = z.object({
 });
 
 export const ContactSchema = z.object({
-    name: z.string().min(2, 'Name must be at least 2 characters'),
-    email: z.string().email('Invalid email address'),
-    message: z.string().min(10, 'Message must be at least 10 characters'),
+    name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100, 'Name is too long')
+        .regex(/^[^\r\n<>]+$/, 'Name contains invalid characters'),
+    email: z.string().trim().max(254, 'Email is too long').email('Invalid email address'),
+    message: z.string().trim().min(10, 'Message must be at least 10 characters').max(2000, 'Message is too long'),
 });
 
 export const PricingSchema = z.object({

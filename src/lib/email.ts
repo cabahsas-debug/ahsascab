@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { escapeHtml, escapeHtmlMultiline } from './html';
 
 // Create a transporter using environment variables
 const transporter = nodemailer.createTransport({
@@ -131,12 +132,12 @@ export const getContactFeedbackTemplate = ({ name, message }: ContactFeedbackDat
     return `
     <div style="font-family: Arial, sans-serif; color: #333;">
         <h1 style="color: #d4af37;">Thank you for contacting us</h1>
-        <p>Dear ${name},</p>
+        <p>Dear ${escapeHtml(name)},</p>
         <p>We have received your message and will get back to you as soon as possible.</p>
         
         <div style="background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin: 20px 0;">
             <h3>Your Message:</h3>
-            <p>${message}</p>
+            <p>${escapeHtmlMultiline(message)}</p>
         </div>
 
         <p>Best Regards,<br/>Ahsas Cab Team</p>

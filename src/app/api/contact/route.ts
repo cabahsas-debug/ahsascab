@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sendEmail, getContactFeedbackTemplate } from '@/lib/email';
 import { ContactSchema } from '@/lib/validations';
+import { escapeHtml, escapeHtmlMultiline } from '@/lib/html';
 
 export async function POST(request: Request) {
     try {
@@ -10,7 +11,7 @@ export async function POST(request: Request) {
         const validation = ContactSchema.safeParse(body);
         if (!validation.success) {
             return NextResponse.json(
-                { success: false, message: 'Invalid contact data', errors: validation.error.format() },
+                { success: false, message: 'Invalid contact data' },
                 { status: 400 }
             );
         }
@@ -31,10 +32,10 @@ export async function POST(request: Request) {
                 subject: `New Contact Form Submission from ${name}`,
                 html: `
                     <h1>New Message</h1>
-                    <p><strong>Name:</strong> ${name}</p>
-                    <p><strong>Email:</strong> ${email}</p>
+                    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+                    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
                     <p><strong>Message:</strong></p>
-                    <p>${message}</p>
+                    <p>${escapeHtmlMultiline(message)}</p>
                 `,
             });
         }
