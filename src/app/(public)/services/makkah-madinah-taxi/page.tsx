@@ -9,6 +9,16 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MapPin, Clock } from 'lucide-react';
 import RouteVisual from '@/components/services/RouteVisual';
 import FAQSection from '@/components/services/FAQSection';
+import { constructMetadata } from '@/lib/metadata';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return constructMetadata({
+        title: 'VIP Makkah to Madinah Taxi Services | Ahsas Cab',
+        description: 'Private Makkah to Madinah taxi in a GMC Yukon, Hyundai Staria or Camry. About 4.5 to 5 hours hotel to hotel, fixed fare, Miqat stop on request.',
+        canonicalUrl: '/services/makkah-madinah-taxi',
+        image: '/images/routes/makkah-madinah-route-hero.png',
+    });
+}
 
 
 const jsonLd = {
