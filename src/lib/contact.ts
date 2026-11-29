@@ -13,6 +13,11 @@ export const BUSINESS_EMAIL = 'cabahsas@gmail.com';
 
 /** Google Business Profile / Maps link for the office. */
 export const BUSINESS_MAP_URL = 'https://share.google/qbv6jLPNMZduXqVJp';
+/** Official social profiles (used in the footer and in schema sameAs). */
+export const BUSINESS_SOCIAL = {
+    facebook: 'https://www.facebook.com/profile.php?id=61589191034505',
+    youtube: 'https://www.youtube.com/channel/UC_Y6Xgg9T9ccQY5LyPVTH5w',
+} as const;
 
 export const BUSINESS_ADDRESS = {
     street: 'Ibn Abi Al Mukhtar, Al Jamiah',

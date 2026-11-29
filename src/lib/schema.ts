@@ -1,5 +1,5 @@
 import { getBaseUrl } from './url-utils';
-import { BUSINESS_PHONE } from './contact';
+import { BUSINESS_PHONE, BUSINESS_SOCIAL } from './contact';
 import { getRouteImage } from './route-images';
 
 export type SchemaType = 'LocalBusiness' | 'Product' | 'BreadcrumbList' | 'FAQPage' | 'Service';
@@ -17,11 +17,7 @@ export const ORGANIZATION_SCHEMA = {
         "areaServed": "SA",
         "availableLanguage": ["en", "ar", "ur"]
     },
-    "sameAs": [
-        "https://www.facebook.com/ahsascab",
-        "https://www.instagram.com/ahsascab",
-        "https://twitter.com/ahsascab"
-    ]
+    "sameAs": Object.values(BUSINESS_SOCIAL)
 };
 
 export function generateProductSchema(route: {
