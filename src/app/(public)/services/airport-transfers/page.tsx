@@ -258,7 +258,7 @@ export default function AirportTransfersPage() {
             <Section id="prices">
                 <SectionHeading
                     title="Fixed Prices and Routes from Jeddah Airport 2026"
-                    intro="Our airport transfers Jeddah prices are per vehicle, not per person, and include the driver, fuel and airport parking. For comparison, airport taxis to Makkah usually charge SAR 150 to 250 on the meter."
+                    intro="Our prices from Jeddah airport are per vehicle, not per person, and include the driver, fuel and airport parking. For comparison, airport taxis to Makkah usually charge SAR 150 to 250 on the meter."
                 />
                 <DataTable
                     caption="Fixed transfer prices from Jeddah airport by vehicle"
