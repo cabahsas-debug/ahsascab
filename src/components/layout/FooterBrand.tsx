@@ -1,8 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Facebook, Instagram, Twitter, Linkedin, MapPin, Phone } from 'lucide-react';
-import { BUSINESS_ADDRESS_LINE, BUSINESS_MAP_URL, BUSINESS_PHONE } from '@/lib/contact';
+import { Facebook, Instagram, Twitter, Linkedin, MapPin, Phone, Youtube } from 'lucide-react';
+import { BUSINESS_ADDRESS_LINE, BUSINESS_MAP_URL, BUSINESS_PHONE, BUSINESS_SOCIAL } from '@/lib/contact';
 import { Settings } from '@/lib/validations';
 
 interface FooterBrandProps {
@@ -74,7 +74,8 @@ export default function FooterBrand({ general, contact }: FooterBrandProps) {
 
                 <div className="flex gap-4">
                     {[
-                        { icon: Facebook, href: contact.social?.facebook, label: "Facebook" },
+                        { icon: Facebook, href: BUSINESS_SOCIAL.facebook, label: "Facebook" },
+                        { icon: Youtube, href: BUSINESS_SOCIAL.youtube, label: "YouTube" },
                         { icon: Instagram, href: contact.social?.instagram, label: "Instagram" },
                         { icon: Twitter, href: contact.social?.twitter, label: "Twitter" },
                         { icon: Linkedin, href: contact.social?.linkedin, label: "LinkedIn" }

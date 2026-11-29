@@ -1,6 +1,6 @@
 import { getSettings } from "./settings-storage";
 import { getBaseUrl } from "./url-utils";
-import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_MAP_URL, BUSINESS_PHONE } from "./contact";
+import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_MAP_URL, BUSINESS_PHONE, BUSINESS_SOCIAL } from "./contact";
 
 /** Stable @id so page-level schema (WebPage, ContactPage, Service) can reference the business. */
 export const businessSchemaId = (baseUrl: string) => `${baseUrl}/#business`;
@@ -65,8 +65,7 @@ export async function generateLocalBusinessSchema() {
         "areaServed": SERVED_CITIES.map((name) => ({ "@type": "City", "name": name })),
         "sameAs": [
             BUSINESS_MAP_URL,
-            "https://www.facebook.com/ahsascab",
-            "https://www.instagram.com/ahsascab"
+            ...Object.values(BUSINESS_SOCIAL)
         ]
     };
 }
