@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronDown, Clock, MapPin, MessageCircle, Phone, X } from 'lucide-react';
+import { Clock, MapPin, X } from 'lucide-react';
 import { constructMetadata } from '@/lib/metadata';
 import { getBaseUrl } from '@/lib/url-utils';
 import { businessSchemaId } from '@/lib/schema-server';
@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import Hero from '@/components/common/Hero';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
+import { CallButton, CtaBox as BaseCtaBox, FaqList, NumberedList, PageToc, WhatsAppButton as BaseWhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import {
     BOOKING_STEPS, ETIQUETTE, INCLUDED, LOCAL_NAMES, NEARBY, PICKUP_AREAS, PRICE_FACTORS, QUICK_FACTS, ROUTE_3H,
     SITE_DETAILS, SITES_TABLE, TOUR_DAY, TOURS, TRUST_POINTS, VEHICLES, WHEN_TO_GO, ZIYARAT_FAQS, ZIYARAT_PRICE_FROM,
@@ -91,15 +92,7 @@ function schema() {
                     availability: 'https://schema.org/InStock',
                 },
             },
-            {
-                '@type': 'FAQPage',
-                '@id': `${baseUrl}${PATH}#faq`,
-                mainEntity: ZIYARAT_FAQS.map((f) => ({
-                    '@type': 'Question',
-                    name: f.question,
-                    acceptedAnswer: { '@type': 'Answer', text: f.answer },
-                })),
-            },
+            faqPageSchema(ZIYARAT_FAQS, `${baseUrl}${PATH}#faq`),
         ],
     };
 }
@@ -118,41 +111,12 @@ function SourceBadge({ label }: { label: SourceLabel }) {
     );
 }
 
-function WhatsAppButton({ children, className }: { children: React.ReactNode; className?: string }) {
-    return (
-        <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-                'inline-flex items-center justify-center gap-2 rounded-[15px] bg-primary px-6 py-3.5 font-bold text-secondary hover:brightness-110 transition',
-                className
-            )}
-        >
-            <MessageCircle className="h-5 w-5" aria-hidden />
-            {children}
-        </a>
-    );
-}
+const WhatsAppButton = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+    <BaseWhatsAppButton href={WHATSAPP} className={className}>{children}</BaseWhatsAppButton>
+);
 
-function CtaBox({ children, button }: { children: React.ReactNode; button: string }) {
-    return (
-        <div className="mt-10 flex flex-col gap-4 rounded-[15px] bg-secondary p-6 text-slate-200 md:flex-row md:items-center md:justify-between md:p-8">
-            <p className="max-w-2xl leading-relaxed">{children}</p>
-            <WhatsAppButton className="shrink-0">{button}</WhatsAppButton>
-        </div>
-    );
-}
-
-const NumberedList = ({ items }: { items: React.ReactNode[] }) => (
-    <ol className="space-y-3">
-        {items.map((item, i) => (
-            <li key={i} className="flex gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white">{i + 1}</span>
-                <span className="pt-0.5 leading-relaxed text-slate-700">{item}</span>
-            </li>
-        ))}
-    </ol>
+const CtaBox = ({ children, button }: { children: React.ReactNode; button: string }) => (
+    <BaseCtaBox href={WHATSAPP} button={button}>{children}</BaseCtaBox>
 );
 
 export default function ZiyaratToursPage() {
@@ -180,20 +144,7 @@ export default function ZiyaratToursPage() {
                 alt="Jabal al Nour mountain with the Cave of Hira above a road in Makkah"
             />
 
-            {/* On this page */}
-            <nav aria-label="On this page" className="border-b border-slate-200 bg-white">
-                <div className="container mx-auto max-w-6xl px-4">
-                    <ul className="flex gap-2 overflow-x-auto py-3 text-sm [scrollbar-width:none]">
-                        {TOC.map((t) => (
-                            <li key={t.id} className="shrink-0">
-                                <a href={`#${t.id}`} className="inline-block rounded-full border border-slate-200 px-3.5 py-1.5 font-medium text-slate-700 hover:border-primary hover:text-secondary">
-                                    {t.label}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </nav>
+            <PageToc items={TOC} />
 
             {/* What are ziyarat places */}
             <Section id="what-are">
@@ -530,13 +481,7 @@ export default function ZiyaratToursPage() {
                         <p className="font-playfair text-2xl font-bold text-white">Send your hotel, date and group size</p>
                         <p className="text-slate-300">We reply with one fixed price, your driver&apos;s details and a pickup time.</p>
                         <WhatsAppButton>WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
-                        <a
-                            href={BUSINESS_PHONE.href}
-                            className="inline-flex items-center justify-center gap-2 rounded-[15px] border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10 transition-colors"
-                        >
-                            <Phone className="h-5 w-5" aria-hidden />
-                            Call {BUSINESS_PHONE.display}
-                        </a>
+                        <CallButton />
                     </div>
                 </div>
             </Section>
@@ -596,17 +541,7 @@ export default function ZiyaratToursPage() {
             {/* FAQ */}
             <Section id="faq" tone="muted">
                 <SectionHeading center title="Frequently Asked Questions About Makkah Ziyarat" />
-                <div className="mx-auto max-w-3xl divide-y divide-slate-200 rounded-[15px] border border-slate-200 bg-white">
-                    {ZIYARAT_FAQS.map((f) => (
-                        <details key={f.question} className="group px-5 md:px-6">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-bold text-secondary [&::-webkit-details-marker]:hidden">
-                                <h3 className="text-base md:text-lg">{f.question}</h3>
-                                <ChevronDown className="h-5 w-5 shrink-0 text-amber-600 transition-transform group-open:rotate-180" aria-hidden />
-                            </summary>
-                            <p className="pb-5 leading-relaxed text-slate-700">{f.answer}</p>
-                        </details>
-                    ))}
-                </div>
+                <FaqList items={ZIYARAT_FAQS} />
             </Section>
 
             {/* Final CTA */}
@@ -619,13 +554,7 @@ export default function ZiyaratToursPage() {
                 />
                 <div className="flex flex-col justify-center gap-3 sm:flex-row">
                     <WhatsAppButton className="px-8 py-4 text-lg">WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
-                    <a
-                        href={BUSINESS_PHONE.href}
-                        className="inline-flex items-center justify-center gap-2 rounded-[15px] border border-white/30 px-8 py-4 text-lg font-bold text-white hover:bg-white/10 transition-colors"
-                    >
-                        <Phone className="h-5 w-5" aria-hidden />
-                        Call {BUSINESS_PHONE.display}
-                    </a>
+                    <CallButton className="px-8 py-4 text-lg" />
                 </div>
             </Section>
         </main>
