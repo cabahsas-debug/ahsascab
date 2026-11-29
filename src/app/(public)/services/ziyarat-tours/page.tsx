@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
         title: TITLE,
         description: DESCRIPTION,
         keywords: [
-            'ziyarat places in Makkah', 'ziyarat in Makkah', 'ziyarat tour price Makkah',
+            'ziyarat in Makkah', 'ziyarat tour price Makkah',
             'Cave of Hira', 'Jabal Thawr', 'Hira Cultural District', 'مزارات مكة المكرمة', 'زيارة جبل النور',
         ],
         canonicalUrl: PATH,
@@ -199,7 +199,7 @@ export default function ZiyaratToursPage() {
             <Section id="what-are">
                 <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
                     <div>
-                        <SectionHeading title="What Are Ziyarat Places in Makkah?" />
+                        <SectionHeading title="What Are the Ziyarat Sites of Makkah?" />
                         <div className="space-y-4 text-base md:text-lg leading-relaxed text-slate-700">
                             <p>
                                 Ziyarat places in Makkah are the sites tied to the life of the Prophet ﷺ, his family and the first
@@ -308,7 +308,7 @@ export default function ZiyaratToursPage() {
                     title="14 Ziyarat Places to Visit in Makkah"
                     intro={
                         <>
-                            Here are the 14 ziyarat places to visit in Makkah, with the distance from Masjid al Haram and how hard
+                            Here are the 14 ziyarat places in Makkah worth a visit, with the distance from Masjid al Haram and how hard
                             each one is. Each story carries a label:{' '}
                             <span className="inline-flex flex-wrap gap-1.5 align-middle">
                                 <SourceBadge label="Authentic" /> (Quran or Sahih hadith), <SourceBadge label="Historical report" />, or{' '}
@@ -318,7 +318,7 @@ export default function ZiyaratToursPage() {
                     }
                 />
                 <DataTable
-                    caption="14 ziyarat places in Makkah with distance, time and effort"
+                    caption="14 Makkah ziyarat sites with distance, time and effort"
                     stickyFirstColumn
                     headers={['Site', 'Distance from Haram', 'Time there', 'Effort']}
                     rows={SITES_TABLE}
@@ -595,7 +595,7 @@ export default function ZiyaratToursPage() {
 
             {/* FAQ */}
             <Section id="faq" tone="muted">
-                <SectionHeading center title="FAQs About Ziyarat Places in Makkah" />
+                <SectionHeading center title="Frequently Asked Questions About Makkah Ziyarat" />
                 <div className="mx-auto max-w-3xl divide-y divide-slate-200 rounded-[15px] border border-slate-200 bg-white">
                     {ZIYARAT_FAQS.map((f) => (
                         <details key={f.question} className="group px-5 md:px-6">
