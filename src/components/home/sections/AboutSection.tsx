@@ -1,10 +1,29 @@
 import { Mail, MapPin, Phone, Star } from 'lucide-react';
-import { CONTACT, DRIVERS, GOOGLE_RATING, REVIEWS } from '@/data/home-content';
+import { CONTACT, DRIVERS, GOOGLE_RATING, REVIEWS, VIDEO_REVIEWS } from '@/data/home-content';
 import { getWhatsAppLink } from '@/lib/whatsapp';
+import { getBaseUrl } from '@/lib/url-utils';
+import VideoReviewCard from '@/components/home/VideoReviewCard';
 import { Card, Section, SectionHeading, SubHeading } from './ui';
 
 const initials = (name: string) =>
     name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+
+function videoSchema() {
+    const baseUrl = getBaseUrl();
+    return {
+        '@context': 'https://schema.org',
+        '@graph': VIDEO_REVIEWS.map((v) => ({
+            '@type': 'VideoObject',
+            '@id': `${baseUrl}/#${v.id}`,
+            name: `Ahsas Cab passenger review${v.name ? `: ${v.name}` : ''}`,
+            description: 'A passenger shares their experience with Ahsas Cab taxi services in Makkah.',
+            thumbnailUrl: `${baseUrl}${v.poster}`,
+            contentUrl: `${baseUrl}${v.src}`,
+            uploadDate: v.uploadDate,
+            duration: v.duration,
+        })),
+    };
+}
 
 export default function AboutSection() {
     return (
@@ -78,6 +97,20 @@ export default function AboutSection() {
                         </li>
                     ))}
                 </ul>
+
+                {VIDEO_REVIEWS.length > 0 && (
+                    <div className="mt-12">
+                        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema()) }} />
+                        <SubHeading>Video reviews from our passengers</SubHeading>
+                        <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                            {VIDEO_REVIEWS.map((v) => (
+                                <li key={v.id} className="mx-auto w-full max-w-[320px]">
+                                    <VideoReviewCard review={v} />
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
             </Section>
         </>
     );
