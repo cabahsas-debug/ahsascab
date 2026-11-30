@@ -154,6 +154,30 @@ export const REVIEWS = [
 
 export const GOOGLE_RATING = { score: 4.8, count: 17 };
 
+export interface VideoReview {
+    id: string;
+    /** Reviewer's first name and country, shown under the video when known. */
+    name?: string;
+    place?: string;
+    src: string;
+    poster: string;
+    /** ISO 8601 duration for schema, e.g. PT37S. */
+    duration: string;
+    durationLabel: string;
+    uploadDate: string;
+}
+
+export const VIDEO_REVIEWS: VideoReview[] = [
+    {
+        id: 'review-1',
+        src: '/videos/reviews/ahsas-cab-review-1.mp4',
+        poster: '/images/reviews/ahsas-cab-review-1.webp',
+        duration: 'PT37S',
+        durationLabel: '0:37',
+        uploadDate: '2026-11-30',
+    },
+];
+
 export interface Faq {
     question: string;
     answer: string;
