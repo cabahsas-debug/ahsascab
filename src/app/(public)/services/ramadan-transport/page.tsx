@@ -101,7 +101,6 @@ export default function RamadanTransportPage() {
                 titleClassName="text-3xl md:text-5xl lg:text-6xl"
                 subtitle={
                     <>
-                        <span className="mb-3 block text-sm text-slate-300">1 December 2026 · By Mohammad Tofeeque</span>
                         Ramadan Kareem. We drive Umrah pilgrims and their families between Jeddah airport, Makkah and Madinah all
                         month, with the price fixed in writing before you land and pickups planned around iftar, Taraweeh and
                         suhoor. Our cars carry water and dates for iftar on the road, and the price you agree on the 1st of Ramadan
