@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Plane, Route, TrainFront, Landmark, MapPin, Mountain, Moon, Siren } from 'lucide-react';
 import { CONTACT } from '@/data/home-content';
 import { getWhatsAppLink } from '@/lib/whatsapp';
@@ -27,13 +28,13 @@ export default function ServicesSection() {
             <div className="grid gap-6 md:grid-cols-2">
                 <ServiceCard icon={Plane} title="Jeddah Airport to Makkah taxi">
                     <p>King Abdulaziz International Airport (KAIA) is about 19 km north of Jeddah. From there to the Haram is roughly 85 to 95 km on the Makkah Jeddah Expressway (Route 40). The drive takes 60 to 75 minutes in normal traffic and 90 to 120 minutes in Ramadan or after Jumu&apos;ah.</p>
-                    <p>Your driver tracks your flight and calls you as soon as you land. He guides you to the meeting point in arrivals and loads your bags. If you are already in Ihram, tell us: he drops you near the Haram so you can start your Umrah, then helps take your luggage to the hotel. Landing at the Hajj Terminal? Tell us when you book, because the pickup rules there are different. We also collect pilgrims from Prince Mohammad bin Abdulaziz Airport in Madinah for the drive to Makkah.</p>
+                    <p>Your driver tracks your flight and calls you as soon as you land. He guides you to the meeting point in arrivals and loads your bags. If you are already in Ihram, tell us: he drops you near the Haram so you can start your Umrah, then helps take your luggage to the hotel. Landing at the <Link href="/services/airport-transfers" className="font-semibold text-amber-700 underline-offset-4 hover:underline">Hajj Terminal</Link>? Tell us when you book, because the pickup rules there are different. We also collect pilgrims from Prince Mohammad bin Abdulaziz Airport in Madinah for the drive to Makkah.</p>
                     <ReadMore href="/services/jeddah-airport-transfer">Jeddah Airport to Makkah taxi</ReadMore>
                 </ServiceCard>
 
                 <ServiceCard icon={Route} title="Intercity transport to Madinah, Jeddah, Taif and Riyadh">
                     <p>The road from Makkah to Madinah is about 435 to 450 km. Without stops the drive is about 4 hours 20 minutes. With salah and food breaks, plan on 5 hours from hotel to hotel. The fare is SAR 350 in a Camry and SAR 400 in a Staria or Starex. Our drivers stop at every prayer time on the way.</p>
-                    <p>Coming from Madinah to Makkah for Umrah? The driver stops at Dhul Hulaifah (Abyar Ali) so you can put on Ihram at the Miqat. We also drive Makkah to Jeddah city, Makkah to Taif (about 90 km, around one hour) and Makkah to Riyadh (about 875 km, a full day on the road).</p>
+                    <p>Coming from Madinah to Makkah for Umrah? The driver stops at Dhul Hulaifah (Abyar Ali) so you can put on Ihram at the Miqat. We also drive Makkah to Jeddah city, Makkah to Taif (about 90 km, around one hour) and <Link href="/services/intercity-transfer" className="font-semibold text-amber-700 underline-offset-4 hover:underline">Makkah to Riyadh</Link> (about 875 km, a full day on the road).</p>
                     <div className="flex flex-col">
                         <ReadMore href="/services/makkah-madinah-taxi">Makkah to Madinah taxi</ReadMore>
                         <ReadMore href="/routes/jeddah-airport-to-madinah">Jeddah Airport to Madinah taxi</ReadMore>

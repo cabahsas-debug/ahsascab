@@ -77,7 +77,7 @@ export default function ExpandedSEOContent() {
                                 <Briefcase className="text-emerald-500 shrink-0 mt-1" size={24} />
                                 <div>
                                     <strong className="block text-slate-900 dark:text-white mb-1">Zero Luggage Hassles</strong>
-                                    <p className="text-slate-600 dark:text-slate-400 text-sm">Trains impose strict baggage limits (often one piece per person). Our SUVs, like the <Link href="/fleet/gmc-yukon-at4" className="text-amber-600 hover:underline">GMC Yukon XL</Link>, effortlessly accommodate Zamzam water and 5+ large suitcases.</p>
+                                    <p className="text-slate-600 dark:text-slate-400 text-sm">Trains impose strict baggage limits (often one piece per person). Our SUVs, like the <Link href="/services/vip-transport" className="text-amber-600 hover:underline">GMC Yukon XL</Link>, effortlessly accommodate Zamzam water and 5+ large suitcases.</p>
                                 </div>
                             </li>
                         </ul>
@@ -120,7 +120,7 @@ export default function ExpandedSEOContent() {
                             <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 flex-1">
                                 The ultimate in luxury and safety. Perfect for the long 4.5-hour drive on the <Link href="/services/makkah-madinah-taxi" className="font-semibold underline underline-offset-2">Makkah to Madinah taxi</Link> route. Seats up to 7 passengers with massive luggage capacity.
                             </p>
-                            <Link href="/fleet/gmc-yukon-at4" className="text-sm font-bold text-amber-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                            <Link href="/services/vip-transport" className="text-sm font-bold text-amber-600 flex items-center gap-1 group-hover:gap-2 transition-all">
                                 View GMC Details <ChevronRight size={16} />
                             </Link>
                         </div>

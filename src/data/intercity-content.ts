@@ -194,7 +194,7 @@ export const FLEET_TABLE = [
 export const FLEET_CARDS = [
     { title: `Sedan: Toyota Camry for Up to ${camry.maxPassengers} Travellers`, href: '/fleet/toyota-camry', text: 'The Camry is the quiet, low cost choice for small groups. It suits a business day trip from Riyadh to Al Khobar or a couple heading from Jeddah to Taif.' },
     { title: `Family Van: Hyundai Staria for up to ${staria.maxPassengers}`, href: '/fleet/hyundai-staria', text: 'Families who travel between cities with us book the Staria more than any other vehicle. Its sliding doors make it easy for grandparents and small children, and the rear seats fold for extra bags.' },
-    { title: 'Luxury SUV: GMC Yukon for VIP and Business Trips', href: '/fleet/gmc-yukon-at4', text: 'The Yukon gives more legroom and a higher ride for long desert roads. Companies book it to move guests from King Khalid International Airport to meetings in Dammam or Jubail.' },
+    { title: 'Luxury SUV: GMC Yukon for VIP and Business Trips', href: '/services/vip-transport', text: 'The Yukon gives more legroom and a higher ride for long desert roads. Companies book it to move guests from King Khalid International Airport to meetings in Dammam or Jubail.' },
     { title: 'Group Van and Minibus: Toyota Hiace and Coaster', href: '/fleet/toyota-coaster', text: 'One Hiace or Coaster keeps a whole group together with one driver and one price. Umrah groups use it from Jeddah airport to Makkah, and project crews use it for weekly runs between cities.' },
 ];
 
@@ -207,6 +207,8 @@ export const BOOKING_RULES = [
 ];
 
 export const SERVICES = [
+    { text: 'All our taxi services in Makkah', href: '/' },
+    { text: 'VIP transport with licensed chauffeurs for executives and families', href: '/services/vip-transport' },
     { text: 'Jeddah airport transfers to Makkah, Madinah and city hotels', href: '/services/airport-transfers' },
     { text: 'Makkah to Madinah car service with the Abyar Ali miqat stop', href: '/routes/makkah-to-madinah-taxi' },
     { text: 'Ziyarat tours in Makkah and Madinah', href: '/services/ziyarat-tours' },

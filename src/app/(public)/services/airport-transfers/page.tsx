@@ -277,6 +277,8 @@ export default function AirportTransfersPage() {
                     <Link href="/routes/jeddah-airport-to-makkah" className={link}>Jeddah airport to Makkah taxi</Link>
                     {' · '}
                     <Link href="/routes/jeddah-airport-to-madinah" className={link}>Jeddah airport to Madinah transfer</Link>
+                    {' · '}
+                    <Link href="/services/intercity-transfer" className={link}>intercity travel across Saudi Arabia</Link>
                 </p>
 
                 <div className="mt-10 grid gap-5 md:grid-cols-2">

@@ -128,7 +128,7 @@ const hiace = vehicle('hiace');
 
 export const VEHICLE_CARDS = [
     { title: 'Business Class Sedan: Toyota Camry or Hyundai Sonata', href: '/fleet/toyota-camry', image: '/images/fleet/camry.png', text: `Best for couples and small families. It fits up to ${camry.maxPassengers} passengers with ${camry.maxBags} large suitcases and 2 cabin bags.` },
-    { title: 'First Class: GMC Yukon', href: '/fleet/gmc-yukon-at4', image: '/images/fleet/gmc.png', text: `Best for VIP guests and business travellers heading to the Corniche or KAEC. It fits up to ${gmc.maxPassengers} passengers with ${gmc.maxBags} large suitcases.` },
+    { title: 'First Class: GMC Yukon', href: '/services/vip-transport', image: '/images/fleet/gmc.png', text: `Best for VIP guests and business travellers heading to the Corniche or KAEC. It fits up to ${gmc.maxPassengers} passengers with ${gmc.maxBags} large suitcases.` },
     { title: 'Family Van: Hyundai Staria or Starex', href: '/fleet/hyundai-staria', image: '/images/fleet/staria.png', text: `Best for families with parents. It fits up to ${staria.maxPassengers} passengers with ${staria.maxBags} large suitcases (${starex.maxBags} in the Starex), or a folded wheelchair.` },
     { title: 'Group Van: Toyota Hiace', href: '/fleet/toyota-hiace', image: '/images/fleet/hiace.png', text: `Best for extended families and small Umrah groups. It fits up to ${hiace.maxPassengers} passengers with ${hiace.maxBags} large suitcases and Zamzam cartons.` },
     { title: 'Coaster Bus for Umrah Groups', href: '/fleet/toyota-coaster', image: '/images/fleet/coaster.png', text: 'Best for group leaders and travel agents. It fits 17 to 21 passengers with a luggage hold.' },
@@ -174,6 +174,8 @@ export const COMPARISON = [
 ];
 
 export const OUR_SERVICES = [
+    { text: 'All our taxi services in Makkah', href: '/' },
+    { text: 'VIP transport with GMC Yukons and licensed chauffeurs', href: '/services/vip-transport' },
     { text: 'Jeddah airport pickups and drop offs at all terminals' },
     { text: 'Jeddah airport to Makkah transfers and Makkah hotel to airport returns', href: '/routes/jeddah-airport-to-makkah' },
     { text: 'Jeddah airport to Madinah, Taif and KAEC', href: '/routes/jeddah-airport-to-madinah' },

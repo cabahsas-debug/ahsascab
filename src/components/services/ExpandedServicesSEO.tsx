@@ -43,7 +43,7 @@ export default function ExpandedServicesSEO() {
                                 <ul className="space-y-3 text-sm">
                                     <li className="flex gap-2">
                                         <div className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
-                                        <span><strong>Zero Luggage Restrictions:</strong> Unlike trains, our SUVs (<Link href="/fleet/gmc-yukon-at4" className="text-gold hover:underline">GMC Yukon</Link>) can carry unlimited Zamzam water boxes and massive suitcases.</span>
+                                        <span><strong>Zero Luggage Restrictions:</strong> Unlike trains, our SUVs (<Link href="/services/vip-transport" className="text-gold hover:underline">GMC Yukon</Link>) can carry unlimited Zamzam water boxes and massive suitcases.</span>
                                     </li>
                                     <li className="flex gap-2">
                                         <div className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />

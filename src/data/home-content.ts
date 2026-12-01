@@ -120,7 +120,7 @@ export const VEHICLES: Vehicle[] = [
         title: 'GMC Yukon for extra comfort',
         description: 'The Yukon has the most legroom of our 7 seaters. Families often choose it for the long Madinah drive, and it is our VIP car for guests who want a premium ride.',
         image: '/images/fleet/gmc.png',
-        href: '/fleet/gmc-yukon-at4',
+        href: '/services/vip-transport',
     },
     {
         id: 'hiace',

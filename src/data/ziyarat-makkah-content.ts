@@ -30,7 +30,7 @@ export const QUICK_FACTS = [
 ];
 
 export const TOURS = [
-    { name: 'Makkah Private Luxury Ziyarat Tour', bestFor: 'Couples, VIP guests', vehicle: 'GMC Yukon or Camry', time: '3 to 4 hours', price: ZIYARAT_PRICES.camry, href: '/fleet/gmc-yukon-at4' },
+    { name: 'Makkah Private Luxury Ziyarat Tour', bestFor: 'Couples, VIP guests', vehicle: 'GMC Yukon or Camry', time: '3 to 4 hours', price: ZIYARAT_PRICES.camry, href: '/services/vip-transport' },
     { name: 'Makkah Family Premium Ziyarat Tour', bestFor: 'Elderly parents, children, wheelchair users', vehicle: 'Hyundai Staria (7 seats)', time: '4 hours, extra rest stops', price: ZIYARAT_PRICES.staria, href: '/fleet/hyundai-staria' },
     { name: 'Makkah Small Group Luxury Ziyarat Tour', bestFor: '8 to 11 pilgrims', vehicle: 'Toyota Hiace', time: '4 hours', price: ZIYARAT_PRICES.hiace, href: '/fleet/toyota-hiace' },
     { name: 'Makkah Large Group Premium Ziyarat Tour', bestFor: 'Umrah groups and agents', vehicle: 'Toyota Coaster (17 to 21 seats)', time: '4 to 5 hours', price: ZIYARAT_PRICES.coaster, href: '/fleet/toyota-coaster' },
@@ -195,7 +195,7 @@ export const VEHICLES = [
     { name: 'Hyundai Staria or Starex', text: '7 passengers, room for a folded wheelchair', href: '/fleet/hyundai-staria', price: ZIYARAT_PRICES.staria },
     { name: 'Toyota Hiace', text: 'up to 11 passengers', href: '/fleet/toyota-hiace', price: ZIYARAT_PRICES.hiace },
     { name: 'Toyota Coaster', text: '17 to 21 passengers for Umrah groups', href: '/fleet/toyota-coaster', price: ZIYARAT_PRICES.coaster },
-    { name: 'GMC Yukon', text: 'VIP private tours', href: '/fleet/gmc-yukon-at4', price: ZIYARAT_PRICES.gmc },
+    { name: 'GMC Yukon', text: 'VIP private tours', href: '/services/vip-transport', price: ZIYARAT_PRICES.gmc },
 ];
 
 export const BOOKING_STEPS = [

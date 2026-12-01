@@ -32,12 +32,12 @@ export default function Footer() {
         { href: "/services/ziyarat-tours", label: "Ziyarat Tours" },
         { href: "/services/airport-transfers", label: "Airport Transfers" },
         { href: "/services/intercity-transfer", label: "Intercity Transfer" },
-        { href: "/fleet/gmc-yukon-at4", label: "VIP Transport" },
+        { href: "/services/vip-transport", label: "VIP Transport" },
         { href: "/services/ramadan-transport", label: "Ramadan Services" },
     ];
 
     const fleetLinks = [
-        { href: "/fleet/gmc-yukon-at4", label: "GMC Yukon XL" },
+        { href: "/services/vip-transport", label: "GMC Yukon XL" },
         { href: "/fleet/toyota-camry", label: "Toyota Camry" },
         { href: "/fleet/hyundai-staria", label: "Hyundai Staria" },
         { href: "/fleet/toyota-hiace", label: "Toyota Hiace" },
