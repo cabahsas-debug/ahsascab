@@ -207,6 +207,7 @@ export const BOOKING_RULES = [
 ];
 
 export const SERVICES = [
+    { text: 'Ramadan transport with prayer timed pickups', href: '/services/ramadan-transport' },
     { text: 'All our taxi services in Makkah', href: '/' },
     { text: 'VIP transport with licensed chauffeurs for executives and families', href: '/services/vip-transport' },
     { text: 'Jeddah airport transfers to Makkah, Madinah and city hotels', href: '/services/airport-transfers' },

@@ -476,7 +476,7 @@ export default function ZiyaratToursPage() {
                         <SectionHeading title="How to Book Your Ziyarat in Makkah in 4 Steps" />
                         <NumberedList items={BOOKING_STEPS} />
                         <p className="mt-6 leading-relaxed text-slate-700">
-                            Book a day ahead in Ramadan and on weekends. No Nusuk permit is needed for open air sites like Jabal al
+                            Book a day ahead in <Link href="/services/ramadan-transport" className="font-semibold text-amber-700 underline-offset-4 hover:underline">Ramadan</Link> and on weekends. No Nusuk permit is needed for open air sites like Jabal al
                             Nour, Mina or Arafat. Nusuk permits apply to Umrah and some areas of Masjid al Haram, so check the app for
                             the latest rules.
                         </p>

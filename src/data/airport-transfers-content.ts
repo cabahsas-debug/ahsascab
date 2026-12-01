@@ -174,6 +174,7 @@ export const COMPARISON = [
 ];
 
 export const OUR_SERVICES = [
+    { text: 'Ramadan transport with prayer timed pickups', href: '/services/ramadan-transport' },
     { text: 'All our taxi services in Makkah', href: '/' },
     { text: 'VIP transport with GMC Yukons and licensed chauffeurs', href: '/services/vip-transport' },
     { text: 'Jeddah airport pickups and drop offs at all terminals' },

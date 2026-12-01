@@ -74,7 +74,7 @@ export default function ServicesSection() {
                 </ServiceCard>
 
                 <ServiceCard icon={Moon} title="Ramadan and Hajj season transport">
-                    <p>In Ramadan we put extra cars on the road after Taraweeh and around Tahajjud, when the streets near the Haram are full. During Hajj, the Transport General Authority bans carrying anyone to Makkah or the holy sites without a Hajj permit or a Makkah entry permit, until the end of 14 Dhu al Hijjah. Earlier TGA notices set fines of up to SAR 100,000 for drivers who break it. We follow this rule and ask for your permit details before any Hajj season booking.</p>
+                    <p>In <Link href="/services/ramadan-transport" className="font-semibold text-amber-700 underline-offset-4 hover:underline">Ramadan</Link> we put extra cars on the road after Taraweeh and around Tahajjud, when the streets near the Haram are full. During Hajj, the Transport General Authority bans carrying anyone to Makkah or the holy sites without a Hajj permit or a Makkah entry permit, until the end of 14 Dhu al Hijjah. Earlier TGA notices set fines of up to SAR 100,000 for drivers who break it. We follow this rule and ask for your permit details before any Hajj season booking.</p>
                 </ServiceCard>
 
                 <ServiceCard icon={Siren} title="Emergency Makkah taxi services, day and night">
