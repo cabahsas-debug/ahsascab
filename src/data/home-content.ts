@@ -170,6 +170,8 @@ export interface VideoReview {
 export const VIDEO_REVIEWS: VideoReview[] = [
     {
         id: 'review-1',
+        name: 'Choudhary Zaheer Ahmed',
+        place: 'UK',
         src: '/videos/reviews/ahsas-cab-review-1.mp4',
         poster: '/images/reviews/ahsas-cab-review-1.webp',
         duration: 'PT37S',
