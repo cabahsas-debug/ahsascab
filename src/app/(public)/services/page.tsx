@@ -93,7 +93,7 @@ export default function ServicesPage() {
         },
         {
             question: "What is the best transport for Umrah families?",
-            answer: <span>For families, we highly recommend our <Link href="/fleet/gmc-yukon-at4" className="text-gold hover:underline">GMC Yukon XL</Link> or <Link href="/fleet/hyundai-staria" className="text-gold hover:underline">Hyundai Staria</Link>. These spacious vehicles offer ample luggage space and AC comfort for the 1-hour journey to Makkah.</span>
+            answer: <span>For families, we highly recommend our <Link href="/services/vip-transport" className="text-gold hover:underline">GMC Yukon XL</Link> or <Link href="/fleet/hyundai-staria" className="text-gold hover:underline">Hyundai Staria</Link>. These spacious vehicles offer ample luggage space and AC comfort for the 1-hour journey to Makkah.</span>
         },
         {
             question: "Do you offer direct Makkah to Madinah taxi services?",

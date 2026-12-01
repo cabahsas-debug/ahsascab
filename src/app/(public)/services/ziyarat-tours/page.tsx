@@ -424,7 +424,11 @@ export default function ZiyaratToursPage() {
                     <SubHeading>Ziyarat with your Umrah package</SubHeading>
                     <p className="leading-relaxed text-slate-700">
                         Adding ziyarat to an Umrah package? Tell us your hotel and dates. Build your own tour: pick your sites,
-                        vehicle and guide language, and we quote one price on WhatsApp.
+                        vehicle and guide language, and we quote one price on WhatsApp. We can also plan it with your{' '}
+                        <Link href="/services/airport-transfers" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
+                            Jeddah airport transfer
+                        </Link>{' '}
+                        on the day you land.
                     </p>
                 </div>
             </Section>
@@ -533,6 +537,14 @@ export default function ZiyaratToursPage() {
                     and{' '}
                     <Link href="/routes/makkah-to-madinah-taxi" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
                         Makkah to Madinah taxi
+                    </Link>
+                    , or see our{' '}
+                    <Link href="/services/intercity-transfer" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
+                        intercity travel
+                    </Link>{' '}
+                    page for other cities and all our{' '}
+                    <Link href="/" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
+                        taxi services in Makkah
                     </Link>
                     .
                 </p>

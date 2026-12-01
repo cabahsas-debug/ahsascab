@@ -132,7 +132,7 @@ export default async function JeddahAirportTransferPage() {
                             {
                                 icon: <ShieldCheck size={40} className="text-amber-500" />,
                                 title: "2. Luggage Assistance",
-                                desc: <span>Our vehicles (<Link href="/fleet/gmc-yukon-at4" className="text-amber-600 hover:underline">GMC</Link>/<Link href="/fleet/hyundai-starex" className="text-amber-600 hover:underline">H1</Link>) are chosen for their large luggage capacity. The driver will handle your bags.</span>
+                                desc: <span>Our vehicles (<Link href="/services/vip-transport" className="text-amber-600 hover:underline">GMC</Link>/<Link href="/fleet/hyundai-starex" className="text-amber-600 hover:underline">H1</Link>) are chosen for their large luggage capacity. The driver will handle your bags.</span>
                             },
                             {
                                 icon: <Plane size={40} className="text-amber-500" />,

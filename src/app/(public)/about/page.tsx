@@ -17,7 +17,7 @@ const FLEET_LINKS: Record<string, string> = {
     camry: '/fleet/toyota-camry',
     staria: '/fleet/hyundai-staria',
     starex: '/fleet/hyundai-starex',
-    gmc: '/fleet/gmc-yukon-at4',
+    gmc: '/services/vip-transport',
     hiace: '/fleet/toyota-hiace',
     coaster: '/fleet/toyota-coaster',
 };

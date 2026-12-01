@@ -174,7 +174,7 @@ export default function RouteSEOContent({ slug, routeName }: { slug: string; rou
                             Taking a private taxi bypasses the need to travel from Jeddah airport to the train station, wait for train schedules, and then take another taxi in Madinah. We load your luggage once, and deliver you directly to your hotel.
                         </p>
                         <p className="mb-4">
-                            We highly recommend the <Link href="/fleet/hyundai-staria" className="text-amber-600 hover:underline">Hyundai Staria</Link> or <Link href="/fleet/gmc-yukon-at4" className="text-amber-600 hover:underline">GMC Yukon</Link> for this 4-hour journey to ensure maximum legroom and relaxation.
+                            We highly recommend the <Link href="/fleet/hyundai-staria" className="text-amber-600 hover:underline">Hyundai Staria</Link> or <Link href="/services/vip-transport" className="text-amber-600 hover:underline">GMC Yukon</Link> for this 4-hour journey to ensure maximum legroom and relaxation.
                         </p>
                     </div>
                 </div>

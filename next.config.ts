@@ -96,6 +96,11 @@ const nextConfig: NextConfig = {
         destination: '/routes/makkah-to-jeddah-airport',
         permanent: true,
       },
+      {
+        source: '/fleet/gmc-yukon-at4',
+        destination: '/services/vip-transport',
+        permanent: true,
+      },
     ];
   },
   compress: true,

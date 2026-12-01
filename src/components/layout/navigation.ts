@@ -35,7 +35,7 @@ export const navigationLinks: NavLink[] = [
         href: '/fleet',
         label: 'Fleet',
         children: [
-            { href: '/fleet/gmc-yukon-at4', label: 'GMC Yukon XL' },
+            { href: '/services/vip-transport', label: 'GMC Yukon XL' },
             { href: '/fleet/hyundai-staria', label: 'Hyundai Staria' },
             { href: '/fleet/hyundai-starex', label: 'Hyundai H1 Starex' },
             { href: '/fleet/toyota-hiace', label: 'Toyota Hiace' },

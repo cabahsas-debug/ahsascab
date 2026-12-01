@@ -14,7 +14,7 @@ const FLEET_IMAGES = [
         badge: 'VIP Choice',
         capacity: '7 Pax',
         luggage: '5 Bags',
-        url: '/fleet/gmc-yukon-at4',
+        url: '/services/vip-transport',
         gradient: 'from-amber-500/20 to-amber-900/40'
     },
     {

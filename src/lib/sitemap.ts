@@ -28,7 +28,7 @@ const STATIC_PAGES = [
     '/services/intercity-transfer',
     '/services/ziyarat-tours',
     '/services/ramadan-transport',
-    '/fleet/gmc-yukon-at4',
+    '/services/vip-transport',
     '/fleet/toyota-camry',
     '/fleet/hyundai-starex',
     '/fleet/hyundai-staria',
