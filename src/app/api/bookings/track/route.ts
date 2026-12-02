@@ -1,11 +1,14 @@
 
 import { NextResponse } from 'next/server';
-import { getBookings } from '@/lib/db';
+import dbConnect from '@/lib/mongodb';
 import { Booking } from '@/models';
 
 export async function POST(request: Request) {
     try {
-        const { reference, email } = await request.json();
+        const body = await request.json();
+        // Only plain strings are accepted, so objects like {"$ne": null} cannot reach the query.
+        const reference = typeof body?.reference === 'string' ? body.reference.trim() : '';
+        const email = typeof body?.email === 'string' ? body.email.trim() : '';
 
         if (!reference || !email) {
             return NextResponse.json(
@@ -14,23 +17,18 @@ export async function POST(request: Request) {
             );
         }
 
-        // Find booking matching BOTH ID and Email for security
-        // Using Mongoose model directly for findOne if getBookings is too generic
-        // Assuming Booking model is available via models index
-
-        let booking = null;
-        try {
-            booking = await Booking.findOne({
-                _id: reference,
-                email: { $regex: new RegExp(`^${email}$`, 'i') } // Case insensitive email
-            });
-        } catch (err) {
-            // Likely invalid ObjectId format
+        if (!/^[a-f0-9]{24}$/i.test(reference) || email.length > 254) {
             return NextResponse.json(
                 { success: false, message: 'Invalid booking reference format' },
                 { status: 400 }
             );
         }
+
+        // Find the booking by ID, then compare the email exactly (case insensitive).
+        // The email is never used as a regex, so it cannot match other people's bookings.
+        await dbConnect();
+        const found = await Booking.findById(reference);
+        const booking = found && typeof found.email === 'string' && found.email.toLowerCase() === email.toLowerCase() ? found : null;
 
         if (!booking) {
             return NextResponse.json(
