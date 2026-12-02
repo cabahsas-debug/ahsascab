@@ -207,6 +207,7 @@ export const BOOKING_RULES = [
 ];
 
 export const SERVICES = [
+    { text: 'Makkah and Madinah hotel transfers with real drop points and walking times', href: '/services/hotel-transfers' },
     { text: 'Ramadan transport with prayer timed pickups', href: '/services/ramadan-transport' },
     { text: 'All our taxi services in Makkah', href: '/' },
     { text: 'VIP transport with licensed chauffeurs for executives and families', href: '/services/vip-transport' },

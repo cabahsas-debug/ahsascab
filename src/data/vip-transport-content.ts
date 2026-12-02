@@ -132,6 +132,7 @@ export const TERMS = [
 ];
 
 export const SERVICES = [
+    { text: 'Makkah and Madinah hotel transfers with real drop points and walking times', href: '/services/hotel-transfers' },
     { text: 'Ramadan transport with prayer timed pickups', href: '/services/ramadan-transport' },
     { text: 'Jeddah airport transfers to Makkah, Madinah and city hotels', href: '/services/airport-transfers' },
     { text: 'Intercity travel across Saudi Arabia', href: '/services/intercity-transfer' },

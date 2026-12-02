@@ -174,6 +174,7 @@ export const COMPARISON = [
 ];
 
 export const OUR_SERVICES = [
+    { text: 'Makkah and Madinah hotel transfers with real drop points and walking times', href: '/services/hotel-transfers' },
     { text: 'Ramadan transport with prayer timed pickups', href: '/services/ramadan-transport' },
     { text: 'All our taxi services in Makkah', href: '/' },
     { text: 'VIP transport with GMC Yukons and licensed chauffeurs', href: '/services/vip-transport' },
