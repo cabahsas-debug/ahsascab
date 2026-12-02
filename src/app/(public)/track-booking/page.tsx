@@ -7,7 +7,7 @@ import { BUSINESS_EMAIL, BUSINESS_PHONE } from '@/lib/contact';
 import { getWhatsAppLink } from '@/lib/whatsapp';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
-import { CallButton, FaqList, NumberedList, QA, WhatsAppButton, faqPageSchema, type FaqItem } from '@/components/services/ContentBlocks';
+import { CallButton, FaqList, NumberedList, WhatsAppButton, faqPageSchema, type FaqItem } from '@/components/services/ContentBlocks';
 import TrackBookingPortal from '@/components/track/TrackBookingPortal';
 import { DRIVERS } from '@/data/home-content';
 
@@ -224,10 +224,20 @@ export default function TrackBookingPage() {
                 />
                 <DataTable caption="Where our drivers meet guests" headers={['Pickup place', 'Where the driver waits']} rows={MEETING_POINTS} stickyFirstColumn />
                 <div className="mt-6 max-w-3xl">
-                    <QA q="Can't see your driver?">
-                        Call the driver&apos;s number from your WhatsApp confirmation and share a landmark: a gate number, a hotel sign
-                        or a shop name. If the driver does not answer, WhatsApp {BUSINESS_PHONE.display} and our office calls him for you.
-                    </QA>
+                    <div className="rounded-[15px] bg-white p-5 shadow-sm ring-1 ring-slate-200 md:p-6">
+                        <p className="mb-4 font-bold text-secondary">Can&apos;t see your driver?</p>
+                        <ul className="mb-5 flex flex-wrap gap-2" aria-label="Our drivers">
+                            {DRIVERS.map((name) => (
+                                <li key={name} className="rounded-full bg-slate-100 px-3.5 py-1.5 text-sm font-semibold text-secondary">{name}</li>
+                            ))}
+                        </ul>
+                        <div className="flex flex-col gap-3 sm:flex-row">
+                            <WhatsAppButton href={WHATSAPP}>WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
+                            <Link href="/booking" className="inline-flex items-center justify-center rounded-[15px] bg-secondary px-6 py-3.5 font-bold text-white hover:bg-secondary/90 transition-colors">
+                                Book Now
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </Section>
 
