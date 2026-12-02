@@ -39,6 +39,20 @@ const STATIC_PAGES = [
     '/cookie-preferences',
 ];
 
+// Date each page's content last changed. Update it when you edit a page, so Google recrawls it sooner.
+const PAGE_LASTMOD: Record<string, string> = {
+    '': '2026-12-01',
+    '/about': '2026-12-01',
+    '/contact': '2026-11-29',
+    '/services/makkah-madinah-taxi': '2026-12-01',
+    '/services/airport-transfers': '2026-12-02',
+    '/services/hotel-transfers': '2026-12-02',
+    '/services/intercity-transfer': '2026-12-02',
+    '/services/ziyarat-tours': '2026-12-01',
+    '/services/ramadan-transport': '2026-12-02',
+    '/services/vip-transport': '2026-12-02',
+};
+
 export function getSiteUrl(): string {
     return getBaseUrl().replace(/\/+$/, '');
 }
@@ -51,6 +65,7 @@ export function getPageEntries(): SitemapEntry[] {
 
     return [...STATIC_PAGES, ...routePages].map((path) => ({
         loc: encodeURI(`${siteUrl}${path}`),
+        lastmod: toValidDate(PAGE_LASTMOD[path]),
     }));
 }
 
