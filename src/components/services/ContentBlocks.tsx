@@ -164,3 +164,13 @@ export function BusinessDetails() {
         </dl>
     );
 }
+
+/** A short question and answer shown inline under a section. */
+export function QA({ q, children }: { q: string; children: React.ReactNode }) {
+    return (
+        <div className="rounded-[15px] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+            <p className="mb-1 font-bold text-secondary">{q}</p>
+            <p className="leading-relaxed text-slate-700">{children}</p>
+        </div>
+    );
+}

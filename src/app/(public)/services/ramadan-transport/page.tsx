@@ -8,7 +8,7 @@ import { getWhatsAppLink } from '@/lib/whatsapp';
 import Hero from '@/components/common/Hero';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
-import { CallButton, CtaBox, FaqList, NumberedList, PageToc, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
+import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { DRIVERS, GOOGLE_RATING } from '@/data/home-content';
 import {
     AIRPORT_FROM, AT_A_GLANCE, BOOK_STEPS, FAMILY_BUDGET, FAMILY_POINTS, FLEET, HOURLY_FROM, KEY_DATES, KEY_FACTS, MADINAH_DROPS,
@@ -38,16 +38,6 @@ const TOC = [
 
 const link = 'font-semibold text-amber-700 underline-offset-4 hover:underline';
 const prose = 'leading-relaxed text-slate-700';
-
-/** A short question and answer shown inline under a section. */
-function QA({ q, children }: { q: string; children: React.ReactNode }) {
-    return (
-        <div className="rounded-[15px] bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="mb-1 font-bold text-secondary">{q}</p>
-            <p className={prose}>{children}</p>
-        </div>
-    );
-}
 
 export async function generateMetadata(): Promise<Metadata> {
     const meta = await constructMetadata({
