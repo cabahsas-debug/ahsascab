@@ -1,4 +1,5 @@
 import {
+    getPageEntries,
     getPostEntries,
     getSiteUrl,
     latestLastmod,
@@ -15,7 +16,7 @@ export async function GET() {
 
     return xmlResponse(
         renderSitemapIndex([
-            { loc: `${siteUrl}/page-sitemap.xml` },
+            { loc: `${siteUrl}/page-sitemap.xml`, lastmod: latestLastmod(getPageEntries()) },
             { loc: `${siteUrl}/post-sitemap.xml`, lastmod: latestLastmod(posts) },
         ])
     );
