@@ -136,7 +136,7 @@ export const SERVICES = [
     { text: 'Ramadan transport with prayer timed pickups', href: '/services/ramadan-transport' },
     { text: 'Jeddah airport transfers to Makkah, Madinah and city hotels', href: '/services/airport-transfers' },
     { text: 'Intercity travel across Saudi Arabia', href: '/services/intercity-transfer' },
-    { text: 'Makkah to Madinah car service', href: '/routes/makkah-to-madinah-taxi' },
+    { text: 'Makkah to Madinah car service', href: '/services/makkah-madinah-taxi' },
     { text: 'Ziyarat tours in Makkah and Madinah', href: '/services/ziyarat-tours' },
     { text: 'Hourly hire with a driver', href: '/routes/hourly-rental-makkah-madinah' },
 ];

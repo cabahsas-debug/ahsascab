@@ -10,7 +10,7 @@ export const FOUNDED_YEAR = 2015;
 export const SERVICES = [
     { title: 'Jeddah Airport Transfers', href: '/services/airport-transfers', text: 'Your driver meets you at Terminal 1, Terminal 4 or the Hajj Terminal and takes you to your hotel in Makkah, Madinah or Jeddah.' },
     { title: 'Makkah Ziyarat Tours', href: '/services/ziyarat-tours', text: 'A 3 to 4 hour morning loop of Jabal al Nour, Mina, Arafat and Thawr, with a driver who explains each site.' },
-    { title: 'Makkah to Madinah Taxi', href: '/routes/makkah-to-madinah-taxi', text: 'Hotel to hotel between the two Holy Cities, about 4.5 to 5 hours, with stops for prayer and rest.' },
+    { title: 'Makkah to Madinah Taxi', href: '/services/makkah-madinah-taxi', text: 'Hotel to hotel between the two Holy Cities, about 4.5 to 5 hours, with stops for prayer and rest.' },
     { title: 'Hotel Transfers', href: '/services/hotel-transfers', text: 'Short rides between hotels, train stations and the Haram area, planned around the drop points police allow.' },
     { title: 'Intercity Transfers', href: '/services/intercity-transfer', text: 'Private cars and vans between Jeddah, Makkah, Madinah and Taif for families and groups.' },
     { title: 'Ramadan Transport', href: '/services/ramadan-transport', text: 'Advance bookings for the busiest weeks of the year, with pickups planned around Iftar and Taraweeh.' },
@@ -50,7 +50,7 @@ export const CONTACT_HOURS = [
 export const POPULAR_ROUTES = [
     { label: 'Jeddah Airport to Makkah', href: '/routes/jeddah-airport-to-makkah', price: from('jed-mak') },
     { label: 'Makkah to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport', price: from('mak-jed') },
-    { label: 'Makkah to Madinah', href: '/routes/makkah-to-madinah-taxi', price: from('mak-mad') },
+    { label: 'Makkah to Madinah', href: '/services/makkah-madinah-taxi', price: from('mak-mad') },
     { label: 'Jeddah Airport to Madinah', href: '/routes/jeddah-airport-to-madinah', price: from('jed-mad') },
     { label: 'Makkah Ziyarat Tour', href: '/routes/makkah-ziyarat-taxi', price: from('mak-ziyarat') },
     { label: 'Madinah Ziyarat Tour', href: '/routes/madinah-ziyarat-taxi', price: from('mad-ziyarat') },

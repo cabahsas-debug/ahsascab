@@ -28,7 +28,7 @@ export const KEY_FACTS = [
 export const TRIP_PICKER = [
     ['Landing at King Abdulaziz Airport (Terminal 1, North Terminal or Terminal 4)', 'Airport pickup to your Makkah hotel', 'Jeddah airport to Makkah', '/routes/jeddah-airport-to-makkah'],
     ['Staying in Makkah and going to Taraweeh or Qiyam', 'Hotel to Haram drop off and pickup', 'Haram drop offs', '/services/hotel-transfers'],
-    ['Moving between the two holy cities', 'Private intercity car', 'Makkah to Madinah taxi', '/routes/makkah-to-madinah-taxi'],
+    ['Moving between the two holy cities', 'Private intercity car', 'Makkah to Madinah taxi', '/services/makkah-madinah-taxi'],
     ['Landing at Prince Mohammad bin Abdulaziz Airport', 'Madinah airport pickup', 'Madinah airport transfer', '/services/madinah-airport-transfer'],
     ['Visiting the historic sites', 'Short Ziyarah tour after Fajr', 'Ziyarah tours', '/services/ziyarat-tours'],
     ['Leading a mosque or agency group', 'Hiace or Coaster', 'Group transport', '/fleet/toyota-coaster'],
@@ -176,7 +176,7 @@ export const AT_A_GLANCE = [
 
 export const SERVICES = [
     { label: 'Jeddah airport to Makkah', href: '/services/airport-transfers', text: 'the driver calls you after landing and meets you at KAIA arrivals, Terminal 1, the North Terminal or Terminal 4.' },
-    { label: 'Makkah to Madinah taxi', href: '/routes/makkah-to-madinah-taxi', text: 'door to door, with a prayer stop on the way.' },
+    { label: 'Makkah to Madinah taxi', href: '/services/makkah-madinah-taxi', text: 'door to door, with a prayer stop on the way.' },
     { label: 'Madinah airport transfers', href: '/services/madinah-airport-transfer', text: 'Prince Mohammad bin Abdulaziz Airport to the hotels around Masjid an Nabawi.' },
     { label: 'Haram drop offs', href: '/services/hotel-transfers', text: 'hotel to the closest open point, with pickup after Taraweeh or Qiyam.' },
     { label: 'Ziyarah tours', href: '/services/ziyarat-tours', text: 'Makkah and Madinah, short tours planned for fasting days.' },

@@ -55,6 +55,9 @@ const PAGE_LASTMOD: Record<string, string> = {
     '/services/vip-transport': '2026-12-02',
 };
 
+// Route slugs that now 301 to a service page (see next.config.ts); keep them out of the sitemap.
+const REDIRECTED_ROUTES = new Set(['makkah-to-madinah-taxi']);
+
 export function getSiteUrl(): string {
     return getBaseUrl().replace(/\/+$/, '');
 }
@@ -62,7 +65,7 @@ export function getSiteUrl(): string {
 export function getPageEntries(): SitemapEntry[] {
     const siteUrl = getSiteUrl();
     const routePages = pricingData.routes
-        .filter((route) => route.slug)
+        .filter((route) => route.slug && !REDIRECTED_ROUTES.has(route.slug))
         .map((route) => `/routes/${route.slug}`);
 
     return [...STATIC_PAGES, ...routePages].map((path) => ({

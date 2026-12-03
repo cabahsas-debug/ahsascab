@@ -418,7 +418,7 @@
             "slug": "makkah-to-madinah-taxi",
             "seo": {
                 "title": "Makkah to Madinah Taxi Price",
-                "description": "Comfortable private taxi from Makkah to Madinah. 4.5 hour journey in luxury GMC or Staria. Request Miqat stop. Book online now starting 450 SAR.",
+                "description": "Comfortable private taxi from Makkah to Madinah. 4.5 hour journey in luxury GMC or Staria. Request Miqat stop. Book online now starting 350 SAR.",
                 "keywords": [
                     "Makkah to Madinah taxi fare",
                     "Makkah to Madinah car rental",
@@ -491,14 +491,14 @@
             },
             "distance": "450 km",
             "time": "4 hrs 30 min",
-            "baseRate": 450,
+            "baseRate": 350,
             "customRates": {
-                "camry": 450,
-                "hiace": 550,
-                "gmc": 900,
-                "starex": 450,
-                "staria": 450,
-                "coaster": 900
+                "camry": 350,
+                "hiace": 500,
+                "gmc": 800,
+                "starex": 400,
+                "staria": 400,
+                "coaster": 800
             }
         },
         {
@@ -1249,14 +1249,14 @@
             },
             "distance": "450 km",
             "time": "4 hrs 30 min",
-            "baseRate": 450,
+            "baseRate": 350,
             "customRates": {
-                "camry": 450,
-                "hiace": 550,
-                "gmc": 900,
-                "starex": 450,
-                "staria": 450,
-                "coaster": 900
+                "camry": 350,
+                "hiace": 500,
+                "gmc": 800,
+                "starex": 400,
+                "staria": 400,
+                "coaster": 800
             }
         },
         {

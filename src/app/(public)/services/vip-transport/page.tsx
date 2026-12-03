@@ -347,7 +347,7 @@ export default function VipTransportPage() {
                             arrive in Madinah before Isha. Going from Madinah to Makkah, we stop at Dhul Hulayfah, known as Abyar Ali,
                             the miqat for people coming from Madinah, as listed by Saudipedia. From Riyadh or Taif, we stop at Qarn al
                             Manazil, called Al Sail by drivers, about 55 km north of Taif, per the Saudi Gazette. Prices are on our{' '}
-                            <Link href="/routes/makkah-to-madinah-taxi" className={link}>Makkah to Madinah car service</Link> page.
+                            <Link href="/services/makkah-madinah-taxi" className={link}>Makkah to Madinah car service</Link> page.
                         </p>
                     </Card>
                 </div>

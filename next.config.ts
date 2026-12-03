@@ -97,6 +97,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/routes/makkah-to-madinah-taxi',
+        destination: '/services/makkah-madinah-taxi',
+        permanent: true,
+      },
+      {
         source: '/fleet/gmc-yukon-at4',
         destination: '/services/vip-transport',
         permanent: true,

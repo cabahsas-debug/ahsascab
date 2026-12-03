@@ -238,7 +238,7 @@ export default function IntercityTransferPage() {
                                 Going the other way, from Makkah to Madinah, many families add a short stop at Badr, or ask to visit
                                 Masjid Quba and the Uhud area on arrival with our{' '}
                                 <Link href="/services/ziyarat-tours" className={link}>ziyarat tours</Link>. See full prices on our{' '}
-                                <Link href="/routes/makkah-to-madinah-taxi" className={link}>Makkah to Madinah car service</Link> page.
+                                <Link href="/services/makkah-madinah-taxi" className={link}>Makkah to Madinah car service</Link> page.
                             </p>
                             <p className={prose}>
                                 <strong className="text-secondary">Is the train faster?</strong> Yes, between stations. The Haramain

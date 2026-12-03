@@ -535,7 +535,7 @@ export default function ZiyaratToursPage() {
                         Madinah ziyarat guide
                     </Link>{' '}
                     and{' '}
-                    <Link href="/routes/makkah-to-madinah-taxi" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
+                    <Link href="/services/makkah-madinah-taxi" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
                         Makkah to Madinah taxi
                     </Link>
                     , or see our{' '}
