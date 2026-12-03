@@ -181,7 +181,7 @@ export const OUR_SERVICES = [
     { text: 'Jeddah airport pickups and drop offs at all terminals' },
     { text: 'Jeddah airport to Makkah transfers and Makkah hotel to airport returns', href: '/routes/jeddah-airport-to-makkah' },
     { text: 'Jeddah airport to Madinah, Taif and KAEC', href: '/routes/jeddah-airport-to-madinah' },
-    { text: 'Makkah to Madinah intercity transfers', href: '/routes/makkah-to-madinah-taxi' },
+    { text: 'Makkah to Madinah intercity transfers', href: '/services/makkah-madinah-taxi' },
     { text: 'Makkah and Madinah ziyarat tours', href: '/services/ziyarat-tours' },
     { text: 'Corporate accounts with monthly invoices' },
 ];

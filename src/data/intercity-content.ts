@@ -212,7 +212,7 @@ export const SERVICES = [
     { text: 'All our taxi services in Makkah', href: '/' },
     { text: 'VIP transport with licensed chauffeurs for executives and families', href: '/services/vip-transport' },
     { text: 'Jeddah airport transfers to Makkah, Madinah and city hotels', href: '/services/airport-transfers' },
-    { text: 'Makkah to Madinah car service with the Abyar Ali miqat stop', href: '/routes/makkah-to-madinah-taxi' },
+    { text: 'Makkah to Madinah car service with the Abyar Ali miqat stop', href: '/services/makkah-madinah-taxi' },
     { text: 'Ziyarat tours in Makkah and Madinah', href: '/services/ziyarat-tours' },
     { text: 'Hourly hire with a driver for shopping, meetings and family visits', href: '/routes/hourly-rental-makkah-madinah' },
     { text: 'Group and staff transport with Hiace and Coaster', href: '/fleet/toyota-coaster' },

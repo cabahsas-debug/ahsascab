@@ -58,7 +58,7 @@ const LOOKUP_FIXES = [
 
 const ROUTES = [
     { label: 'Jeddah Airport to Makkah', href: '/routes/jeddah-airport-to-makkah' },
-    { label: 'Makkah to Madinah', href: '/routes/makkah-to-madinah-taxi' },
+    { label: 'Makkah to Madinah', href: '/services/makkah-madinah-taxi' },
     { label: 'Madinah Airport to Hotel', href: '/routes/madinah-airport-to-hotel' },
     { label: 'Jeddah to Madinah', href: '/routes/jeddah-airport-to-madinah' },
     { label: 'Makkah to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport' },
@@ -298,7 +298,7 @@ export default function TrackBookingPage() {
                 <p className={`mt-4 max-w-3xl ${prose}`}>
                     Planning more trips? See our{' '}
                     <Link href="/services/hotel-transfers" className={link}>Makkah &amp; Madinah hotel transfer</Link>,{' '}
-                    <Link href="/routes/makkah-to-madinah-taxi" className={link}>Makkah to Madinah taxi</Link> and{' '}
+                    <Link href="/services/makkah-madinah-taxi" className={link}>Makkah to Madinah taxi</Link> and{' '}
                     <Link href="/services/ramadan-transport" className={link}>Ramadan transport</Link> pages, or{' '}
                     <Link href="/contact" className={link}>contact us</Link>.
                 </p>

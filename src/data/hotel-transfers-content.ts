@@ -34,7 +34,7 @@ export const WHY_US = [
 export const TRANSFER_PICKER = [
     ['Landing at King Abdulaziz Airport, Jeddah', 'Airport to Makkah hotel', '/services/airport-transfers'],
     ['Landing at Prince Mohammad bin Abdulaziz Airport, Madinah', 'Airport to Madinah hotel', '/services/madinah-airport-transfer'],
-    ['Moving between the two holy cities', 'Makkah hotel to Madinah hotel, or the reverse', '/routes/makkah-to-madinah-taxi'],
+    ['Moving between the two holy cities', 'Makkah hotel to Madinah hotel, or the reverse', '/services/makkah-madinah-taxi'],
     ['Arriving on the Haramain train', 'Station to hotel', '#types'],
     ['Staying in a shuttle area hotel', 'Hotel to Haram drop off at prayer times', '#makkah-hotels'],
     ['Visiting the historic sites', 'Ziyarah tour from your hotel', '/services/ziyarat-tours'],
@@ -188,7 +188,7 @@ export const TRUST = [
 
 export const SERVICES = [
     { label: 'Jeddah airport to Makkah hotel', href: '/services/airport-transfers', text: 'the driver calls you after landing and meets you at Terminal 1, the North Terminal or the Hajj Terminal.' },
-    { label: 'Makkah to Madinah taxi', href: '/routes/makkah-to-madinah-taxi', text: 'the Makkah hotel to Madinah hotel transfer, with an Abyar Ali or Badr stop on request.' },
+    { label: 'Makkah to Madinah taxi', href: '/services/makkah-madinah-taxi', text: 'the Makkah hotel to Madinah hotel transfer, with an Abyar Ali or Badr stop on request.' },
     { label: 'Madinah airport transfer', href: '/services/madinah-airport-transfer', text: 'to any hotel in the central area or on Quba Road.' },
     { label: 'Ziyarah tours', href: '/services/ziyarat-tours', text: `Makkah and Madinah historic sites from your hotel door, hourly from SAR ${HOURLY_FROM}.` },
     { label: 'Ramadan transport', href: '/services/ramadan-transport', text: 'prayer timed Haram drop offs and last ten nights pickups.' },

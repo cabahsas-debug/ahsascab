@@ -224,7 +224,7 @@ export default function HotelTransfersPage() {
                     Ask for our full rate list on WhatsApp {BUSINESS_PHONE.display} and you get every route and car in one message,
                     in under 5 minutes. For route details, see the{' '}
                     <Link href="/routes/jeddah-airport-to-makkah" className={link}>Jeddah airport to Makkah</Link> and{' '}
-                    <Link href="/routes/makkah-to-madinah-taxi" className={link}>Makkah to Madinah taxi</Link> pages.
+                    <Link href="/services/makkah-madinah-taxi" className={link}>Makkah to Madinah taxi</Link> pages.
                 </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                     <QA q="What is the cost of a taxi from Makkah to Madinah?">

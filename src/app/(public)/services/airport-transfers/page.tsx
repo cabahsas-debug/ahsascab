@@ -375,7 +375,7 @@ export default function AirportTransfersPage() {
                 <p className="mt-8 max-w-3xl leading-relaxed text-slate-700">
                     After Umrah, many families add a tour of the historical sites. See our{' '}
                     <Link href="/services/ziyarat-tours" className={link}>ziyarat places in Makkah guide</Link> and the{' '}
-                    <Link href="/routes/makkah-to-madinah-taxi" className={link}>Makkah to Madinah taxi</Link> page for the next part
+                    <Link href="/services/makkah-madinah-taxi" className={link}>Makkah to Madinah taxi</Link> page for the next part
                     of your trip.
                 </p>
             </Section>

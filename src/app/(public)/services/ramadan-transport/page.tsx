@@ -208,7 +208,7 @@ export default function RamadanTransportPage() {
                 <p className={`mt-4 ${prose}`}>
                     If your route is not listed, such as Riyadh, Dammam or Yanbu to Makkah, send it on WhatsApp and we quote it in
                     under 5 minutes; distances are on our <Link href="/services/intercity-transfer" className={link}>intercity travel</Link> page.
-                    Need the full route guide? See our <Link href="/routes/makkah-to-madinah-taxi" className={link}>Makkah to Madinah taxi</Link>{' '}
+                    Need the full route guide? See our <Link href="/services/makkah-madinah-taxi" className={link}>Makkah to Madinah taxi</Link>{' '}
                     and <Link href="/routes/jeddah-airport-to-makkah" className={link}>Jeddah airport to Makkah</Link> pages for pickup
                     points and ihram stops, and our <Link href="/services/airport-transfers" className={link}>airport transfers Jeddah</Link>{' '}
                     guide for terminal maps.
