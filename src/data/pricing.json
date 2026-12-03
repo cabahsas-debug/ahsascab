@@ -106,7 +106,7 @@
             "slug": "jeddah-airport-to-makkah",
             "seo": {
                 "title": "Jeddah Airport to Makkah Taxi",
-                "description": "Best Taxi Jeddah Airport to Makkah. Official & licensed drivers. Luxury GMC, Staria & Camry. Meet & Greet at KAIA Terminal 1. Book now from 250 SAR.",
+                "description": "Best Taxi Jeddah Airport to Makkah. Official & licensed drivers. Luxury GMC, Staria & Camry. Meet & Greet at KAIA Terminal 1. Book now from 200 SAR.",
                 "keywords": [
                     "Jeddah Airport to Makkah taxi",
                     "Jeddah airport transfer",
@@ -192,13 +192,13 @@
             },
             "distance": "100 km",
             "time": "1 hr 30 min",
-            "baseRate": 250,
+            "baseRate": 200,
             "customRates": {
-                "camry": 250,
-                "hiace": 350,
-                "gmc": 500,
-                "starex": 300,
-                "staria": 300,
+                "camry": 200,
+                "hiace": 300,
+                "gmc": 350,
+                "starex": 250,
+                "staria": 250,
                 "coaster": 550
             }
         },
@@ -318,7 +318,7 @@
             "slug": "makkah-to-jeddah-airport",
             "seo": {
                 "title": "Makkah to Jeddah Airport Taxi",
-                "description": "Guaranteed pickup from your Makkah hotel to Jeddah Airport (KAIA). Punctual drivers, 24/7 service. Ensure you catch your flight on time. From 200 SAR.",
+                "description": "Guaranteed pickup from your Makkah hotel to Jeddah Airport (KAIA). Punctual drivers, 24/7 service. Ensure you catch your flight on time. From 150 SAR.",
                 "keywords": [
                     "Makkah to Jeddah Airport taxi",
                     "Makkah to KAIA taxi",
@@ -402,14 +402,14 @@
             },
             "distance": "100 km",
             "time": "1 hr 30 min",
-            "baseRate": 200,
+            "baseRate": 150,
             "customRates": {
-                "camry": 200,
-                "hiace": 350,
-                "gmc": 500,
-                "starex": 300,
-                "staria": 300,
-                "coaster": 550
+                "camry": 150,
+                "hiace": 250,
+                "gmc": 300,
+                "starex": 200,
+                "staria": 200,
+                "coaster": 400
             }
         },
         {
