@@ -14,7 +14,7 @@ export default function Footer() {
     const { contact, general } = settings;
 
     const popularRoutes = [
-        { label: "Jeddah Airport to Makkah", href: "/routes/jeddah-airport-to-makkah" },
+        { label: "Jeddah Airport to Makkah", href: "/services/jeddah-airport-transfer" },
         { label: "Makkah to Madinah Taxi", href: "/services/makkah-madinah-taxi" },
         { label: "Madinah Airport to Hotel", href: "/services/madinah-airport-transfer" },
         { label: "Jeddah to Madinah", href: "/routes/jeddah-airport-to-madinah" },

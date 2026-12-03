@@ -97,6 +97,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/routes/jeddah-airport-to-makkah',
+        destination: '/services/jeddah-airport-transfer',
+        permanent: true,
+      },
+      {
         source: '/routes/makkah-to-madinah-taxi',
         destination: '/services/makkah-madinah-taxi',
         permanent: true,

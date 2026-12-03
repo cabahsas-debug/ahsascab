@@ -57,7 +57,7 @@ const LOOKUP_FIXES = [
 ];
 
 const ROUTES = [
-    { label: 'Jeddah Airport to Makkah', href: '/routes/jeddah-airport-to-makkah' },
+    { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Makkah to Madinah', href: '/services/makkah-madinah-taxi' },
     { label: 'Madinah Airport to Hotel', href: '/routes/madinah-airport-to-hotel' },
     { label: 'Jeddah to Madinah', href: '/routes/jeddah-airport-to-madinah' },

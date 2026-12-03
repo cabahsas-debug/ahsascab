@@ -179,7 +179,7 @@ export const OUR_SERVICES = [
     { text: 'All our taxi services in Makkah', href: '/' },
     { text: 'VIP transport with GMC Yukons and licensed chauffeurs', href: '/services/vip-transport' },
     { text: 'Jeddah airport pickups and drop offs at all terminals' },
-    { text: 'Jeddah airport to Makkah transfers and Makkah hotel to airport returns', href: '/routes/jeddah-airport-to-makkah' },
+    { text: 'Jeddah airport to Makkah transfers and Makkah hotel to airport returns', href: '/services/jeddah-airport-transfer' },
     { text: 'Jeddah airport to Madinah, Taif and KAEC', href: '/routes/jeddah-airport-to-madinah' },
     { text: 'Makkah to Madinah intercity transfers', href: '/services/makkah-madinah-taxi' },
     { text: 'Makkah and Madinah ziyarat tours', href: '/services/ziyarat-tours' },

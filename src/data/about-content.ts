@@ -48,7 +48,7 @@ export const CONTACT_HOURS = [
 ];
 
 export const POPULAR_ROUTES = [
-    { label: 'Jeddah Airport to Makkah', href: '/routes/jeddah-airport-to-makkah', price: from('jed-mak') },
+    { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer', price: from('jed-mak') },
     { label: 'Makkah to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport', price: from('mak-jed') },
     { label: 'Makkah to Madinah', href: '/services/makkah-madinah-taxi', price: from('mak-mad') },
     { label: 'Jeddah Airport to Madinah', href: '/routes/jeddah-airport-to-madinah', price: from('jed-mad') },
