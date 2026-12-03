@@ -35,12 +35,16 @@ export const VEHICLE_CARDS = [
     { title: 'Toyota Coaster: Umrah Groups', href: '/fleet/toyota-coaster', text: 'The Coaster carries 17 to 21 people with a full luggage hold. Group leaders use it to keep everyone on one schedule from Makkah to Madinah.' },
 ];
 
+const makMad = FARE_ROUTES.find((r) => r.id === 'mak-mad')!.fares;
+const sar = (id: FareVehicleId) => `SAR ${makMad[id]}`;
+export const MAK_MAD_FROM = makMad.camry;
+
 export const FARES = [
-    ['Camry', '400 to 460', 'Quote on WhatsApp'],
-    ['Staria or Starex', '550 to 600', 'Quote on WhatsApp'],
-    ['Hiace', '600 to 700', 'Quote on WhatsApp'],
-    ['GMC Yukon', '800 to 1,100', 'Quote on WhatsApp'],
-    ['Coaster', '1,150 to 1,200', 'Quote on WhatsApp'],
+    ['Camry', '400 to 460', sar('camry')],
+    ['Staria or Starex', '550 to 600', sar('staria')],
+    ['Hiace', '600 to 700', sar('hiace')],
+    ['GMC Yukon', '800 to 1,100', sar('gmc')],
+    ['Coaster', '1,150 to 1,200', sar('coaster')],
 ];
 
 export const TRAIN_VS_CAR = [
@@ -146,7 +150,7 @@ export const OTHER_ROUTES = [
 ];
 
 export const MM_FAQS: FaqItem[] = [
-    { question: 'How much is a taxi from Makkah to Madinah?', answer: 'Pilgrims report SAR 400 to 600 for a private car on normal days, more for a GMC or Coaster. We give one fixed price per car on WhatsApp before you travel.' },
+    { question: 'How much is a taxi from Makkah to Madinah?', answer: `Pilgrims report SAR 400 to 600 for a private car on normal days, more for a GMC or Coaster. Ours is fixed per car, from SAR ${makMad.camry} in a Camry and SAR ${makMad.staria} in a Staria, confirmed on WhatsApp before you travel.` },
     { question: 'How long is the taxi ride from Makkah to Madinah?', answer: 'About 4 to 5 hours for 450 km, including one stop for prayer and food.' },
     { question: 'What time does the taxi leave?', answer: 'Whenever you choose. The car is booked for you, so there is no timetable. Most pilgrims leave after Fajr.' },
     { question: 'Do I pay in advance?', answer: 'No. Pay cash or card after the ride.' },
