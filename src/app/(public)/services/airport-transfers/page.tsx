@@ -274,7 +274,7 @@ export default function AirportTransfersPage() {
                 <p className="mt-4 leading-relaxed text-slate-700">
                     Get your exact price in one message. Send your hotel name and group size on WhatsApp ({BUSINESS_PHONE.display}).
                     Route details:{' '}
-                    <Link href="/routes/jeddah-airport-to-makkah" className={link}>Jeddah airport to Makkah taxi</Link>
+                    <Link href="/services/jeddah-airport-transfer" className={link}>Jeddah airport to Makkah taxi</Link>
                     {' · '}
                     <Link href="/routes/jeddah-airport-to-madinah" className={link}>Jeddah airport to Madinah transfer</Link>
                     {' · '}

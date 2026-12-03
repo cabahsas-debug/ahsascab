@@ -26,7 +26,7 @@ export const KEY_FACTS = [
 ];
 
 export const TRIP_PICKER = [
-    ['Landing at King Abdulaziz Airport (Terminal 1, North Terminal or Terminal 4)', 'Airport pickup to your Makkah hotel', 'Jeddah airport to Makkah', '/routes/jeddah-airport-to-makkah'],
+    ['Landing at King Abdulaziz Airport (Terminal 1, North Terminal or Terminal 4)', 'Airport pickup to your Makkah hotel', 'Jeddah airport to Makkah', '/services/jeddah-airport-transfer'],
     ['Staying in Makkah and going to Taraweeh or Qiyam', 'Hotel to Haram drop off and pickup', 'Haram drop offs', '/services/hotel-transfers'],
     ['Moving between the two holy cities', 'Private intercity car', 'Makkah to Madinah taxi', '/services/makkah-madinah-taxi'],
     ['Landing at Prince Mohammad bin Abdulaziz Airport', 'Madinah airport pickup', 'Madinah airport transfer', '/services/madinah-airport-transfer'],
