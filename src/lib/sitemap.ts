@@ -58,7 +58,7 @@ const PAGE_LASTMOD: Record<string, string> = {
 };
 
 // Route slugs that now 301 to a service page (see next.config.ts); keep them out of the sitemap.
-const REDIRECTED_ROUTES = new Set(['makkah-to-madinah-taxi', 'jeddah-airport-to-makkah']);
+const REDIRECTED_ROUTES = new Set(['makkah-to-madinah-taxi', 'jeddah-airport-to-makkah', 'madinah-airport-to-hotel']);
 
 export function getSiteUrl(): string {
     return getBaseUrl().replace(/\/+$/, '');
