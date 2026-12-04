@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronRight, Home } from 'lucide-react';
 import { generateBreadcrumbSchema } from '@/lib/schema';
 import { getBaseUrl } from '@/lib/url-utils';
+import { UMRAH_TAXI_HUB } from '@/lib/site-paths';
 
 interface BreadcrumbsProps {
     overrideLastItem?: string;
@@ -40,12 +41,18 @@ export default function Breadcrumbs({ overrideLastItem, className = '', hideJson
         return segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     };
 
+    // /services itself redirects to the hub page, so link the "Services" crumb there directly.
+    const segmentPath = (index: number) => {
+        const path = `${homeLink === '/' ? '' : homeLink}/${displaySegments.slice(0, index + 1).join('/')}`;
+        return path === '/services' ? UMRAH_TAXI_HUB : path;
+    };
+
     const baseUrl = getBaseUrl();
     const breadcrumbItems = [
         { name: 'Home', item: `${baseUrl}${homeLink}` },
         ...displaySegments.map((segment, index) => ({
             name: (index === displaySegments.length - 1 && overrideLastItem) ? overrideLastItem : formatSegment(segment),
-            item: `${baseUrl}${homeLink === '/' ? '' : homeLink}/${displaySegments.slice(0, index + 1).join('/')}`
+            item: `${baseUrl}${segmentPath(index)}`
         }))
     ];
 
@@ -77,7 +84,7 @@ export default function Breadcrumbs({ overrideLastItem, className = '', hideJson
                     // If multi-app, prepend /appRoot. If not, just /seg1...
                     const path = isMultiApp
                         ? `/${appRoot}/${displaySegments.slice(0, index + 1).join('/')}`
-                        : `/${displaySegments.slice(0, index + 1).join('/')}`;
+                        : segmentPath(index);
 
                     // If it's the last item and we have an override (e.g., Article Title)
                     const displayText = (isLast && overrideLastItem)

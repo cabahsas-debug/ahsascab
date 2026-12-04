@@ -12,7 +12,7 @@ export interface SitemapEntry {
 // or paths without a page (they would 404).
 const STATIC_PAGES = [
     '',
-    '/services',
+    '/umrah-taxi-service-saudi-arabia',
     '/fleet',
     '/routes',
     '/blog',
@@ -46,6 +46,7 @@ const PAGE_LASTMOD: Record<string, string> = {
     '/about': '2026-12-01',
     '/contact': '2026-11-29',
     '/track-booking': '2026-12-02',
+    '/umrah-taxi-service-saudi-arabia': '2026-12-04',
     '/services/makkah-madinah-taxi': '2026-12-03',
     '/services/jeddah-airport-transfer': '2026-12-03',
     '/services/madinah-airport-transfer': '2026-12-04',

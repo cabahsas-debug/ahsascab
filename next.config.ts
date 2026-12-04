@@ -97,6 +97,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/services',
+        destination: '/umrah-taxi-service-saudi-arabia',
+        permanent: true,
+      },
+      {
         source: '/routes/madinah-airport-to-hotel',
         destination: '/services/madinah-airport-transfer',
         permanent: true,
