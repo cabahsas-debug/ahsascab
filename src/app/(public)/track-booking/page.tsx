@@ -59,7 +59,7 @@ const LOOKUP_FIXES = [
 const ROUTES = [
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Makkah to Madinah', href: '/services/makkah-madinah-taxi' },
-    { label: 'Madinah Airport to Hotel', href: '/routes/madinah-airport-to-hotel' },
+    { label: 'Madinah Airport to Hotel', href: '/services/madinah-airport-transfer' },
     { label: 'Jeddah to Madinah', href: '/routes/jeddah-airport-to-madinah' },
     { label: 'Makkah to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport' },
     { label: 'Ziyarat tours to Masjid Quba, Mount Uhud, Cave Hira and Masjid al Qiblatain', href: '/services/ziyarat-tours' },

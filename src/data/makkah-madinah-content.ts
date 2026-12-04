@@ -143,7 +143,7 @@ export const SCAM_TIPS = [
 export const OTHER_ROUTES = [
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer', text: `Arrivals pickup to your Makkah hotel, from SAR ${JED_MAK_CAMRY} in a Camry` },
     { label: 'Makkah to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport', text: 'Hotel lobby to departures' },
-    { label: 'Madinah Airport to hotel', href: '/routes/madinah-airport-to-hotel', text: 'Arrivals pickup to the Central Area' },
+    { label: 'Madinah Airport to hotel', href: '/services/madinah-airport-transfer', text: 'Arrivals pickup to the Central Area' },
     { label: 'Jeddah to Madinah', href: '/routes/jeddah-airport-to-madinah', text: 'Airport or city to your Madinah hotel' },
     { label: 'Makkah hotel transfers', href: '/services/hotel-transfers', text: 'Hotel to hotel inside Makkah' },
     { label: 'Ziyarat in Makkah and Madinah', href: '/services/ziyarat-tours', text: 'Jabal Al Nour, Jabal Thawr, Quba, Uhud and more' },
