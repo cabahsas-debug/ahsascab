@@ -1,3 +1,5 @@
+import { UMRAH_TAXI_HUB } from '@/lib/site-paths';
+
 export interface NavLink {
     href: string;
     label: string;
@@ -21,7 +23,7 @@ export const navigationLinks: NavLink[] = [
         ]
     },
     {
-        href: '/services',
+        href: UMRAH_TAXI_HUB,
         label: 'Services',
         children: [
             { href: '/services/ramadan-transport', label: 'Ramadan 2026 Transport' },

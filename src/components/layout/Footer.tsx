@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { UMRAH_TAXI_HUB } from '@/lib/site-paths';
 import { Send } from 'lucide-react';
 import { useSettings } from '@/context/SettingsContext';
 import FooterTrustBar from './FooterTrustBar';
@@ -70,7 +71,7 @@ export default function Footer() {
                                 </li>
                             ))}
                             <li>
-                                <Link href="/services" className="text-primary text-sm font-bold mt-2 inline-block hover:underline">
+                                <Link href={UMRAH_TAXI_HUB} className="text-primary text-sm font-bold mt-2 inline-block hover:underline">
                                     View All Routes →
                                 </Link>
                             </li>
