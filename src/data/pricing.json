@@ -1066,14 +1066,14 @@
             },
             "distance": "20 km",
             "time": "25 min",
-            "baseRate": 150,
+            "baseRate": 80,
             "customRates": {
-                "camry": 150,
-                "hiace": 250,
-                "gmc": 300,
-                "starex": 200,
-                "staria": 250,
-                "coaster": 400
+                "camry": 80,
+                "hiace": 150,
+                "gmc": 200,
+                "starex": 100,
+                "staria": 100,
+                "coaster": 300
             }
         },
         {
@@ -1164,13 +1164,13 @@
             },
             "distance": "20 km",
             "time": "25 min",
-            "baseRate": 120,
+            "baseRate": 150,
             "customRates": {
-                "camry": 120,
+                "camry": 150,
                 "hiace": 250,
-                "gmc": 300,
+                "gmc": 250,
                 "starex": 200,
-                "staria": 250,
+                "staria": 200,
                 "coaster": 400
             }
         },
@@ -1348,14 +1348,14 @@
             },
             "distance": "400 km",
             "time": "4 hrs",
-            "baseRate": 500,
+            "baseRate": 400,
             "customRates": {
-                "camry": 500,
+                "camry": 400,
                 "hiace": 600,
-                "gmc": 1000,
+                "gmc": 900,
                 "starex": 500,
-                "staria": 550,
-                "coaster": 1100
+                "staria": 500,
+                "coaster": 900
             }
         },
         {
@@ -1632,14 +1632,14 @@
             },
             "distance": "400 km",
             "time": "4 hrs",
-            "baseRate": 500,
+            "baseRate": 350,
             "customRates": {
-                "camry": 500,
-                "hiace": 600,
-                "gmc": 1000,
-                "starex": 500,
-                "staria": 550,
-                "coaster": 1100
+                "camry": 350,
+                "hiace": 500,
+                "gmc": 800,
+                "starex": 400,
+                "staria": 400,
+                "coaster": 800
             }
         }
     ],
