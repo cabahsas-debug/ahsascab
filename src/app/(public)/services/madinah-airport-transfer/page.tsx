@@ -18,7 +18,7 @@ import {
 
 const PATH = '/services/madinah-airport-transfer';
 const TITLE = 'Madinah Airport to Hotel Taxi Fare | From SAR 150';
-const DESCRIPTION = 'Madinah airport to hotel taxi fare from SAR 150 per car. Your driver meets you at arrivals and reaches Masjid an Nabawi in about 25 minutes. Pay after the ride.';
+const DESCRIPTION = 'Madinah airport to hotel taxi fare from SAR 150 per car. Your driver meets you at arrivals and reaches Masjid an Nabawi in 25 minutes. Pay after the ride.';
 const HERO_IMAGE = '/images/routes/madinah-airport-hero.png';
 const WHATSAPP = getWhatsAppLink('Assalamu alaikum, Madinah airport to hotel. Flight number: , date: , passengers: , bags: , hotel: ');
 
