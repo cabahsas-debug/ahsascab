@@ -48,6 +48,7 @@ const PAGE_LASTMOD: Record<string, string> = {
     '/track-booking': '2026-12-02',
     '/services/makkah-madinah-taxi': '2026-12-03',
     '/services/jeddah-airport-transfer': '2026-12-03',
+    '/services/madinah-airport-transfer': '2026-12-04',
     '/services/airport-transfers': '2026-12-02',
     '/services/hotel-transfers': '2026-12-02',
     '/services/intercity-transfer': '2026-12-02',
