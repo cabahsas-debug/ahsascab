@@ -1431,7 +1431,7 @@ export default function BookingPage() {
                 {/* Security Badge */}
                 <div className="flex items-center justify-center gap-2 text-xs text-slate-400">
                     <ShieldCheck size={14} />
-                    <span>Your data is encrypted and secure. We never share your details. (Official License #12345)</span>
+                    <span>Your details are used only for your ride. See our <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.</span>
                 </div>
             </motion.div>
         );
