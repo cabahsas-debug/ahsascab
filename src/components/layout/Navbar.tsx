@@ -46,7 +46,7 @@ export default function Navbar() {
     }, [pathname, setIsMenuOpen]);
 
     // Routes that have a light background physically at the top (no hero image)
-    const lightRoutes = ['/booking', '/track-booking', '/contact'];
+    const lightRoutes = ['/booking', '/track-booking', '/contact', '/privacy', '/terms', '/disclaimer', '/cookie-preferences'];
     const isLightPage = lightRoutes.includes(pathname);
     const showDarkNav = scrolled || isLightPage || isMenuOpen;
 
@@ -65,7 +65,7 @@ export default function Navbar() {
 
                 {/* Mobile Menu Button */}
                 <button
-                    className={`xl:hidden p-2 transition-colors relative z-50 ${scrolled ? 'text-secondary hover:text-primary' : 'text-white hover:text-primary'}`}
+                    className={`xl:hidden p-2 transition-colors relative z-50 ${showDarkNav ? 'text-secondary hover:text-primary' : 'text-white hover:text-primary'}`}
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isMenuOpen}
