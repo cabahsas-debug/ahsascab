@@ -81,7 +81,7 @@ export default function CookiePreferences() {
     ];
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-950 pt-28 pb-12 md:pt-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             {/* Background Decoration */}
             <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-gray-900 to-transparent opacity-10 pointer-events-none" />
             <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-gold-500/5 rounded-full blur-3xl pointer-events-none" />
