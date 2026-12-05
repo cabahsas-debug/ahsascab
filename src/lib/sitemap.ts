@@ -57,6 +57,7 @@ const PAGE_LASTMOD: Record<string, string> = {
     '/services/ramadan-transport': '2026-12-02',
     '/services/vip-transport': '2026-12-02',
     '/routes/makkah-to-jeddah-airport': '2026-12-05',
+    '/routes/jeddah-airport-to-madinah': '2026-12-05',
 };
 
 // Route slugs that now 301 to a service page (see next.config.ts); keep them out of the sitemap.
