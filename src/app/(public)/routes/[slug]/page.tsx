@@ -13,10 +13,13 @@ import { generateProductSchema } from '@/lib/schema';
 import { getRouteImage } from '@/lib/route-images';
 import RouteSEOContent from '@/components/routes/RouteSEOContent';
 
+// Slugs with their own static page under /routes (a static folder wins over [slug]).
+const DEDICATED_ROUTE_PAGES = new Set(['makkah-to-jeddah-airport']);
+
 // Generate static params for all routes in pricing.json
 export async function generateStaticParams() {
     return pricingData.routes
-        .filter((r) => r.slug)
+        .filter((r) => r.slug && !DEDICATED_ROUTE_PAGES.has(r.slug))
         .map((route) => ({
             slug: route.slug,
         }));
@@ -158,7 +161,7 @@ export default async function RouteDetail({ params }: Props) {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {pricingData.vehicles.map((vehicle) => {
-                            const price = (route.customRates as any)[vehicle.id];
+                            const price = (route.customRates as Record<string, number | undefined>)[vehicle.id];
                             if (!price) return null;
 
                             return (
