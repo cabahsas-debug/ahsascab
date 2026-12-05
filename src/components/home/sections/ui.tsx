@@ -99,7 +99,8 @@ interface DataTableProps {
 export function DataTable({ caption, headers, rows, stickyFirstColumn }: DataTableProps) {
     const sticky = stickyFirstColumn ? 'sticky left-0 z-10' : '';
     return (
-        <div className="overflow-x-auto rounded-[15px] border border-slate-200 bg-white shadow-sm" tabIndex={0} role="region" aria-label={caption}>
+        // contain:inline-size stops the 720px table from widening a parent grid column on phones; the table scrolls inside instead.
+        <div className="w-full overflow-x-auto rounded-[15px] border border-slate-200 bg-white shadow-sm [contain:inline-size]" tabIndex={0} role="region" aria-label={caption}>
             <table className="w-full min-w-[720px] text-left text-sm md:text-[15px]">
                 <caption className="sr-only">{caption}</caption>
                 <thead className="bg-secondary text-white">

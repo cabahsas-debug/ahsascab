@@ -35,6 +35,8 @@ export default function Footer() {
         { href: "/services/intercity-transfer", label: "Intercity Transfer" },
         { href: "/services/vip-transport", label: "VIP Transport" },
         { href: "/services/ramadan-transport", label: "Ramadan Services" },
+        { href: "/our-process", label: "How It Works" },
+        { href: "/feedback", label: "Feedback" },
     ];
 
     const fleetLinks = [
