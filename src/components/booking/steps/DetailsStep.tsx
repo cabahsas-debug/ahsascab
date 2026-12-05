@@ -76,7 +76,7 @@ export default function DetailsStep({ data, updateData, onBack }: DetailsStepPro
                 </div>
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Booking Requested!</h2>
                 <p className="text-slate-500 mt-4 max-w-sm mx-auto">
-                    We've received your request. Our team will contact you on WhatsApp shortly to confirm availability.
+                    We&apos;ve received your request. Our team will contact you on WhatsApp shortly to confirm availability.
                 </p>
                 <div className="mt-10 flex flex-col gap-3">
                     <Link href="/" className="px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-slate-800 transition-all">
@@ -285,6 +285,11 @@ export default function DetailsStep({ data, updateData, onBack }: DetailsStepPro
                         </>
                     )}
                 </button>
+                <p className="mt-3 text-center text-xs text-slate-500">
+                    By booking you agree to our{' '}
+                    <Link href="/terms" className="font-semibold underline-offset-2 hover:underline">Terms</Link> and{' '}
+                    <Link href="/privacy" className="font-semibold underline-offset-2 hover:underline">Privacy Policy</Link>.
+                </p>
             </div>
         </div>
     );

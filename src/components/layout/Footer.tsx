@@ -151,10 +151,12 @@ export default function Footer() {
                         {general.footerText}
                     </div>
 
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                         <Link href="/privacy" className="text-white/40 text-xs hover:text-primary transition-colors">Privacy Policy</Link>
                         <span className="text-white/10">|</span>
                         <Link href="/terms" className="text-white/40 text-xs hover:text-primary transition-colors">Terms & Conditions</Link>
+                        <span className="text-white/10">|</span>
+                        <Link href="/disclaimer" className="text-white/40 text-xs hover:text-primary transition-colors">Disclaimer</Link>
                         <span className="text-white/10">|</span>
                         <Link href="/about" className="text-white/40 text-xs hover:text-primary transition-colors">About Us</Link>
                     </div>
