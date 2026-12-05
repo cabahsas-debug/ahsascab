@@ -10,7 +10,7 @@ import Hero from '@/components/common/Hero';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
-import { GOOGLE_RATING } from '@/data/home-content';
+import { DRIVERS, GOOGLE_RATING } from '@/data/home-content';
 import {
     ARABIC, CAR_PHOTOS, CHECKLIST, COMPARE, DRIVER_PHOTOS, DEPARTURE_TIMES, F, FARE_TABLE, INBOUND_FROM, LUGGAGE, MJ_FAQS, OTHER_ROUTES, PICKUP_AREAS,
     QUICK_FACTS, ROUTE_STEPS, TERMINALS, TIMELINE_16, TIPS, TRUST,
@@ -399,6 +399,7 @@ export default function MakkahToJeddahAirportPage() {
                             </li>
                         ))}
                     </ul>
+                    <p className={`mt-4 ${prose}`}>Our drivers: {DRIVERS.join(', ')}.</p>
                 </div>
                 <div className="mt-10">
                     <SubHeading>What Pilgrims Say</SubHeading>
