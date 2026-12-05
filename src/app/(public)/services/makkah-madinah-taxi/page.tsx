@@ -117,7 +117,7 @@ export default function MakkahMadinahTaxiPage() {
                     </div>
                     <div>
                         <SectionHeading title="Quick Facts" />
-                        <DataTable caption="Makkah to Madinah taxi quick facts" headers={['Quick facts', 'Details']} rows={QUICK_FACTS} stickyFirstColumn />
+                        <DataTable caption="Quick facts for the hotel to hotel ride" headers={['Quick facts', 'Details']} rows={QUICK_FACTS} stickyFirstColumn />
                     </div>
                 </div>
             </Section>
@@ -158,7 +158,7 @@ export default function MakkahMadinahTaxiPage() {
                     intro="Pick the car by people and bags, not by price alone. A tight car for 450 km is a long four hours, and children count as passengers."
                 />
                 <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
-                    <DataTable caption="Vehicles for the Makkah to Madinah taxi" headers={['Vehicle', 'Passengers', 'Large suitcases', 'Best for']} rows={VEHICLES} stickyFirstColumn />
+                    <DataTable caption="Vehicles for the drive between the two Holy Cities" headers={['Vehicle', 'Passengers', 'Large suitcases', 'Best for']} rows={VEHICLES} stickyFirstColumn />
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] bg-white shadow-lg">
                         <Image src="/images/fleet/staria.png" alt="Hyundai Staria for the Makkah to Madinah trip" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain p-6" />
                     </div>
