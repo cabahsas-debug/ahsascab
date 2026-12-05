@@ -14,7 +14,7 @@ import { getRouteImage } from '@/lib/route-images';
 import RouteSEOContent from '@/components/routes/RouteSEOContent';
 
 // Slugs with their own static page under /routes (a static folder wins over [slug]).
-const DEDICATED_ROUTE_PAGES = new Set(['makkah-to-jeddah-airport']);
+const DEDICATED_ROUTE_PAGES = new Set(['makkah-to-jeddah-airport', 'jeddah-airport-to-madinah']);
 
 // Generate static params for all routes in pricing.json
 export async function generateStaticParams() {
