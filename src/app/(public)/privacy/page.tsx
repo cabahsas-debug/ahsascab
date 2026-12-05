@@ -1,97 +1,277 @@
-import { getBaseUrl } from '@/lib/url-utils';
-import styles from './privacy.module.css';
-import { Mail, Phone, MapPin } from 'lucide-react';
-import FadeIn from '@/components/common/FadeIn';
-import { getSettings } from '@/lib/settings-storage';
-import { BUSINESS_ADDRESS_LINE, BUSINESS_PHONE } from '@/lib/contact';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { constructMetadata } from '@/lib/metadata';
+import { getBaseUrl } from '@/lib/url-utils';
+import { businessSchemaId } from '@/lib/schema-server';
+import { BUSINESS_ADDRESS_LINE, BUSINESS_EMAIL, BUSINESS_PHONE } from '@/lib/contact';
+import { getWhatsAppLink } from '@/lib/whatsapp';
+import Breadcrumbs from '@/components/common/Breadcrumbs';
+import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
+import { FaqList, NumberedList, faqPageSchema } from '@/components/services/ContentBlocks';
+import {
+    AT_A_GLANCE, COLLECT, COVERS, PRIVACY_FAQS, PRIVACY_UPDATED, RELATED, RETENTION, RIGHTS, SECURITY, SHARING, USES, WHO_WE_ARE,
+} from '@/data/privacy-content';
 
-export async function generateMetadata() {
-    return constructMetadata({
-        title: "Privacy Policy | Ahsas Cab",
-        description: "Our privacy practices and policies for protecting your data.",
-        canonicalUrl: '/privacy',
-        noIndex: true,
-    });
+const PATH = '/privacy';
+const TITLE = 'Privacy Policy | Ahsas Cab Makkah';
+const DESCRIPTION = `How Ahsas Cab collects, uses and protects your booking, flight and passport details under Saudi PDPL. Questions? WhatsApp ${BUSINESS_PHONE.display}.`;
+const WHATSAPP = getWhatsAppLink('Assalamu alaikum, I have a question about my personal data. Name: , phone: , request: ');
+
+const link = 'font-semibold text-amber-700 underline-offset-4 hover:underline';
+const prose = 'leading-relaxed text-slate-700';
+
+export async function generateMetadata(): Promise<Metadata> {
+    const meta = await constructMetadata({ title: TITLE, description: DESCRIPTION, canonicalUrl: PATH });
+    return {
+        ...meta,
+        title: { absolute: TITLE },
+        openGraph: { ...meta.openGraph, title: TITLE },
+        twitter: { ...meta.twitter, title: TITLE },
+    };
 }
 
-export default async function PrivacyPage() {
-    const settings = await getSettings();
-    const phone = BUSINESS_PHONE.display;
-    const email = settings.contact.email || 'info@ahsascab.com';
-    const address = BUSINESS_ADDRESS_LINE;
+function schema() {
+    const baseUrl = getBaseUrl();
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebPage',
+                '@id': `${baseUrl}${PATH}#webpage`,
+                url: `${baseUrl}${PATH}`,
+                name: TITLE,
+                description: DESCRIPTION,
+                inLanguage: 'en',
+                datePublished: PRIVACY_UPDATED.iso,
+                dateModified: PRIVACY_UPDATED.iso,
+                about: { '@id': businessSchemaId(baseUrl) },
+                publisher: { '@id': businessSchemaId(baseUrl) },
+            },
+            faqPageSchema(PRIVACY_FAQS, `${baseUrl}${PATH}#faq`),
+        ],
+    };
+}
 
+const WhatsAppLink = () => (
+    <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={link}>{BUSINESS_PHONE.display}</a>
+);
+const EmailLink = () => <a href={`mailto:${BUSINESS_EMAIL}`} className={link}>{BUSINESS_EMAIL}</a>;
+
+export default function PrivacyPage() {
     return (
-        <div className={styles.container}>
-            <FadeIn>
-                <div className={styles.header}>
-                    <h1 className={styles.title}>Privacy Policy</h1>
-                    <p className={styles.subtitle}>Last Updated: November 2025</p>
+        <main className="overflow-x-hidden bg-white font-sans">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema()) }} />
+
+            {/* Header */}
+            <Section className="pt-28 md:pt-32">
+                <Breadcrumbs overrideLastItem="Privacy Policy" />
+                <h1 className="mt-4 font-playfair text-4xl font-bold text-slate-900 md:text-5xl">Privacy Policy</h1>
+                <p className="mt-3 text-sm text-slate-500">
+                    Effective date: <time dateTime={PRIVACY_UPDATED.iso}>{PRIVACY_UPDATED.label}</time>
+                </p>
+                <div className="mt-6 max-w-3xl space-y-4">
+                    <p className={`text-base md:text-lg ${prose}`}>
+                        Ahsas Cab carries pilgrims and visitors between Jeddah, Makkah and Madinah. To pick you up on time, we need some
+                        details about you and your trip. This policy explains, in plain words, what we collect, why we need it, who sees it
+                        and how you can control it.
+                    </p>
+                    <p className={prose}>
+                        We follow the Personal Data Protection Law of the Kingdom of Saudi Arabia (PDPL) and its Implementing Regulations,
+                        overseen by the Saudi Data and Artificial Intelligence Authority (SDAIA).
+                    </p>
                 </div>
-
-                <div className={styles.content}>
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle}>1. Introduction</h2>
-                        <p className={styles.text}>
-                            Welcome to Ahsas Alrihlat. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.
-                        </p>
-                    </section>
-
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle}>2. Information We Collect</h2>
-                        <p className={styles.text}>
-                            We may collect, use, store and transfer different kinds of personal data about you which we have grouped together follows:
-                        </p>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}><strong>Identity Data:</strong> includes first name, last name, username or similar identifier.</li>
-                            <li className={styles.listItem}><strong>Contact Data:</strong> includes email address and telephone numbers.</li>
-                            <li className={styles.listItem}><strong>Transaction Data:</strong> includes details about payments to and from you and other details of products and services you have purchased from us.</li>
-                            <li className={styles.listItem}><strong>Technical Data:</strong> includes internet protocol (IP) address, your login data, browser type and version, time zone setting and location, browser plug-in types and versions, operating system and platform and other technology on the devices you use to access this website.</li>
-                        </ul>
-                    </section>
-
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle}>3. How We Use Your Information</h2>
-                        <p className={styles.text}>
-                            We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:
-                        </p>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}>To process and deliver your booking.</li>
-                            <li className={styles.listItem}>To manage our relationship with you.</li>
-                            <li className={styles.listItem}>To improve our website, products/services, marketing or customer relationships.</li>
-                            <li className={styles.listItem}>To recommend products or services that may be of interest to you.</li>
-                        </ul>
-                    </section>
-
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle}>4. Data Security</h2>
-                        <p className={styles.text}>
-                            We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.
-                        </p>
-                    </section>
-
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle}>5. Contact Us</h2>
-                        <p className={styles.text}>
-                            If you have any questions about this privacy policy or our privacy practices, please contact us using the details set out below:
-                        </p>
-                        <div className={styles.contactInfo}>
-                            <div className={styles.contactItem} dir="ltr">
-                                <MapPin size={20} className="text-amber-500 shrink-0" />
-                                <span>{address}</span>
-                            </div>
-                            <div className={styles.contactItem} dir="ltr">
-                                <Phone size={20} className="text-amber-500 shrink-0" />
-                                <span>{phone}</span>
-                            </div>
-                            <div className={styles.contactItem} dir="ltr">
-                                <Mail size={20} className="text-amber-500 shrink-0" />
-                                <span>{email}</span>
-                            </div>
-                        </div>
-                    </section>
+                <div className="mt-8 max-w-3xl">
+                    <SectionHeading title="Our Privacy Promise at a Glance" />
+                    <DataTable caption="Our privacy promise at a glance" headers={['Promise', 'Details']} rows={AT_A_GLANCE} stickyFirstColumn />
                 </div>
-            </FadeIn>
-        </div>
+            </Section>
+
+            {/* Who we are */}
+            <Section tone="muted">
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <SectionHeading title="Who We Are" />
+                        <DataTable caption="Who we are" headers={['Detail', 'Ahsas Cab']} rows={WHO_WE_ARE} stickyFirstColumn />
+                        <p className={`mt-4 ${prose}`}>
+                            Ahsas Cab is the controller of your personal data. That means we decide why and how your data is used, and we
+                            are responsible for keeping it safe.
+                        </p>
+                    </div>
+                    <div>
+                        <SectionHeading title="Who This Policy Covers" />
+                        <p className={`mb-4 ${prose}`}>This policy applies when you:</p>
+                        <CheckList items={COVERS} />
+                        <p className={`mt-4 ${prose}`}>
+                            If you book for other people, please share this policy with them, and only give us their details with their
+                            agreement.
+                        </p>
+                    </div>
+                </div>
+            </Section>
+
+            {/* Collect */}
+            <Section>
+                <SectionHeading title="Information We Collect" intro="We only ask for what we need to run your ride. Here is the full list." />
+                <DataTable caption="Information we collect" headers={['Type', 'Examples', 'Where it comes from']} rows={COLLECT} stickyFirstColumn />
+                <div className="mt-8 grid gap-5 md:grid-cols-3">
+                    <Card>
+                        <SubHeading>Sensitive Information</SubHeading>
+                        <p className={prose}>
+                            We do not ask about your health or religion beyond what a trip needs. If you tell us that a passenger uses a
+                            wheelchair or needs extra help, we use that only to send the right car and to help that passenger on the day.
+                        </p>
+                    </Card>
+                    <Card>
+                        <SubHeading>Information We Do Not Collect</SubHeading>
+                        <p className={prose}>
+                            We do not collect bank account numbers, card PINs or passwords. Our drivers will never ask for them. If anyone
+                            claiming to be from Ahsas Cab asks for these, please do not share them and tell us at once.
+                        </p>
+                    </Card>
+                    <Card>
+                        <SubHeading>Protect Yourself From Fake Booking Numbers</SubHeading>
+                        <p className={prose}>
+                            During Umrah season, some people copy the names of real taxi companies in WhatsApp and Facebook groups. Ahsas
+                            Cab only books through <WhatsAppLink />, and we never ask for a deposit or payment before your ride. If a
+                            number you do not know asks for money or passport photos in our name, do not reply, and report it to us.
+                        </p>
+                    </Card>
+                </div>
+            </Section>
+
+            {/* Uses */}
+            <Section tone="muted">
+                <SectionHeading title="How We Use Your Information, and Why" />
+                <DataTable caption="How we use your information and our reason" headers={['What we do', 'Why we are allowed to']} rows={USES} stickyFirstColumn />
+                <p className={`mt-4 ${prose}`}>We do not sell your personal data. We do not use it to make automatic decisions about you.</p>
+            </Section>
+
+            {/* Sharing */}
+            <Section>
+                <SectionHeading title="Who We Share It With" intro="We share only what each party needs, and nothing more." />
+                <DataTable caption="Who we share your data with" headers={['Who', 'What they see', 'Why']} rows={SHARING} stickyFirstColumn />
+                <p className={`mt-4 ${prose}`}>Every company that handles data for us must keep it safe and use it only for our service.</p>
+                <div className="mt-8 max-w-3xl">
+                    <SubHeading>Data Stored Outside Saudi Arabia</SubHeading>
+                    <p className={prose}>
+                        Some of the tools we use, such as WhatsApp and email, may store data on servers outside the Kingdom. When that
+                        happens, we follow the PDPL rules on transfers outside Saudi Arabia and use providers that offer strong protection
+                        for your data. We do not send passport details outside the Kingdom except through tools you use to message us.
+                    </p>
+                </div>
+            </Section>
+
+            {/* Retention + security */}
+            <Section tone="muted">
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <SectionHeading title="How Long We Keep Your Data" />
+                        <DataTable caption="How long we keep your data" headers={['Data', 'How long']} rows={RETENTION} stickyFirstColumn />
+                        <p className={`mt-4 ${prose}`}>
+                            When the time ends, we delete your data or make it anonymous so it no longer identifies you.
+                        </p>
+                    </div>
+                    <div>
+                        <SectionHeading title="How We Keep It Safe" />
+                        <CheckList items={SECURITY} />
+                        <p className={`mt-4 ${prose}`}>
+                            No system is perfect, but we work hard to protect your data and we review our steps often.
+                        </p>
+                    </div>
+                </div>
+            </Section>
+
+            {/* Cookies */}
+            <Section>
+                <SectionHeading title="Cookies on Our Website" />
+                <p className={`max-w-3xl ${prose}`}>
+                    Our website uses cookies, small files saved in your browser. Some are needed for the site to work. Others help us count
+                    visits and see which pages are useful, through Google Analytics. You can change your choice on our{' '}
+                    <Link href="/cookie-preferences" className={link}>cookie preferences</Link> page, or block and delete cookies in your
+                    browser settings. The site will still work, but some features may not.
+                </p>
+            </Section>
+
+            {/* Rights */}
+            <Section tone="muted">
+                <SectionHeading title="Your Rights" intro="Under the PDPL you have the right to:" />
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <NumberedList items={RIGHTS} />
+                    <div className="space-y-6">
+                        <Card>
+                            <SubHeading>How to Use Your Rights</SubHeading>
+                            <p className={prose}>
+                                Send a WhatsApp message to <WhatsAppLink /> or an email to <EmailLink />. Tell us your name, phone number and
+                                what you want. We may ask a simple question to confirm it is really you.
+                            </p>
+                            <p className={`mt-3 ${prose}`}>
+                                We reply within 30 days. If we need more time, we tell you why, and we will not take more than another 30
+                                days.
+                            </p>
+                        </Card>
+                        <Card>
+                            <SubHeading>If You Are Not Happy</SubHeading>
+                            <p className={prose}>
+                                Please talk to us first, and we will try to fix it. You can also complain to the{' '}
+                                <a href="https://sdaia.gov.sa" target="_blank" rel="noopener noreferrer" className={link}>Saudi Data and Artificial Intelligence Authority (SDAIA)</a>.
+                                Complaints should usually be made within 90 days of the problem.
+                            </p>
+                        </Card>
+                    </div>
+                </div>
+            </Section>
+
+            {/* Children + changes */}
+            <Section>
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <SectionHeading title="Children" />
+                        <p className={prose}>
+                            We do not knowingly collect data from children on their own. When a child travels with us, a parent or guardian
+                            gives the details we need, such as name and age for the right seat.
+                        </p>
+                    </div>
+                    <div>
+                        <SectionHeading title="Changes to This Policy" />
+                        <p className={prose}>
+                            We may update this policy when our service or the law changes. We will post the new version on this page with a
+                            new effective date. If a change matters a lot to you, we will tell you by WhatsApp or email.
+                        </p>
+                    </div>
+                </div>
+            </Section>
+
+            {/* FAQ */}
+            <Section id="faq" tone="muted">
+                <SectionHeading center title="Common Questions About Your Privacy" />
+                <FaqList items={PRIVACY_FAQS} />
+            </Section>
+
+            {/* Related + contact */}
+            <Section>
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <SectionHeading title="Related Pages" />
+                        <ul className="grid gap-3 sm:grid-cols-2">
+                            {RELATED.map((r) => (
+                                <li key={r.href}>
+                                    <Link href={r.href} className={`block rounded-[15px] bg-white p-4 shadow-sm ring-1 ring-slate-200 ${link}`}>{r.label}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div>
+                        <SectionHeading title="Contact Us" />
+                        <ul className={`space-y-2 ${prose}`}>
+                            <li>Ahsas Cab, {BUSINESS_ADDRESS_LINE}, Saudi Arabia</li>
+                            <li>Phone: <a href={BUSINESS_PHONE.href} className={link}>{BUSINESS_PHONE.display}</a></li>
+                            <li>WhatsApp: <WhatsAppLink /></li>
+                            <li>Email: <EmailLink /></li>
+                            <li>Office hours: 9 am to 10 pm, WhatsApp open around the clock</li>
+                        </ul>
+                    </div>
+                </div>
+            </Section>
+        </main>
     );
 }
