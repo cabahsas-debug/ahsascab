@@ -127,6 +127,15 @@ export const TRUST = [
     ['Contact', `Call or WhatsApp ${BUSINESS_PHONE.display}, ${BUSINESS_EMAIL}`],
 ];
 
+export const CAR_PHOTOS = [
+    { src: '/images/real/gmc-yukon-boot-suitcases.webp', alt: 'Suitcases loaded in the boot of an Ahsas Cab GMC Yukon outside a hotel', caption: 'GMC Yukon boot with family suitcases' },
+    { src: '/images/real/camry-makkah.webp', alt: 'Ahsas Cab Toyota Camry on a road in Makkah', caption: 'Toyota Camry, up to 4 people' },
+    { src: '/images/real/staria-hotel-entrance.webp', alt: 'Ahsas Cab Hyundai Staria parked at a hotel entrance', caption: 'Hyundai Staria, up to 7 people' },
+    { src: '/images/real/hiace-hotel-street.webp', alt: 'Ahsas Cab Toyota Hiace parked outside hotels', caption: 'Toyota Hiace, up to 11 people' },
+];
+
+export const DRIVER_PHOTOS = ['/images/drivers/driver-1.webp', '/images/drivers/driver-2.webp', '/images/drivers/driver-3.webp', '/images/drivers/driver-4.webp'];
+
 export const OTHER_ROUTES = [
     { label: 'Jeddah Airport to Makkah taxi', href: '/services/jeddah-airport-transfer' },
     { label: 'Makkah to Madinah taxi, hotel to hotel', href: '/services/makkah-madinah-taxi' },

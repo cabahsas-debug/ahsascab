@@ -12,7 +12,7 @@ import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from 
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { GOOGLE_RATING } from '@/data/home-content';
 import {
-    ARABIC, CHECKLIST, COMPARE, DEPARTURE_TIMES, F, FARE_TABLE, INBOUND_FROM, LUGGAGE, MJ_FAQS, OTHER_ROUTES, PICKUP_AREAS,
+    ARABIC, CAR_PHOTOS, CHECKLIST, COMPARE, DRIVER_PHOTOS, DEPARTURE_TIMES, F, FARE_TABLE, INBOUND_FROM, LUGGAGE, MJ_FAQS, OTHER_ROUTES, PICKUP_AREAS,
     QUICK_FACTS, ROUTE_STEPS, TERMINALS, TIMELINE_16, TIPS, TRUST,
 } from '@/data/makkah-jeddah-airport-content';
 
@@ -142,6 +142,12 @@ export default function MakkahToJeddahAirportPage() {
                     stickyFirstColumn
                 />
                 <p className="mt-3 text-sm text-slate-500">Source: Ahsas Cab rate list. USD at the fixed rate of 3.75 riyals to the dollar.</p>
+                <details className="mt-4 rounded-[15px] bg-white p-4 ring-1 ring-slate-200">
+                    <summary className="cursor-pointer font-semibold text-slate-800">See our full rate list for every route</summary>
+                    <div className="mt-4">
+                        <Image src="/images/real/ahsas-cab-rate-list.webp" alt="Ahsas Cab rate list with fixed fares per car for every route" width={1100} height={924} sizes="(max-width: 768px) 100vw, 768px" className="h-auto w-full max-w-3xl rounded-[15px]" />
+                    </div>
+                </details>
                 <div className="mt-8 grid gap-4 md:grid-cols-3">
                     <QA q="How much is a taxi from a Makkah hotel to Jeddah Airport?">
                         With Ahsas Cab it is SAR {F.camry} for a Camry, SAR {F.staria} for a Staria or Starex, SAR {F.hiace} for a
@@ -191,13 +197,16 @@ export default function MakkahToJeddahAirportPage() {
                     intro="Where your hotel sits decides where the car can stop and how long the drive takes. Send us your hotel name and we tell you the exact meeting point."
                 />
                 <DataTable caption="Makkah hotel pickup areas" headers={['Area', 'Typical pickup', 'Drive to Jeddah Airport', 'Good to know']} rows={PICKUP_AREAS} stickyFirstColumn />
-                <div className="mt-8 max-w-3xl">
+                <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
                     <QA q="What if my hotel is inside a closed zone?">
                         Some hotels next to the Haram are inside zones where cars cannot stop at busy times. Your driver sends a live
                         location to the nearest open point, and hotel porters can bring your bags there on a trolley. Ask reception
                         about porter service the night before. For moves between hotels during your stay, see our{' '}
                         <Link href="/services/hotel-transfers" className={link}>Makkah hotel transfers</Link>.
                     </QA>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] ring-1 ring-slate-200">
+                        <Image src="/images/real/camry-hotel-entrance-night.webp" alt="Ahsas Cab Toyota Camry waiting at a hotel entrance at night" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+                    </div>
                 </div>
             </Section>
 
@@ -213,8 +222,8 @@ export default function MakkahToJeddahAirportPage() {
                             the washroom.
                         </p>
                     </div>
-                    <div className="relative min-h-[240px] overflow-hidden rounded-[15px] bg-slate-50 ring-1 ring-slate-200">
-                        <Image src="/images/fleet/staria.png" alt="Hyundai Staria for the Makkah Jeddah Expressway trip" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain p-6" />
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] ring-1 ring-slate-200">
+                        <Image src="/images/real/gmc-yukon-highway-petrol-stop.webp" alt="Ahsas Cab GMC Yukon at a petrol station stop on the highway" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
                     </div>
                 </div>
                 <div className="mt-10">
@@ -273,6 +282,16 @@ export default function MakkahToJeddahAirportPage() {
                     A family of four with five suitcases and four Zamzam cartons will not fit a Camry. A Staria at SAR {F.staria} is
                     only SAR {F.staria - F.camry} more and saves a stressful repack at the hotel door.
                 </p>
+                <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    {CAR_PHOTOS.map((c) => (
+                        <li key={c.src}>
+                            <div className="relative aspect-[3/4] overflow-hidden rounded-[15px] ring-1 ring-slate-200">
+                                <Image src={c.src} alt={c.alt} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                            </div>
+                            <p className="mt-2 text-sm text-slate-600">{c.caption}</p>
+                        </li>
+                    ))}
+                </ul>
                 <div className="mt-8">
                     <SubHeading>Tips From Our Team for the Airport Run</SubHeading>
                     <CheckList items={TIPS} />
@@ -370,6 +389,16 @@ export default function MakkahToJeddahAirportPage() {
                         Guests in our Google reviews most often mention punctual, polite drivers, comfortable trips and clean cars. On a
                         day when missing a flight is not an option, punctuality is the point.
                     </p>
+                </div>
+                <div className="mt-10">
+                    <SubHeading>Some of Our Drivers</SubHeading>
+                    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                        {DRIVER_PHOTOS.map((src) => (
+                            <li key={src} className="relative aspect-square overflow-hidden rounded-[15px] ring-1 ring-slate-200">
+                                <Image src={src} alt="Ahsas Cab driver" fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" />
+                            </li>
+                        ))}
+                    </ul>
                 </div>
                 <div className="mt-10">
                     <SubHeading>What Pilgrims Say</SubHeading>
