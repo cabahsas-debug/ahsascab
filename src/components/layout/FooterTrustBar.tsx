@@ -1,18 +1,9 @@
 import React from 'react';
-import { ShieldCheck, Clock, CreditCard } from 'lucide-react';
+import { Clock, CreditCard } from 'lucide-react';
 
 export default function FooterTrustBar() {
     return (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-white/10 pb-12 mb-16">
-            <div className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors duration-300">
-                    <ShieldCheck size={24} />
-                </div>
-                <div>
-                    <p className="font-bold text-white text-lg font-playfair">Official License</p>
-                    <p className="text-white/60 text-sm">Authorized by Ministry of Transport</p>
-                </div>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b border-white/10 pb-12 mb-16">
             <div className="flex items-center gap-4 group">
                 <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors duration-300">
                     <Clock size={24} />
