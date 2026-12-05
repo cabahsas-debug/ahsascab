@@ -37,6 +37,7 @@ const STATIC_PAGES = [
     '/fleet/toyota-coaster',
     '/privacy',
     '/terms',
+    '/disclaimer',
     '/cookie-preferences',
 ];
 
@@ -47,6 +48,7 @@ const PAGE_LASTMOD: Record<string, string> = {
     '/contact': '2026-11-29',
     '/track-booking': '2026-12-02',
     '/privacy': '2026-12-05',
+    '/disclaimer': '2026-12-05',
     '/umrah-taxi-service-saudi-arabia': '2026-12-04',
     '/services/makkah-madinah-taxi': '2026-12-03',
     '/services/jeddah-airport-transfer': '2026-12-03',
