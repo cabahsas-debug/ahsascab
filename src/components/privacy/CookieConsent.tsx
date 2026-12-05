@@ -8,7 +8,7 @@ import styles from './CookieConsent.module.css';
 
 declare global {
     interface Window {
-        gtag: (...args: any[]) => void;
+        gtag: (...args: unknown[]) => void;
     }
 }
 
@@ -93,7 +93,8 @@ export default function CookieConsent() {
                                     <span className="text-amber-500 font-arabic text-sm opacity-80">| خصوصيتك تهمنا</span>
                                 </h3>
                                 <p>
-                                    We use cookies to enhance your experience, provide secure booking, and deliver personalized pilgrim services.
+                                    We use cookies to enhance your experience, provide secure booking, and deliver personalized pilgrim services.{' '}
+                                    <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link>
                                     <span className="block font-arabic text-xs mt-1 opacity-70">نستخدم ملفات تعريف الارتباط لتحسين تجربتك وضمان حجز آمن لضيوف الرحمن.</span>
                                 </p>
                             </div>
