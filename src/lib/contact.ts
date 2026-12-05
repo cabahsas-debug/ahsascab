@@ -19,6 +19,9 @@ export const BUSINESS_SOCIAL = {
     youtube: 'https://www.youtube.com/channel/UC_Y6Xgg9T9ccQY5LyPVTH5w',
 } as const;
 
+/** "Write a review" link for the Google Business Profile. */
+export const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJmdXkoZ0dwhURzAKZlMOFpLg';
+
 export const BUSINESS_ADDRESS = {
     street: 'Ibn Abi Al Mukhtar, Al Jamiah',
     locality: 'Makkah',
