@@ -122,7 +122,7 @@ export default function JeddahAirportTransferPage() {
                     </div>
                     <div>
                         <SectionHeading title="Quick Facts" />
-                        <DataTable caption="Jeddah airport to Makkah quick facts" headers={['Quick facts', 'Details']} rows={QUICK_FACTS} stickyFirstColumn />
+                        <DataTable caption="Quick facts for the Jeddah to Makkah transfer" headers={['Quick facts', 'Details']} rows={QUICK_FACTS} stickyFirstColumn />
                     </div>
                 </div>
             </Section>
@@ -130,7 +130,7 @@ export default function JeddahAirportTransferPage() {
             {/* At a glance */}
             <Section id="glance" tone="muted">
                 <SectionHeading
-                    title="Jeddah Airport to Makkah at a Glance: Distance, Time and Your 4 Ways to Travel"
+                    title="Jeddah to Makkah at a Glance: Distance, Time and Your 4 Ways to Travel"
                     intro="You have four ways to reach Makkah from the airport: a private car, the Haramain train, the bus and ride apps like Uber or Careem. Only a private car takes you from arrivals straight to your hotel door."
                 />
                 <div className="grid gap-4 md:grid-cols-2">
@@ -144,8 +144,8 @@ export default function JeddahAirportTransferPage() {
                     </QA>
                 </div>
                 <div className="mt-10">
-                    <SubHeading>Best Way to Get From Jeddah Airport to Makkah for Your Group</SubHeading>
-                    <DataTable caption="Best option from Jeddah airport to Makkah by group" headers={['You are', 'Best option', 'Why']} rows={BEST_OPTION} stickyFirstColumn />
+                    <SubHeading>Best Way From the Airport to Makkah for Your Group</SubHeading>
+                    <DataTable caption="Best option by group size" headers={['You are', 'Best option', 'Why']} rows={BEST_OPTION} stickyFirstColumn />
                 </div>
             </Section>
 
@@ -155,7 +155,7 @@ export default function JeddahAirportTransferPage() {
                     title="Book Taxi From Jeddah Airport to Makkah: Fixed Prices Per Car"
                     intro="Our fares are fixed per car and the same day or night. You know the price before you fly, and you pay only after you reach your hotel."
                 />
-                <DataTable caption="Fixed fares from Jeddah airport to Makkah per car" headers={['Vehicle', 'Passengers', 'Fixed fare (SAR)', 'About (USD)']} rows={FARE_TABLE} stickyFirstColumn />
+                <DataTable caption="Fixed fares from KAIA to Makkah hotels per car" headers={['Vehicle', 'Passengers', 'Fixed fare (SAR)', 'About (USD)']} rows={FARE_TABLE} stickyFirstColumn />
                 <p className="mt-3 text-sm text-slate-500">USD shown at the fixed rate of 3.75 riyals to the dollar.</p>
                 <div className="mt-8 grid gap-4 md:grid-cols-3">
                     <QA q="How do our fares compare?">
@@ -178,7 +178,7 @@ export default function JeddahAirportTransferPage() {
             {/* Cars */}
             <Section id="cars" tone="muted">
                 <SectionHeading
-                    title="Choose Your Car From Jeddah Airport to Makkah"
+                    title="Choose Your Car for the Airport Transfer to Makkah"
                     intro="Pick your car by passengers and bags. Children count as passengers, and Umrah luggage grows on the way home with Zamzam and dates."
                 />
                 <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -292,7 +292,7 @@ export default function JeddahAirportTransferPage() {
             {/* Train */}
             <Section id="train">
                 <SectionHeading
-                    title="Jeddah Airport to Makkah Train: Haramain Railway Times, Fares and the Last Mile"
+                    title="Haramain Train From Jeddah Airport: Times, Fares and the Last Mile to Makkah"
                     intro="The Haramain High Speed Railway links the airport and Makkah in about 54 minutes. It is a great choice for solo travellers with light bags, but it ends about 6 km from the Haram, so you still need a ride."
                 />
                 <div className="grid gap-5 md:grid-cols-3">
@@ -332,7 +332,7 @@ export default function JeddahAirportTransferPage() {
             {/* Bus */}
             <Section id="bus" tone="muted">
                 <SectionHeading
-                    title="Bus From Jeddah Airport to Makkah: Cheapest Option, Longest Wait"
+                    title="Bus From KAIA to Makkah: Cheapest Option, Longest Wait"
                     intro="The bus is the lowest fare per person, but you wait for departures and it drops you at Jarwal bus station, not your hotel."
                 />
                 <div className="grid gap-8 lg:grid-cols-2">
@@ -358,7 +358,7 @@ export default function JeddahAirportTransferPage() {
 
             {/* Compare */}
             <Section id="compare">
-                <SectionHeading title="Taxi vs Train vs Bus vs Uber: Jeddah Airport to Makkah Compared" />
+                <SectionHeading title="Taxi vs Train vs Bus vs Uber: Airport to Makkah Compared" />
                 <DataTable caption="Private car, train, bus and ride apps compared" headers={['Point', 'Ahsas Cab private car', 'Haramain train', 'Bus', 'Uber or Careem']} rows={COMPARE} stickyFirstColumn />
                 <p className={`mt-4 max-w-3xl ${prose}`}>
                     The short answer: one or two people with light bags can save with the train or bus. Families, elders, pilgrims in
