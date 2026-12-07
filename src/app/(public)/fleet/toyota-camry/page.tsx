@@ -1,216 +1,434 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
+import { constructMetadata } from '@/lib/metadata';
 import { getBaseUrl } from '@/lib/url-utils';
-import type { Metadata } from "next";
+import { businessSchemaId } from '@/lib/schema-server';
+import { BUSINESS_PHONE } from '@/lib/contact';
+import { getWhatsAppLink } from '@/lib/whatsapp';
 import Hero from '@/components/common/Hero';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
-import Link from 'next/link';
-import { ArrowRight, Shield, Star, Briefcase, Users, Wifi, Fuel } from 'lucide-react';
-import FAQSection from '@/components/services/FAQSection';
-import { BUSINESS_PHONE } from '@/lib/contact';
-import FleetCarouselWrapper from '@/components/home/FleetCarouselWrapper';
-import FleetPricingGrid from '@/components/fleet/FleetPricingGrid';
-import FleetFeatureImage from '@/components/fleet/FleetFeatureImage';
-import OtherFleetSEO from '@/components/fleet/OtherFleetSEO';
+import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
+import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
+import { GOOGLE_RATING } from '@/data/home-content';
+import {
+    ARABIC, C, CAMRY_FAQS, COMPARE, DRIVER_TIPS, FARE_MAX, FARE_MIN, FARE_TABLE, GROUP_HEADERS, GROUP_SIZES, HOURLY_PLACES, NUMBERS_MATTER,
+    PICKUP_POINTS, QUICK_FACTS, RELATED, RELIABLE, RIDE_TIMES, ROUTE_FARES, SAMPLE_MESSAGE, SPECS, SUITS, TRAIN_VS_CAR, TRIP_TABLE, TRIP_TOTAL, TRUST,
+} from '@/data/camry-content';
 
-
-import pricingData from '@/data/pricing.json';
-
-const vehicleData = pricingData.vehicles.find(v => v.id === 'camry');
-
-const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": vehicleData?.seo?.title || "Toyota Camry 2024 Taxi Makkah",
-    "image": `${getBaseUrl()}/images/fleet/camry.png`,
-    "description": vehicleData?.seo?.description || "Affordable Toyota Camry taxi for Umrah. Reliable 4-seater sedan for Jeddah to Makkah transfers.",
-    "brand": { "@type": "Brand", "name": "Toyota" },
-    "offers": { "@type": "Offer", "price": "200", "priceCurrency": "SAR", "availability": "https://schema.org/InStock" }
-};
-
-export const metadata: Metadata = {
-    title: vehicleData?.seo?.title,
-    description: vehicleData?.seo?.description,
-    keywords: vehicleData?.seo?.keywords,
-    alternates: { canonical: '/fleet/toyota-camry' },
-    openGraph: {
-        title: vehicleData?.seo?.title,
-        description: vehicleData?.seo?.description,
-        images: [{ url: '/images/fleet/camry.png', width: 1200, height: 630, alt: 'Toyota Camry Taxi' }]
-    }
-};
-
-const camryFAQs = [
-    {
-        question: "How many passengers fits in Toyota Camry?",
-        answer: "The Toyota Camry comfortably seats up to 4 passengers, making it ideal for solo travelers, couples, or small families."
-    },
-    {
-        question: "Is there enough space for luggage in a Camry?",
-        answer: "Yes, the Camry has a spacious trunk that can accommodate 2 large suitcases or 3-4 medium ones. If you have more luggage, we recommend our SUV or Van options."
-    },
-    {
-        question: "Do you provide child seats in Camry?",
-        answer: "Yes, we can provide child seats upon request for a small additional fee. Please mention this in the booking notes."
-    },
+const PATH = '/fleet/toyota-camry';
+const TITLE = 'Toyota Camry 2026/2027 | Reliable Umrah Taxi Makkah';
+const DESCRIPTION = `Toyota Camry Umrah taxi in Makkah: up to 4 pilgrims, Jeddah Airport to Makkah SAR ${C.jedMak} per car, pay after the ride. WhatsApp ${BUSINESS_PHONE.display}.`;
+const HERO_IMAGE = '/images/real/camry-hotel-wide.webp';
+const WHATSAPP = getWhatsAppLink('Assalamu alaikum, I want to book a Toyota Camry. Route: , date: , flight or hotel: , passengers: , bags: ');
+const GALLERY = [
+    { src: '/images/real/camry-makkah.webp', alt: 'Black Ahsas Cab Toyota Camry on a road in Makkah at sunset', caption: 'On the road in Makkah' },
+    { src: '/images/real/camry-hotel-entrance-night.webp', alt: 'Ahsas Cab Toyota Camry waiting at a hotel entrance at night', caption: 'Hotel pickup at night' },
+    { src: '/images/fleet/camry.png', alt: 'Toyota Camry sedan, studio image', caption: 'Four seats for passengers and a full size boot', contain: true },
 ];
 
-export default async function ToyotaCamryPage() {
-    const whatsappLink = `https://api.whatsapp.com/send?phone=${BUSINESS_PHONE.digits}&text=I%20am%20interested%20in%20booking%20Toyota%20Camry%20for%20Umrah`;
+const TOC = [
+    { id: 'fares', label: 'Fares' },
+    { id: 'per-person', label: 'Cost per person' },
+    { id: 'inside', label: 'Inside the Camry' },
+    { id: 'suits', label: 'Will we fit?' },
+    { id: 'compare', label: 'Compare cars' },
+    { id: 'trip', label: 'Step by step' },
+    { id: 'booking', label: 'How to book' },
+    { id: 'faq', label: 'FAQ' },
+];
 
-    // Toyota Camry ID: 692db09834f15bc89b45a5f6
-    const camryId = '692db09834f15bc89b45a5f6';
-    const camryImage = '/images/fleet/camry.png';
+const link = 'font-semibold text-amber-700 underline-offset-4 hover:underline';
+const prose = 'leading-relaxed text-slate-700';
 
+export async function generateMetadata(): Promise<Metadata> {
+    const meta = await constructMetadata({
+        title: TITLE,
+        description: DESCRIPTION,
+        keywords: ['Toyota Camry taxi Makkah', 'Camry Umrah taxi', 'Jeddah Airport to Makkah Camry', 'sedan taxi Makkah', 'Makkah taxi by the hour', 'تاكسي كامري مكة'],
+        canonicalUrl: PATH,
+        image: HERO_IMAGE,
+    });
+    return {
+        ...meta,
+        title: { absolute: TITLE },
+        openGraph: { ...meta.openGraph, title: TITLE },
+        twitter: { ...meta.twitter, title: TITLE },
+    };
+}
+
+function schema() {
+    const baseUrl = getBaseUrl();
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebPage',
+                '@id': `${baseUrl}${PATH}#webpage`,
+                url: `${baseUrl}${PATH}`,
+                name: TITLE,
+                speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#short-answer', '#faq details'] },
+            },
+            {
+                '@type': 'Vehicle',
+                '@id': `${baseUrl}${PATH}#vehicle`,
+                name: 'Toyota Camry with driver, Ahsas Cab',
+                description: DESCRIPTION,
+                image: `${baseUrl}${HERO_IMAGE}`,
+                url: `${baseUrl}${PATH}`,
+                brand: { '@type': 'Brand', name: 'Toyota' },
+                model: 'Camry',
+                vehicleSeatingCapacity: 4,
+                offers: {
+                    '@type': 'AggregateOffer',
+                    priceCurrency: 'SAR',
+                    lowPrice: FARE_MIN,
+                    highPrice: FARE_MAX,
+                    offerCount: ROUTE_FARES.length,
+                    offers: ROUTE_FARES.map((r) => ({
+                        '@type': 'Offer',
+                        name: `${r.name}, Toyota Camry`,
+                        price: r.price,
+                        priceCurrency: 'SAR',
+                        availability: 'https://schema.org/InStock',
+                        seller: { '@id': businessSchemaId(baseUrl) },
+                    })),
+                },
+            },
+            faqPageSchema(CAMRY_FAQS, `${baseUrl}${PATH}#faq`),
+        ],
+    };
+}
+
+export default function ToyotaCamryPage() {
     return (
-        <main className="overflow-x-hidden">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <main className="overflow-x-hidden font-sans">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema()) }} />
+
             <Hero
-                title="Toyota Camry 2024 | Reliable Umrah Taxi Makkah"
-                subtitle="The gold standard for private transfers. Affordable, comfortable, and efficient travel between Jeddah, Makkah, and Madinah."
-                bgImage={camryImage}
-                badge="Most Popular"
-                ctaText="Book via WhatsApp"
-                ctaLink={whatsappLink}
+                title="Toyota Camry 2026/2027: Reliable Umrah Taxi in Makkah"
+                titleClassName="text-3xl md:text-5xl lg:text-6xl"
+                subtitle={`The Toyota Camry is the default large sedan in Saudi Arabia, the car that fleets, private hire drivers and families keep buying. Its name for reliability is why it does so much of the taxi work between Jeddah, Makkah and Madinah. For a couple, a small family or a pilgrim travelling alone, it is also the lowest fare in our fleet: SAR ${C.jedMak} from Jeddah Airport to your Makkah hotel, paid after the ride.`}
+                bgImage={HERO_IMAGE}
+                ctaText="Book a Camry on WhatsApp"
+                ctaLink={WHATSAPP}
+                secondaryCtaText="Call now"
+                secondaryCtaLink={BUSINESS_PHONE.href}
                 layout="center"
-                breadcrumbs={<Breadcrumbs />}
+                breadcrumbs={<Breadcrumbs overrideLastItem="Toyota Camry" />}
+                alt="Black Ahsas Cab Toyota Camry at a hotel entrance in Makkah at night"
             />
 
-            <FleetPricingGrid
-                vehicleId={camryId}
-                vehicleImage="/images/fleet/camry.png"
-                vehicleType="camry"
-                title="Toyota Camry Rates | Jeddah, Makkah, Madinah"
-                subtitle="Reliable, comfortable, and economical. The smart choice for small families and couples."
-            />
+            <PageToc items={TOC} />
 
-            {/* Vehicle Highlights */}
-            <section className="py-16 bg-white dark:bg-slate-900">
-                <div className="container mx-auto px-4">
-                    <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl">
-                            <FleetFeatureImage
-                                src="/images/fleet/camry.png"
-                                alt="Toyota Camry Interior"
-                                fallbackSrc={camryImage}
-                                className="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
-                            />
-                            <div className="absolute bottom-4 left-4 bg-amber-500 text-white px-4 py-1 rounded-full text-sm font-bold">
-                                2024 Model
-                            </div>
-                        </div>
-                        <div>
-                            <h2 className="text-3xl font-bold mb-6 font-playfair text-slate-800 dark:text-slate-100">
-                                Reliable Toyota Camry for Umrah Travel
-                            </h2>
-                            <p className="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
-                                Our Toyota Camry fleet offers the smoothest ride for your Umrah journey. Ideal for small families or couples traveling from Jeddah Airport
-                                to Makkah, ensuring a peaceful and efficient trip to the Holy Cities.
+            {/* Intro + quick facts */}
+            <Section>
+                <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+                    <div>
+                        <div id="short-answer" className="rounded-[15px] bg-amber-50 p-5 ring-1 ring-amber-200">
+                            <p className="font-semibold text-slate-900">Short answer</p>
+                            <p className={`mt-1 ${prose}`}>
+                                Book the Toyota Camry if you are 1 to 4 people with 2 or 3 suitcases. It is our lowest fare on every route, from
+                                SAR {C.madMadair} for a Madinah hotel to the airport up to SAR {C.jedMad} for Jeddah Airport to Madinah. If you
+                                are 5 or more, or carry more bags, choose the <Link href="/fleet/hyundai-staria" className={link}>Hyundai
+                                Staria</Link> or <Link href="/fleet/hyundai-starex" className={link}>H1 Starex</Link>.
                             </p>
-
-                            <div className="grid grid-cols-2 gap-6">
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Users className="text-amber-500" size={20} /> 4 Passengers
-                                    </div>
-                                    <p className="text-sm text-slate-500">Perfect for couples & small families</p>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Briefcase className="text-amber-500" size={20} /> 2-3 Suitcases
-                                    </div>
-                                    <p className="text-sm text-slate-500">Ample trunk space for pilgrims</p>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Wifi className="text-amber-500" size={20} /> Modern Tech
-                                    </div>
-                                    <p className="text-sm text-slate-500">Bluetooth & Charging ports</p>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Fuel className="text-amber-500" size={20} /> Fuel Efficient
-                                    </div>
-                                    <p className="text-sm text-slate-500">Eco-friendly & powerful</p>
-                                </div>
-                            </div>
-
-                            <div className="mt-10">
-                                <Link href="/booking" className="inline-flex items-center gap-2 bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 px-8 py-3 rounded-full font-bold transition-all shadow-lg hover:shadow-amber-500/20">
-                                    Book Toyota Camry <ArrowRight size={20} />
-                                </Link>
-                            </div>
                         </div>
+                        <p className="mt-4 text-sm text-slate-500">
+                            Written by the Ahsas Cab team in Al Jamiah, Makkah, serving pilgrims since 2015. Fares checked against our rate
+                            list, specifications against Saudi Toyota listings, and other companies&apos; Camry fares against their websites, in
+                            December 2026.
+                        </p>
+                        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+                            {GALLERY.map((g) => (
+                                <li key={g.src}>
+                                    <div className="relative aspect-[3/4] overflow-hidden rounded-[15px] bg-slate-50 ring-1 ring-slate-200">
+                                        <Image src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, 20vw" className={g.contain ? 'object-contain p-3' : 'object-cover'} />
+                                    </div>
+                                    <p className="mt-2 text-sm text-slate-600">{g.caption}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div>
+                        <SectionHeading title="Quick Facts" />
+                        <DataTable caption="Toyota Camry with Ahsas Cab, quick facts" headers={['Toyota Camry with Ahsas Cab', 'Details']} rows={QUICK_FACTS} stickyFirstColumn />
                     </div>
                 </div>
-            </section>
+            </Section>
 
-            {/* Detailed Specifications */}
-            <section className="py-12 bg-slate-50 dark:bg-slate-950">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-bold text-center mb-10 font-playfair text-slate-900 dark:text-white">Technical Specifications</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Engine & Power</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">2.5L Hybrid</p>
-                            <p className="text-sm text-slate-400">208 Net Horsepower</p>
-                        </div>
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Comfort Control</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">Dual-Zone Auto</p>
-                            <p className="text-sm text-slate-400">Rear Seat Vents</p>
-                        </div>
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Luggage Capacity</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">15.1 Cubic Ft</p>
-                            <p className="text-sm text-slate-400">2-3 Large Suitcases</p>
-                        </div>
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Cabin Peace</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">Quiet Tuning</p>
-                            <p className="text-sm text-slate-400">Sound-dampening Glass</p>
-                        </div>
+            {/* Fares */}
+            <Section id="fares" tone="muted">
+                <SectionHeading title="Toyota Camry Fares on Every Umrah Route" intro="One fixed price for the whole car, one way, in Saudi riyals." />
+                <DataTable caption="Toyota Camry fares per car" headers={['Route', 'Camry fare (SAR)', 'About (USD)', 'Each person, 4 travelling']} rows={FARE_TABLE} stickyFirstColumn />
+                <p className="mt-3 text-sm text-slate-500">Source: Ahsas Cab rate list. USD at the fixed rate of 3.75 riyals to the dollar.</p>
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                    <QA q="How much is a Camry taxi from Jeddah Airport to Makkah?">
+                        SAR {C.jedMak} for the whole car with Ahsas Cab, about USD {Math.round(C.jedMak / 3.75)}. For four people that is
+                        SAR {C.jedMak / 4} each, paid after you reach your hotel.
+                    </QA>
+                    <QA q="What do other companies charge for a Camry?">
+                        We checked published Camry fares in December 2026. One Umrah taxi company lists Jeddah Airport to Makkah at SAR 280
+                        and Makkah to Madinah at SAR 550. Another lists Makkah to Madinah at SAR 450, and a third quotes a fixed SAR 300 from
+                        Jeddah Airport to Makkah. Our fixed fares for the same rides are SAR {C.jedMak} and SAR {C.makMad}.
+                    </QA>
+                </div>
+                <div className="mt-10 max-w-3xl">
+                    <SubHeading>Your Whole Umrah in a Camry</SubHeading>
+                    <DataTable caption="A whole Umrah trip in a Camry" headers={['Leg', 'Fare']} rows={TRIP_TABLE} stickyFirstColumn />
+                    <p className={`mt-4 ${prose}`}>
+                        About SAR {Math.round(TRIP_TOTAL / 4)} each for four people, or SAR {TRIP_TOTAL / 2} each for a couple, for every
+                        ride of the trip.
+                    </p>
+                </div>
+            </Section>
+
+            {/* Per person + train */}
+            <Section id="per-person">
+                <SectionHeading title="What Each Person Pays, by Group Size" />
+                <DataTable caption="Cost per person by group size" headers={GROUP_HEADERS} rows={GROUP_SIZES} stickyFirstColumn />
+                <p className={`mt-4 max-w-3xl ${prose}`}>The fare is for the car, not per seat, so the Camry is best value when three or four of you share it.</p>
+                <div className="mt-10">
+                    <SubHeading>Camry or the Haramain Train?</SubHeading>
+                    <p className={`mb-4 ${prose}`}>The honest answer depends on how many of you travel.</p>
+                    <DataTable caption="Haramain train versus Camry" headers={['Trip', 'Haramain train, economy (about)', 'Camry with Ahsas Cab']} rows={TRAIN_VS_CAR} stickyFirstColumn />
+                    <p className={`mt-4 max-w-3xl ${prose}`}>
+                        For one or two people with light bags, the train is cheaper and reaches Madinah in about 2 hours. For four people,
+                        or anyone with heavy suitcases and Zamzam, the Camry costs less or about the same and stops at your hotel door. Train
+                        fares change by date and class.
+                    </p>
+                </div>
+                <CtaBox href={WHATSAPP} button="Get my Camry fare">
+                    Need a car now? Send your route and pickup time on WhatsApp and get your fixed fare in under 5 minutes.
+                </CtaBox>
+            </Section>
+
+            {/* Inside */}
+            <Section id="inside" tone="muted">
+                <SectionHeading
+                    title="Inside the Toyota Camry 2026/2027"
+                    intro="The 2026 Camry is sold in Saudi Arabia through Abdul Latif Jameel Motors in trims from the base E to the top Lumiere hybrid. About half of the Saudi range is now hybrid. Toyota's 2027 Camry is planned as a hybrid in every trim."
+                />
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <DataTable caption="Toyota Camry 2026 specifications, Saudi model" headers={['Specification', 'Camry petrol', 'Camry hybrid']} rows={SPECS} stickyFirstColumn />
+                        <p className="mt-3 text-sm text-slate-500">
+                            Specifications from Saudi car listings for the 2026 Camry. We update this table as the 2027 Saudi specifications are
+                            published.
+                        </p>
+                    </div>
+                    <div>
+                        <SubHeading>Why These Numbers Matter on Umrah</SubHeading>
+                        <CheckList items={NUMBERS_MATTER} />
                     </div>
                 </div>
-            </section>
-
-                        {/* 1000+ Word SEO Injection */}
-            <OtherFleetSEO vehicleId="camry" />
-
-
-            {/* Use Cases */}
-            <section className="py-16 bg-slate-50 dark:bg-slate-950">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-bold text-center mb-12 font-playfair">Perfect For Every Journey</h2>
-                    <div className="grid md:grid-cols-3 gap-8">
-                        {[
-                            {
-                                title: "Airport Transfers",
-                                desc: "Swift and comfortable travel from Jeddah Airport to your hotel in Makkah or Madinah.",
-                                icon: Star
-                            },
-                            {
-                                title: "Inter-City Travel",
-                                desc: "Relaxing 4-hour transfers between Makkah and Madinah with our experienced drivers.",
-                                icon: Shield
-                            },
-                            {
-                                title: "Makkah Ziyarat",
-                                desc: "Visit the holy sites of Makkah (Jabal al-Nour, Arafat, etc.) at your own pace.",
-                                icon: Star
-                            }
-                        ].map((item, idx) => (
-                            <div key={idx} className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-md border-t-4 border-amber-500 transition-all hover:-translate-y-1">
-                                <item.icon className="w-10 h-10 text-amber-500 mb-4" />
-                                <h3 className="text-xl font-bold mb-2 text-slate-800 dark:text-white">{item.title}</h3>
-                                <p className="text-slate-600 dark:text-slate-400">{item.desc}</p>
-                            </div>
-                        ))}
+                <div className="mt-10 grid gap-8 lg:grid-cols-2">
+                    <Card>
+                        <SubHeading>Camry or a Cheap Street Taxi in Makkah?</SubHeading>
+                        <p className={prose}>
+                            Street taxis and ride hailing apps work for short hops inside Makkah. For the airport, Madinah or a group with bags,
+                            a booked Camry gives a fixed price agreed in writing, a named driver before the ride, and no searching for a car
+                            outside a crowded hotel at prayer time.
+                        </p>
+                    </Card>
+                    <div>
+                        <SubHeading>What Makes Our Camry a Reliable Umrah Taxi in Makkah</SubHeading>
+                        <CheckList items={RELIABLE} />
                     </div>
                 </div>
-            </section>
+            </Section>
 
-            <FleetCarouselWrapper />
+            {/* Suits */}
+            <Section id="suits">
+                <SectionHeading title="Who the Camry Suits Best" />
+                <DataTable caption="Who the Camry suits best" headers={['Your group', 'Suitcases', 'Camry?']} rows={SUITS} stickyFirstColumn />
+                <p className={`mt-4 ${prose}`}>Not sure? Send a photo of your bags on WhatsApp and we tell you if a Camry is enough.</p>
+                <div className="mt-8 max-w-3xl">
+                    <Card>
+                        <SubHeading>Zamzam in a Camry</SubHeading>
+                        <p className={prose}>
+                            Most airlines let each pilgrim check one sealed 5 litre Zamzam bottle, separate from the suitcases. Some airlines
+                            flying out of Jeddah allow it only for Umrah or Hajj visa holders, so check with yours before you buy. In a Camry,
+                            two or three Zamzam bottles fit beside the suitcases; four people with four bottles and four cases usually need a
+                            bigger car on the way to the airport.
+                        </p>
+                    </Card>
+                </div>
+            </Section>
 
-            <FAQSection items={camryFAQs} title="Toyota Camry Umrah - Frequently Asked Questions" />
+            {/* Compare */}
+            <Section id="compare" tone="muted">
+                <SectionHeading title="Camry vs Our Other Cars" />
+                <DataTable
+                    caption="Camry compared with our other cars"
+                    headers={['Car', 'Passengers', 'Suitcases (about)', 'Jeddah Airport to Makkah', 'Makkah to Madinah', 'Choose it when']}
+                    rows={COMPARE.map((c) => [<Link key={c.name} href={c.href} className={link}>{c.name}</Link>, ...c.row])}
+                    stickyFirstColumn
+                />
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                    <QA q="Camry or Staria for a family of four?">
+                        The Staria costs SAR {C.stariaJedMak - C.jedMak} more on the airport route and SAR {C.stariaMakMad - C.makMad} more on
+                        the Madinah route. Pay that extra only if the four of you carry more than three large suitcases, or if an elder needs
+                        the wide sliding door. Otherwise the Camry does the same trip for less.
+                    </QA>
+                    <QA q="Camry or GMC Yukon?">
+                        Both are comfortable, but the <Link href="/services/vip-transport" className={link}>GMC Yukon</Link> is a large luxury
+                        SUV and costs SAR {C.gmcJedMak - C.jedMak} more from Jeddah Airport to Makkah and SAR {C.gmcMakMad - C.makMad} more
+                        to Madinah. Book the Yukon for VIP guests or when you want the most space; book the Camry when you want a reliable ride
+                        at the lowest fare.
+                    </QA>
+                </div>
+            </Section>
+
+            {/* Step by step */}
+            <Section id="trip">
+                <SectionHeading title="Your Camry in Makkah, Step by Step" />
+                <SubHeading>How Long Each Ride Takes</SubHeading>
+                <DataTable caption="Distance and driving time for each Camry ride" headers={['Ride', 'Distance (about)', 'Driving time (about)']} rows={RIDE_TIMES} stickyFirstColumn />
+                <div className="mt-8 grid gap-5 md:grid-cols-2">
+                    <Card>
+                        <SubHeading>At Jeddah Airport</SubHeading>
+                        <p className={prose}>
+                            Your driver meets you at the arrivals exit of Terminal 1, Terminal 4 or the Hajj and Umrah Terminal. Since 17
+                            October 2026, flights that used the North Terminal moved to Terminal 4 and the Hajj and Umrah Terminal, and low cost
+                            airlines such as Wizz Air, AJet, SalamAir, Pegasus and Akasa Air use Terminal 4. Send your flight number and we check
+                            the terminal for you.
+                        </p>
+                    </Card>
+                    <Card>
+                        <SubHeading>At Your Makkah Hotel</SubHeading>
+                        <p className={prose}>
+                            Near the Clock Tower in Ajyad, on Ibrahim Al Khalil Road and in Misfalah, police close some roads at prayer times. A
+                            Camry can often get closer than a van, but your driver still uses the hotel&apos;s vehicle entrance or the nearest
+                            open street and sends the point on WhatsApp. In Aziziyah, Kudai and Al Shisha, he usually stops at the door.
+                        </p>
+                        <p className={`mt-3 ${prose}`}>Going home, leave your Makkah hotel at least 4 hours before an international flight.</p>
+                    </Card>
+                </div>
+                <div className="mt-10">
+                    <SubHeading>Where Your Camry Picks You Up in Makkah</SubHeading>
+                    <DataTable caption="Where your Camry picks you up" headers={['Area', 'Where the car stops']} rows={PICKUP_POINTS} stickyFirstColumn />
+                </div>
+                <div className="mt-8 grid gap-5 md:grid-cols-2">
+                    <Card>
+                        <SubHeading>Inside Makkah by the Hour</SubHeading>
+                        <p className={`mb-3 ${prose}`}>From SAR {C.hourly} an hour, a Camry and driver wait for you while you visit:</p>
+                        <CheckList items={HOURLY_PLACES} />
+                    </Card>
+                    <Card>
+                        <SubHeading>On the Highway to Madinah</SubHeading>
+                        <p className={prose}>
+                            Your driver stops at a service station for prayer, washrooms and tea. Going from Madinah to Makkah for Umrah, he
+                            stops at Dhul Hulayfah, also called Abyar Ali, so you can put on Ihram. See our{' '}
+                            <Link href="/services/makkah-madinah-taxi" className={link}>Makkah Madinah taxi</Link> guide.
+                        </p>
+                    </Card>
+                </div>
+                <div className="mt-10 grid gap-8 lg:grid-cols-2">
+                    <div>
+                        <SubHeading>Tips From Our Drivers for a Camry Trip</SubHeading>
+                        <CheckList items={DRIVER_TIPS} />
+                    </div>
+                    <div>
+                        <SubHeading>A Few Arabic Words for the Ride</SubHeading>
+                        <DataTable
+                            caption="Arabic words for the ride"
+                            headers={['Say this', 'Arabic', 'Meaning']}
+                            rows={ARABIC.map(([say, ar, mean]) => [say, <span key="ar" lang="ar" dir="rtl" className="text-lg">{ar}</span>, mean])}
+                            stickyFirstColumn
+                        />
+                        <p className={`mt-3 ${prose}`}>With our drivers you can simply speak Urdu or English.</p>
+                    </div>
+                </div>
+            </Section>
+
+            {/* Booking */}
+            <Section id="booking" tone="muted">
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <SectionHeading title="Booking a Toyota Camry With Ahsas Cab" />
+                        <NumberedList
+                            items={[
+                                `Message us on WhatsApp at ${BUSINESS_PHONE.display} with your route, date, flight or hotel, and number of people and bags.`,
+                                'Ask for the Camry. We confirm the car and the fixed fare in writing, usually in under 5 minutes.',
+                                "Get your driver's name and number before the ride.",
+                                'Pay after the ride, in cash or by card. No deposit, and free cancellation.',
+                            ]}
+                        />
+                        <div className="mt-8">
+                            <SubHeading>Copy This WhatsApp Message</SubHeading>
+                            <blockquote className="rounded-[15px] bg-white p-4 text-slate-800 ring-1 ring-slate-200">{SAMPLE_MESSAGE}</blockquote>
+                            <p className={`mt-3 ${prose}`}>
+                                With these details we confirm your fixed fare in one reply. After booking, follow your ride on our{' '}
+                                <Link href="/track-booking" className={link}>track your booking</Link> page.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="space-y-6">
+                        <div className="flex flex-col justify-center gap-4 rounded-[15px] bg-secondary p-6 md:p-8 text-slate-200">
+                            <p className="font-playfair text-2xl font-bold text-white">Ask for the Camry</p>
+                            <p className="text-slate-300">Send your route, date and pickup time. We reply with one fixed fare for the whole car.</p>
+                            <WhatsAppButton href={getWhatsAppLink(SAMPLE_MESSAGE)}>WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
+                            <CallButton />
+                        </div>
+                        <QA q="On a dedicated Umrah visa?">
+                            Your rides must be linked in Nusuk. We do this for you. If you face a problem with a Nusuk booking, the Ministry of
+                            Hajj and Umrah helpline is <a href="tel:1966" className={link}>1966</a> inside Saudi Arabia, or{' '}
+                            <a href="tel:+966920002814" className={link}>+966 920002814</a> from abroad.
+                        </QA>
+                        <QA q="Landing late at night?">
+                            WhatsApp us your flight before you fly, since our office is closed after 10 pm but WhatsApp is answered 24/7. In
+                            Ramadan and school holidays, book as soon as your flights are fixed. Read our{' '}
+                            <Link href="/terms" className={link}>terms of use</Link> for cancellation and waiting rules.
+                        </QA>
+                    </div>
+                </div>
+            </Section>
+
+            {/* Trust */}
+            <Section>
+                <SectionHeading title="Why Pilgrims Trust Ahsas Cab" />
+                <div className="grid gap-8 lg:grid-cols-2">
+                    <DataTable caption="Ahsas Cab trust points" headers={['Ahsas Cab', 'Details']} rows={TRUST} stickyFirstColumn />
+                    <p className={prose}>
+                        Guests in our Google reviews most often mention punctual, polite drivers, comfortable trips and clean cars. Rated{' '}
+                        {GOOGLE_RATING.score} out of 5 from {GOOGLE_RATING.count} Google reviews. Read more on our{' '}
+                        <Link href="/feedback" className={link}>feedback page</Link>.
+                    </p>
+                </div>
+            </Section>
+
+            {/* FAQ */}
+            <Section id="faq" tone="muted">
+                <SectionHeading center title="Frequently Asked Questions" />
+                <FaqList items={CAMRY_FAQS} />
+            </Section>
+
+            {/* Related */}
+            <Section>
+                <SectionHeading title="See the Rest of Our Fleet and Routes" />
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {RELATED.map((r) => (
+                        <li key={r.href}>
+                            <Link href={r.href} className={`block rounded-[15px] bg-white p-4 shadow-sm ring-1 ring-slate-200 ${link}`}>{r.label}</Link>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
+
+            {/* Final CTA */}
+            <Section tone="navy" className="text-center">
+                <SectionHeading
+                    dark
+                    center
+                    title="Book Your Camry"
+                    intro={`Send your route, date and pickup time on WhatsApp or call ${BUSINESS_PHONE.display}. One fixed fare in under 5 minutes, a named driver before your ride, and payment only when you arrive.`}
+                />
+                <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                    <WhatsAppButton href={WHATSAPP} className="px-8 py-4 text-lg">WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
+                    <CallButton className="px-8 py-4 text-lg" />
+                </div>
+            </Section>
         </main>
     );
 }
