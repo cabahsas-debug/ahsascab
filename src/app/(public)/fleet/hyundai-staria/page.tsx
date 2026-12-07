@@ -19,7 +19,11 @@ import {
 const PATH = '/fleet/hyundai-staria';
 const TITLE = 'Hyundai Staria 2026 | Premium Umrah Transport';
 const DESCRIPTION = `Hyundai Staria 2026 for Umrah: up to 7 pilgrims, 6 suitcases, Jeddah Airport to Makkah SAR ${S.jedMak} per car, pay after the ride. WhatsApp ${BUSINESS_PHONE.display}.`;
-const HERO_IMAGE = '/images/real/staria-front.webp';
+const HERO_IMAGE = '/images/real/staria-side.webp';
+const GALLERY = [
+    { src: '/images/real/staria-front.webp', alt: 'Black Hyundai Staria of Ahsas Cab, front view', caption: 'Front view: wide grille and full width light bar' },
+    { src: '/images/real/staria-side.webp', alt: 'Black Hyundai Staria, side view with sliding doors and large windows', caption: 'Side view: sliding doors and big windows' },
+];
 const WHATSAPP = getWhatsAppLink('Assalamu alaikum, I want to book a Hyundai Staria. Route: , date: , flight or hotel: , passengers: , bags: ');
 
 const TOC = [
@@ -107,7 +111,7 @@ export default function HyundaiStariaPage() {
                 secondaryCtaLink={BUSINESS_PHONE.href}
                 layout="center"
                 breadcrumbs={<Breadcrumbs overrideLastItem="Hyundai Staria" />}
-                alt="Black Hyundai Staria of Ahsas Cab, front view"
+                alt="Black Hyundai Staria, side view"
             />
 
             <PageToc items={TOC} />
@@ -171,6 +175,16 @@ export default function HyundaiStariaPage() {
                     title="Inside the Hyundai Staria 2026"
                     intro="The Staria is a large minivan built in South Korea and sold in Saudi Arabia in 7 and 9 seat versions. We run ours with up to seven passengers, so every pilgrim has a proper seat and the luggage still fits."
                 />
+                <ul className="mb-10 grid gap-5 sm:grid-cols-2">
+                    {GALLERY.map((g) => (
+                        <li key={g.src}>
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] ring-1 ring-slate-200">
+                                <Image src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
+                            </div>
+                            <p className="mt-2 text-sm text-slate-600">{g.caption}</p>
+                        </li>
+                    ))}
+                </ul>
                 <div className="grid gap-10 lg:grid-cols-2">
                     <div>
                         <DataTable caption="Hyundai Staria 2026 specifications, Saudi model" headers={['Specification', 'Hyundai Staria 2026 (Saudi model)']} rows={SPECS} stickyFirstColumn />
