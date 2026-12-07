@@ -1,244 +1,362 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
+import { constructMetadata } from '@/lib/metadata';
 import { getBaseUrl } from '@/lib/url-utils';
-import type { Metadata } from "next";
+import { businessSchemaId } from '@/lib/schema-server';
+import { BUSINESS_PHONE } from '@/lib/contact';
+import { getWhatsAppLink } from '@/lib/whatsapp';
 import Hero from '@/components/common/Hero';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
-import Link from 'next/link';
-import { ArrowRight, Shield, Star, Briefcase, Users, Wifi, Fuel } from 'lucide-react';
-import FAQSection from '@/components/services/FAQSection';
-import { BUSINESS_PHONE } from '@/lib/contact';
-import FleetCarouselWrapper from '@/components/home/FleetCarouselWrapper';
-import FleetPricingGrid from '@/components/fleet/FleetPricingGrid';
-import FleetFeatureImage from '@/components/fleet/FleetFeatureImage';
-import HyundaiStariaSEO from '@/components/fleet/HyundaiStariaSEO';
-import dynamic from 'next/dynamic';
+import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
+import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
+import { GOOGLE_RATING } from '@/data/home-content';
+import {
+    COMMON_TRIPS, COMPARE, DRIVER_TIPS, FARE_MAX, FARE_MIN, FARE_TABLE, FIT_CHECK, GMC_MAK_MAD, QUICK_FACTS, RELATED, ROUTE_FARES, S, SIZE_POINTS,
+    SPECS, STARIA_FAQS, SUITS, TRIP_TABLE, TRIP_THREE_LEGS, TRIP_TOTAL, TRUST,
+} from '@/data/staria-content';
 
-const Interior360Viewer = dynamic(() => import('@/components/fleet/Interior360Viewer'), {
-    loading: () => <div className="h-[500px] w-full bg-slate-900 rounded-3xl animate-pulse flex items-center justify-center text-slate-500">Loading 3D View...</div>
-});
+const PATH = '/fleet/hyundai-staria';
+const TITLE = 'Hyundai Staria 2026 | Premium Umrah Transport';
+const DESCRIPTION = `Hyundai Staria 2026 for Umrah: up to 7 pilgrims, 6 suitcases, Jeddah Airport to Makkah SAR ${S.jedMak} per car, pay after the ride. WhatsApp ${BUSINESS_PHONE.display}.`;
+const HERO_IMAGE = '/images/real/staria-side.webp';
+const GALLERY = [
+    { src: '/images/real/staria-front.webp', alt: 'Black Hyundai Staria of Ahsas Cab, front view', caption: 'Front view: wide grille and full width light bar' },
+    { src: '/images/real/staria-side.webp', alt: 'Black Hyundai Staria, side view with sliding doors and large windows', caption: 'Side view: sliding doors and big windows' },
+];
+const WHATSAPP = getWhatsAppLink('Assalamu alaikum, I want to book a Hyundai Staria. Route: , date: , flight or hotel: , passengers: , bags: ');
 
-import pricingData from '@/data/pricing.json';
-
-const vehicleData = pricingData.vehicles.find(v => v.id === 'staria');
-
-const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": vehicleData?.seo?.title || "Hyundai Staria 2024 Luxury Van",
-    "image": `${getBaseUrl()}/images/fleet/staria.png`,
-    "description": vehicleData?.seo?.description || "Rent premium Hyundai Staria 2024 in Makkah. Luxury 7-seater van with panoramic views for VIP families.",
-    "brand": { "@type": "Brand", "name": "Hyundai" },
-    "offers": { "@type": "Offer", "price": "450", "priceCurrency": "SAR", "availability": "https://schema.org/InStock" }
-};
-
-export const metadata: Metadata = {
-    title: "Hyundai Staria Umrah Family Taxi",
-    description: "Rent Hyundai Staria 2025 in Makkah. Spacious 7-passenger luxury van for Umrah families. Modern comfort for Jeddah to Madinah trips.",
-    keywords: [
-        "Hyundai Staria Rental Makkah",
-        "Family Van for Umrah",
-        "Hyundai Staria Jeddah Airport",
-        "7 Seater Taxi Makkah",
-        "Luxury Van Rental Saudi Arabia",
-        "هيونداي ستاريا مكة",
-        "تاكسي عائلي جدة",
-        "سيارة عائلية للعمرة"
-    ],
-    alternates: { canonical: '/fleet/hyundai-staria' },
-    openGraph: {
-        title: "Hyundai Staria Umrah Family Taxi",
-        description: "Rent Hyundai Staria 2025 in Makkah. Spacious 7-passenger luxury van for Umrah families. Modern comfort for Jeddah to Madinah trips.",
-        images: [{ url: '/images/fleet/staria.png', width: 1200, height: 630, alt: 'Hyundai Staria VIP Van' }]
-    }
-};
-
-const stariaFAQs = [
-    {
-        question: "Is the Hyundai Staria comfortable for long distances?",
-        answer: "Yes, the Staria is designed as a 'Spaceship' for the road. It offers expansive windows, ample legroom, and modern suspension, making the 4-5 hour Makkah-Madinah journey very pleasant."
-    },
-    {
-        question: "How much luggage fits in the Staria?",
-        answer: "The Staria excels in cargo space. It can easily accommodate 6-7 large suitcases along with 6-7 passengers, making it superior to standard sedans."
-    },
-    {
-        question: "What is the difference between Staria and H1?",
-        answer: "The Staria is the modern successor to the H1. It features better safety tech, more comfortable seating, and a more spacious futuristic interior."
-    },
+const TOC = [
+    { id: 'fares', label: 'Fares' },
+    { id: 'inside', label: 'Inside the Staria' },
+    { id: 'fit', label: 'Will we fit?' },
+    { id: 'compare', label: 'Compare cars' },
+    { id: 'trip', label: 'Step by step' },
+    { id: 'booking', label: 'How to book' },
+    { id: 'faq', label: 'FAQ' },
 ];
 
-export default async function HyundaiStariaPage() {
-    const whatsappLink = `https://api.whatsapp.com/send?phone=${BUSINESS_PHONE.digits}&text=I%20am%20interested%20in%20booking%20Hyundai%20Staria%20for%20Umrah`;
+const link = 'font-semibold text-amber-700 underline-offset-4 hover:underline';
+const prose = 'leading-relaxed text-slate-700';
 
-    // Hyundai Staria ID: 692db09834f15bc89b45a5f9
-    const stariaId = '692db09834f15bc89b45a5f9';
-    const stariaImage = '/images/fleet/staria.png';
+export async function generateMetadata(): Promise<Metadata> {
+    const meta = await constructMetadata({
+        title: TITLE,
+        description: DESCRIPTION,
+        keywords: ['Hyundai Staria Umrah', 'Hyundai Staria Makkah', 'Staria taxi Jeddah Airport', '7 seater taxi Makkah', 'family van Umrah', 'هيونداي ستاريا مكة'],
+        canonicalUrl: PATH,
+        image: HERO_IMAGE,
+    });
+    return {
+        ...meta,
+        title: { absolute: TITLE },
+        openGraph: { ...meta.openGraph, title: TITLE },
+        twitter: { ...meta.twitter, title: TITLE },
+    };
+}
 
+function schema() {
+    const baseUrl = getBaseUrl();
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Product',
+                '@id': `${baseUrl}${PATH}#product`,
+                name: 'Hyundai Staria with driver, Ahsas Cab',
+                description: DESCRIPTION,
+                image: `${baseUrl}${HERO_IMAGE}`,
+                url: `${baseUrl}${PATH}`,
+                brand: { '@type': 'Brand', name: 'Hyundai' },
+                model: 'Staria',
+                category: 'Private transfer with driver, 7 passengers',
+                additionalProperty: [
+                    { '@type': 'PropertyValue', name: 'Passengers', value: 7 },
+                    { '@type': 'PropertyValue', name: 'Large suitcases', value: 6 },
+                ],
+                offers: {
+                    '@type': 'AggregateOffer',
+                    priceCurrency: 'SAR',
+                    lowPrice: FARE_MIN,
+                    highPrice: FARE_MAX,
+                    offerCount: ROUTE_FARES.length,
+                    offers: ROUTE_FARES.map((r) => ({
+                        '@type': 'Offer',
+                        name: `${r.name}, Hyundai Staria`,
+                        price: r.price,
+                        priceCurrency: 'SAR',
+                        availability: 'https://schema.org/InStock',
+                        seller: { '@id': businessSchemaId(baseUrl) },
+                    })),
+                },
+            },
+            faqPageSchema(STARIA_FAQS, `${baseUrl}${PATH}#faq`),
+        ],
+    };
+}
+
+export default function HyundaiStariaPage() {
     return (
-        <main className="overflow-x-hidden">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <main className="overflow-x-hidden font-sans">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema()) }} />
+
             <Hero
-                title="Hyundai Staria 2024 | Premium Umrah Transport"
-                subtitle="The future of travel in Saudi Arabia. Spacious and luxurious 7-seater van for families visiting Makkah and Madinah."
-                bgImage={stariaImage}
-                badge="Futuristic Choice"
-                ctaText="Book via WhatsApp"
-                ctaLink={whatsappLink}
+                title="Hyundai Staria 2026: Premium Umrah Transport for Families"
+                titleClassName="text-3xl md:text-5xl lg:text-6xl"
+                subtitle={`The Hyundai Staria 2026 is the car most families ask for by name. It seats up to seven pilgrims with their suitcases and Zamzam, has wide sliding doors that elders can step through easily, and rides smoothly on the long road between Makkah and Madinah. With Ahsas Cab, a Staria from Jeddah Airport to your Makkah hotel costs SAR ${S.jedMak} for the whole car, paid after the ride.`}
+                bgImage={HERO_IMAGE}
+                ctaText="Book a Staria on WhatsApp"
+                ctaLink={WHATSAPP}
+                secondaryCtaText="Call now"
+                secondaryCtaLink={BUSINESS_PHONE.href}
                 layout="center"
-                breadcrumbs={<Breadcrumbs />}
+                breadcrumbs={<Breadcrumbs overrideLastItem="Hyundai Staria" />}
+                alt="Black Hyundai Staria, side view"
             />
 
-            <FleetPricingGrid
-                vehicleId={stariaId}
-                vehicleImage="/images/fleet/staria.png"
-                vehicleType="staria"
-                title="Hyundai Staria Rates | Jeddah, Makkah, Madinah"
-                subtitle="The perfect balance of modern luxury and group capacity. Ideal for families and small groups."
-            />
+            <PageToc items={TOC} />
 
-            {/* Vehicle Highlights */}
-            <section className="py-16 bg-white dark:bg-slate-900">
-                <div className="container mx-auto px-4">
-                    <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl">
-                            <FleetFeatureImage
-                                src="/images/fleet/staria.png"
-                                alt="Hyundai Staria Exterior"
-                                fallbackSrc={stariaImage}
-                                className="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
-                            />
-                            <div className="absolute bottom-4 left-4 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold">
-                                Next-Gen Van
-                            </div>
+            {/* Intro + quick facts */}
+            <Section>
+                <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+                    <div>
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] ring-1 ring-slate-200">
+                            <Image src="/images/real/staria-hotel-entrance.webp" alt="Ahsas Cab Hyundai Staria parked at a hotel entrance" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                         </div>
-                        <div>
-                            <h2 className="text-3xl font-bold mb-6 font-playfair text-slate-800 dark:text-slate-100">
-                                Experience Luxury: Hyundai Staria in Makkah
-                            </h2>
-                            <p className="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
-                                Enjoy panoramic views of the Holy Lands with the Hyundai Staria. Its lounge-style seating makes the journey between Jeddah, Makkah, and Madinah
-                                incredibly relaxing for pilgrims seeking a premium travel experience.
-                            </p>
-
-                            <div className="grid grid-cols-2 gap-6">
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Users className="text-blue-500" size={20} /> 7 Passengers
-                                    </div>
-                                    <p className="text-sm text-slate-500">Ample legroom for all rows</p>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Briefcase className="text-blue-500" size={20} /> 6 Suitcases
-                                    </div>
-                                    <p className="text-sm text-slate-500">Expansive vertical cargo space</p>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Wifi className="text-blue-500" size={20} /> USB Chargers
-                                    </div>
-                                    <p className="text-sm text-slate-500">Available at every seat</p>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-white">
-                                        <Shield className="text-blue-500" size={20} /> Smart Safety
-                                    </div>
-                                    <p className="text-sm text-slate-500">Advanced 360 collision detection</p>
-                                </div>
-                            </div>
-
-                            <div className="mt-10">
-                                <Link href="/booking" className="inline-flex items-center gap-2 bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 px-8 py-3 rounded-full font-bold transition-all border border-blue-500/20 shadow-lg shadow-blue-500/10">
-                                    Book Hyundai Staria <ArrowRight size={20} />
-                                </Link>
-                            </div>
-                        </div>
+                        <p className="mt-4 text-sm text-slate-500">
+                            Written by the Ahsas Cab team in Al Jamiah, Makkah, serving pilgrims since 2015. Fares checked against our rate
+                            list in December 2026.
+                        </p>
+                    </div>
+                    <div>
+                        <SectionHeading title="Quick Facts" />
+                        <DataTable caption="Hyundai Staria 2026 with Ahsas Cab, quick facts" headers={['Hyundai Staria 2026 with Ahsas Cab', 'Details']} rows={QUICK_FACTS} stickyFirstColumn />
                     </div>
                 </div>
-            </section>
+            </Section>
 
-            {/* Detailed Specifications */}
-            <section className="py-12 bg-slate-50 dark:bg-slate-950">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-bold text-center mb-10 font-playfair text-slate-900 dark:text-white">Technical Specifications</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Engine & Power</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">3.5L V6 MPi</p>
-                            <p className="text-sm text-slate-400">272 Horsepower</p>
-                        </div>
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Comfort Control</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">Diffused Air Vents</p>
-                            <p className="text-sm text-slate-400">Roof-mounted AC</p>
-                        </div>
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Luggage Capacity</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">Flexible Space</p>
-                            <p className="text-sm text-slate-400">Foldable Rear Seats</p>
-                        </div>
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Safety Tech</h3>
-                            <p className="font-bold text-xl text-slate-900 dark:text-white">Smart Sense</p>
-                            <p className="text-sm text-slate-400">ADAS Suite Included</p>
-                        </div>
+            {/* Fares */}
+            <Section id="fares" tone="muted">
+                <SectionHeading
+                    title="Hyundai Staria Fares on Every Umrah Route"
+                    intro="One fixed price for the whole Staria, one way, in Saudi riyals. Seven people share it, so the cost per person drops fast."
+                />
+                <DataTable caption="Hyundai Staria fares per car" headers={['Route', 'Staria fare (SAR)', 'About (USD)', 'Each person, 7 travelling']} rows={FARE_TABLE} stickyFirstColumn />
+                <p className="mt-3 text-sm text-slate-500">
+                    Source: Ahsas Cab rate list. USD at the fixed rate of 3.75 riyals to the dollar. The{' '}
+                    <Link href="/fleet/hyundai-starex" className={link}>H1 Starex</Link> costs the same on every route.
+                </p>
+                <div className="mt-8 grid gap-8 lg:grid-cols-2">
+                    <div className="space-y-4">
+                        <QA q="How much is a Hyundai Staria from Jeddah Airport to Makkah?">
+                            SAR {S.jedMak} for the whole car with Ahsas Cab, about USD {Math.round(S.jedMak / 3.75)}. For seven people that
+                            is about SAR {Math.round(S.jedMak / 7)} each, paid after you reach your hotel.
+                        </QA>
+                        <CtaBox href={WHATSAPP} button="Get my Staria fare">
+                            Want a Staria for your dates? Send your route and group size on WhatsApp and get your fixed fare in under 5
+                            minutes.
+                        </CtaBox>
+                    </div>
+                    <div>
+                        <SubHeading>Your Whole Umrah in a Staria</SubHeading>
+                        <DataTable caption="A whole Umrah trip in a Staria" headers={['Leg', 'Fare']} rows={TRIP_TABLE} stickyFirstColumn />
+                        <p className={`mt-4 ${prose}`}>
+                            That is about SAR {Math.round(TRIP_TOTAL / 7)} each for a family of seven, for every ride of the trip. Other
+                            companies advertise a Staria from Jeddah Airport through Makkah and Madinah to Madinah Airport for about SAR 750
+                            without Ziyarat. Ours is SAR {TRIP_THREE_LEGS} for those three legs, with Ziyarat added for SAR {S.madZiyarat}.
+                        </p>
                     </div>
                 </div>
-            </section>
+            </Section>
 
-            <HyundaiStariaSEO />
+            {/* Inside */}
+            <Section id="inside">
+                <SectionHeading
+                    title="Inside the Hyundai Staria 2026"
+                    intro="The Staria is a large minivan built in South Korea and sold in Saudi Arabia in 7 and 9 seat versions. We run ours with up to seven passengers, so every pilgrim has a proper seat and the luggage still fits."
+                />
+                <ul className="mb-10 grid gap-5 sm:grid-cols-2">
+                    {GALLERY.map((g) => (
+                        <li key={g.src}>
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] ring-1 ring-slate-200">
+                                <Image src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
+                            </div>
+                            <p className="mt-2 text-sm text-slate-600">{g.caption}</p>
+                        </li>
+                    ))}
+                </ul>
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <DataTable caption="Hyundai Staria 2026 specifications, Saudi model" headers={['Specification', 'Hyundai Staria 2026 (Saudi model)']} rows={SPECS} stickyFirstColumn />
+                        <p className="mt-3 text-sm text-slate-500">Specifications from Saudi car listings for the 2026 model.</p>
+                    </div>
+                    <div>
+                        <SubHeading>Why the Size Matters to Pilgrims</SubHeading>
+                        <CheckList items={SIZE_POINTS} />
+                    </div>
+                </div>
+            </Section>
 
-            {/* 360 Interior Preview (Placeholder) */}
-            <section className="py-16 bg-slate-900 text-white overflow-hidden relative">
-                <div className="container mx-auto px-4 text-center relative z-10">
-                    <span className="text-blue-500 font-bold tracking-widest uppercase text-sm mb-4 block">Future of Travel</span>
-                    <h2 className="text-3xl md:text-5xl font-bold font-playfair mb-8">Step Inside</h2>
+            {/* Fit */}
+            <Section id="fit" tone="muted">
+                <SectionHeading
+                    title="How Much Luggage Fits in a Staria?"
+                    intro="About six large suitcases fit behind the last row, plus hand bags under the seats. Zamzam cartons fit too, but for seven people with seven suitcases and seven cartons on the way home, choose a Toyota Hiace instead."
+                />
+                <SubHeading>Will Your Group Fit? A Quick Check</SubHeading>
+                <DataTable caption="Will your group fit in a Staria" headers={['Your group', 'Suitcases', 'Zamzam cartons', 'Staria?']} rows={FIT_CHECK} stickyFirstColumn />
+                <p className={`mt-4 ${prose}`}>
+                    Not sure? Send a photo of your bags on WhatsApp and we tell you which car fits. Bigger group? See the{' '}
+                    <Link href="/fleet/toyota-hiace" className={link}>Toyota Hiace</Link>.
+                </p>
+                <div className="mt-10">
+                    <SubHeading>Who the Staria Suits Best</SubHeading>
+                    <CheckList items={SUITS} />
+                </div>
+            </Section>
 
-                    <div className="max-w-6xl mx-auto">
-                        <Interior360Viewer
-                            // Fallback to GMC interior since staria-interior-360.jpg is missing
-                            imageUrl="/images/fleet/gmc-yukon-interior-360.jpg"
-                            title="Hyundai Staria Premium Interior"
+            {/* Compare */}
+            <Section id="compare">
+                <SectionHeading title="Staria vs Our Other Cars" />
+                <DataTable
+                    caption="Staria compared with our other cars"
+                    headers={['Car', 'Passengers', 'Suitcases (about)', 'Jeddah Airport to Makkah', 'Makkah to Madinah', 'Choose it when']}
+                    rows={COMPARE.map((c) => [<Link key={c.name} href={c.href} className={link}>{c.name}</Link>, ...c.row])}
+                    stickyFirstColumn
+                />
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                    <QA q="Staria or GMC Yukon?">
+                        Both seat seven. The <Link href="/services/vip-transport" className={link}>GMC Yukon</Link> is a big American SUV
+                        with a more luxurious feel, and it costs twice as much from Makkah to Madinah, SAR {GMC_MAK_MAD} against SAR{' '}
+                        {S.makMad}. The Staria gives more headroom, sliding doors and easier access for elders. Most families choose the
+                        Staria and keep the difference for their trip.
+                    </QA>
+                    <QA q="Staria or H1 Starex?">
+                        They cost the same and seat the same number of people. The Staria is the newer design, with bigger windows, a
+                        quieter cabin and a smoother ride. When you book, ask for the Staria by name and we confirm it in writing.
+                    </QA>
+                </div>
+            </Section>
+
+            {/* Common trips */}
+            <Section tone="muted">
+                <SectionHeading title="Common Trips Where Families Pick the Staria" />
+                <DataTable caption="Common trips where families pick the Staria" headers={['Situation', 'Why the Staria works']} rows={COMMON_TRIPS} stickyFirstColumn />
+                <div className="mt-10">
+                    <SubHeading>Tips From Our Drivers for a Staria Trip</SubHeading>
+                    <CheckList items={DRIVER_TIPS} />
+                </div>
+            </Section>
+
+            {/* Step by step */}
+            <Section id="trip">
+                <SectionHeading title="A Staria Trip, Step by Step" />
+                <div className="grid gap-5 md:grid-cols-2">
+                    <Card>
+                        <SubHeading>At the Airport</SubHeading>
+                        <p className={prose}>
+                            At Jeddah, your driver meets you at the arrivals exit of Terminal 1, Terminal 4 or the Hajj and Umrah Terminal,
+                            and at Madinah Airport outside arrivals. He loads the bags through the wide rear door while your family climbs in
+                            through the sliding doors, out of the heat.
+                        </p>
+                    </Card>
+                    <Card>
+                        <SubHeading>At Your Hotel</SubHeading>
+                        <p className={prose}>
+                            Near the Clock Tower in Ajyad, on Ibrahim Al Khalil Road or in Misfalah, police close some roads at prayer times.
+                            The Staria is long, so your driver uses the hotel&apos;s vehicle entrance or the nearest open street and sends you
+                            the exact point on WhatsApp. In Aziziyah, Kudai, Al Shisha and the Madinah Central Area inside King Faisal Road,
+                            he usually stops right at the door.
+                        </p>
+                    </Card>
+                    <Card>
+                        <SubHeading>On the Highway</SubHeading>
+                        <p className={prose}>
+                            On the drive between Makkah and Madinah, about 450 km, your driver stops at a service station for prayer,
+                            washrooms and tea. If you are going from Madinah to Makkah for Umrah, he stops at Dhul Hulayfah, also called
+                            Abyar Ali, so you can put on Ihram. See our <Link href="/services/makkah-madinah-taxi" className={link}>Makkah
+                            Madinah taxi</Link> guide.
+                        </p>
+                    </Card>
+                    <Card>
+                        <SubHeading>On Ziyarat Days</SubHeading>
+                        <p className={prose}>
+                            In Makkah we visit Jabal al Nour, Jabal Thawr, Arafat, Muzdalifah and Mina, with a Staria booked by the hour
+                            from SAR {S.hourly}. In Madinah, the Staria Ziyarat to Masjid Quba, Mount Uhud and Masjid al Qiblatain costs SAR{' '}
+                            {S.madZiyarat}. Easy sliding doors make the many stops simple for elders. More on our{' '}
+                            <Link href="/services/ziyarat-tours" className={link}>Ziyarat tours</Link> page.
+                        </p>
+                    </Card>
+                </div>
+            </Section>
+
+            {/* Booking */}
+            <Section id="booking" tone="muted">
+                <div className="grid gap-10 lg:grid-cols-2">
+                    <div>
+                        <SectionHeading title="Booking a Staria With Ahsas Cab" />
+                        <NumberedList
+                            items={[
+                                `Message us on WhatsApp at ${BUSINESS_PHONE.display} with your route, date, flight or hotel, and number of people and bags.`,
+                                'Ask for the Staria by name. We confirm the car and the fixed fare in writing, usually in under 5 minutes.',
+                                "Get your driver's name and number before the ride.",
+                                'Pay after the ride, in cash or by card. No deposit, and free cancellation.',
+                            ]}
                         />
+                        <p className={`mt-4 ${prose}`}>On a dedicated Umrah visa, your rides must be linked in Nusuk. We do this for you.</p>
                     </div>
-                    <p className="text-slate-400 mt-6 text-sm">Interactive 360° Interior View not available on mobile devices in low-data mode.</p>
-                </div>
-            </section>
-
-            {/* Use Cases */}
-            <section className="py-16 bg-slate-50 dark:bg-slate-950">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-bold text-center mb-12 font-playfair">Why Families Love The Staria</h2>
-                    <div className="grid md:grid-cols-3 gap-8">
-                        {[
-                            {
-                                title: "Panoramic Views",
-                                desc: "Large windows let you enjoy the scenic mountains and desert landscapes between Makkah and Madinah.",
-                                icon: Star
-                            },
-                            {
-                                title: "Easy Entry/Exit",
-                                desc: "Dual electronic sliding doors and lower floor height make it perfect for elderly pilgrims.",
-                                icon: Users
-                            },
-                            {
-                                title: "Futuristic Design",
-                                desc: "Arrive at your hotel in style with the most eye-catching van on the Saudi highways.",
-                                icon: Shield
-                            }
-                        ].map((item, idx) => (
-                            <div key={idx} className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-md border-t-4 border-blue-500 transition-transform hover:-translate-y-1">
-                                <item.icon className="w-10 h-10 text-blue-500 mb-4" />
-                                <h3 className="text-xl font-bold mb-2 text-slate-800 dark:text-white">{item.title}</h3>
-                                <p className="text-slate-600 dark:text-slate-400">{item.desc}</p>
-                            </div>
-                        ))}
+                    <div className="flex flex-col justify-center gap-4 rounded-[15px] bg-secondary p-6 md:p-8 text-slate-200">
+                        <p className="font-playfair text-2xl font-bold text-white">Ask for the Staria by name</p>
+                        <p className="text-slate-300">Send your route, dates and group size. We reply with one fixed fare for the whole car.</p>
+                        <WhatsAppButton href={WHATSAPP}>WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
+                        <CallButton />
                     </div>
                 </div>
-            </section>
+            </Section>
 
-            <FleetCarouselWrapper />
+            {/* Trust */}
+            <Section>
+                <SectionHeading title="Why Families Trust Our Staria Rides" />
+                <div className="grid gap-8 lg:grid-cols-2">
+                    <DataTable caption="Ahsas Cab trust points" headers={['Ahsas Cab', 'Details']} rows={TRUST} stickyFirstColumn />
+                    <p className={prose}>
+                        Guests in our Google reviews most often mention punctual, polite drivers, comfortable trips and clean, new cars. Rated{' '}
+                        {GOOGLE_RATING.score} out of 5 from {GOOGLE_RATING.count} Google reviews.
+                    </p>
+                </div>
+            </Section>
 
-            <FAQSection items={stariaFAQs} title="Hyundai Staria - Frequently Asked Questions" />
+            {/* FAQ */}
+            <Section id="faq" tone="muted">
+                <SectionHeading center title="Frequently Asked Questions" />
+                <FaqList items={STARIA_FAQS} />
+            </Section>
+
+            {/* Related */}
+            <Section>
+                <SectionHeading title="See the Rest of Our Fleet and Routes" />
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {RELATED.map((r) => (
+                        <li key={r.href}>
+                            <Link href={r.href} className={`block rounded-[15px] bg-white p-4 shadow-sm ring-1 ring-slate-200 ${link}`}>{r.label}</Link>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
+
+            {/* Final CTA */}
+            <Section tone="navy" className="text-center">
+                <SectionHeading
+                    dark
+                    center
+                    title="Book Your Hyundai Staria"
+                    intro={`Send your route, dates and group size on WhatsApp or call ${BUSINESS_PHONE.display}. You get one fixed fare in under 5 minutes, a named driver before your ride, and you pay only when you arrive.`}
+                />
+                <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                    <WhatsAppButton href={WHATSAPP} className="px-8 py-4 text-lg">WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
+                    <CallButton className="px-8 py-4 text-lg" />
+                </div>
+            </Section>
         </main>
     );
 }
