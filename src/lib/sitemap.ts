@@ -56,6 +56,7 @@ const PAGE_LASTMOD: Record<string, string> = {
     '/feedback': '2026-12-06',
     '/fleet/hyundai-staria': '2026-12-07',
     '/fleet/hyundai-starex': '2026-12-07',
+    '/fleet/toyota-hiace': '2026-12-07',
     '/umrah-taxi-service-saudi-arabia': '2026-12-04',
     '/services/makkah-madinah-taxi': '2026-12-03',
     '/services/jeddah-airport-transfer': '2026-12-03',
