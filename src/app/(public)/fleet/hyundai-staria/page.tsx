@@ -23,6 +23,7 @@ const HERO_IMAGE = '/images/real/staria-side.webp';
 const GALLERY = [
     { src: '/images/real/staria-front.webp', alt: 'Black Hyundai Staria of Ahsas Cab, front view', caption: 'Front view: wide grille and full width light bar' },
     { src: '/images/real/staria-side.webp', alt: 'Black Hyundai Staria, side view with sliding doors and large windows', caption: 'Side view: sliding doors and big windows' },
+    { src: '/images/fleet/staria.png', alt: 'Hyundai Staria in black, full length studio image', caption: 'Full length: room for 7 and their bags', contain: true },
 ];
 const WHATSAPP = getWhatsAppLink('Assalamu alaikum, I want to book a Hyundai Staria. Route: , date: , flight or hotel: , passengers: , bags: ');
 
@@ -175,11 +176,11 @@ export default function HyundaiStariaPage() {
                     title="Inside the Hyundai Staria 2026"
                     intro="The Staria is a large minivan built in South Korea and sold in Saudi Arabia in 7 and 9 seat versions. We run ours with up to seven passengers, so every pilgrim has a proper seat and the luggage still fits."
                 />
-                <ul className="mb-10 grid gap-5 sm:grid-cols-2">
+                <ul className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {GALLERY.map((g) => (
                         <li key={g.src}>
-                            <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] ring-1 ring-slate-200">
-                                <Image src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-[15px] bg-slate-50 ring-1 ring-slate-200">
+                                <Image src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className={g.contain ? 'object-contain p-4' : 'object-cover'} />
                             </div>
                             <p className="mt-2 text-sm text-slate-600">{g.caption}</p>
                         </li>
