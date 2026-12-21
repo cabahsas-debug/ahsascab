@@ -37,6 +37,7 @@ export default function Footer() {
         { href: "/services/ramadan-transport", label: "Ramadan Services" },
         { href: "/our-process", label: "How It Works" },
         { href: "/feedback", label: "Feedback" },
+        { href: "/help", label: "Help" },
     ];
 
     const fleetLinks = [
