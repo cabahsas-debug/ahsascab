@@ -10,6 +10,9 @@ export const HELP_PATHS = {
     flightDelayed: '/help/flight-delayed-jeddah-airport',
     cantFindDriver: '/help/cant-find-driver-jeddah-airport',
     noSaudiSim: '/help/no-saudi-sim-jeddah-airport',
+    overcharging: '/help/taxi-overcharging-jeddah-airport',
+    luggage: '/help/too-much-luggage-umrah-taxi',
+    haramRoads: '/help/haram-road-closures-makkah-hotel-pickup',
 } as const;
 
 export const HELP_POSTS = [
@@ -27,6 +30,21 @@ export const HELP_POSTS = [
         href: HELP_PATHS.noSaudiSim,
         title: 'No Saudi SIM? How to Contact Your Driver at Jeddah Airport',
         summary: 'Use the free airport WiFi and WhatsApp messages, not calls, or buy a visitor SIM in the arrivals hall.',
+    },
+    {
+        href: HELP_PATHS.overcharging,
+        title: 'Taxi Overcharging at Jeddah Airport? How to Pay a Fair Fare',
+        summary: 'Fair fares to Makkah, the TGA meter rule, warning signs at the exit and how to report on 19929.',
+    },
+    {
+        href: HELP_PATHS.luggage,
+        title: 'Too Much Luggage for Your Umrah Taxi? How to Fit Bags and Zamzam',
+        summary: 'What fits each car, how to count your bags, Jeddah Airport bag rules and Zamzam limits.',
+    },
+    {
+        href: HELP_PATHS.haramRoads,
+        title: 'Roads Closed Near the Haram? How Hotel Pickups Work in Makkah',
+        summary: 'When roads close at prayer times, where cars can stop in each area and when to book your pickup.',
     },
 ];
 
@@ -46,8 +64,11 @@ const CAR_LINKS: Record<FareVehicleId, string> = {
     hiace: '/fleet/toyota-hiace',
     coaster: '/fleet/toyota-coaster',
 };
-export const airportFares = (routeA: string, routeB: string) =>
-    CARS.map(([car, pax, v]) => ({ car, href: CAR_LINKS[v], cells: [pax, `SAR ${fare(routeA, v)}`, `SAR ${fare(routeB, v)}`] }));
+export const airportFares = (routeA: string, routeB: string) => fareRows([routeA, routeB]);
+/** Fare rows per car for any list of route ids, from the homepage rate list. */
+export const fareRows = (routes: string[]) =>
+    CARS.map(([car, pax, v]) => ({ car, href: CAR_LINKS[v], cells: [pax, ...routes.map((r) => `SAR ${fare(r, v)}`)] }));
+export const rateFare = fare;
 
 export const FREE_WAITING = 'free waiting at the airport while you clear immigration and collect your bags';
 
@@ -114,6 +135,7 @@ export const DELAY_FAQS: FaqItem[] = [
 export const DELAY_RELATED = [
     { label: 'Can’t find your driver at the airport?', href: HELP_PATHS.cantFindDriver },
     { label: 'Contact your driver without a Saudi SIM', href: HELP_PATHS.noSaudiSim },
+    { label: 'Avoid taxi overcharging at Jeddah Airport', href: HELP_PATHS.overcharging },
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Jeddah Airport to Madinah hotel', href: '/routes/jeddah-airport-to-madinah' },
     { label: 'Makkah hotel to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport' },
@@ -230,6 +252,8 @@ export const FIND_FAQS: FaqItem[] = [
 export const FIND_RELATED = [
     { label: 'Flight delayed at Jeddah Airport?', href: HELP_PATHS.flightDelayed },
     { label: 'Contact your driver without a Saudi SIM', href: HELP_PATHS.noSaudiSim },
+    { label: 'Avoid taxi overcharging at Jeddah Airport', href: HELP_PATHS.overcharging },
+    { label: 'Roads closed near the Haram?', href: HELP_PATHS.haramRoads },
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Madinah Airport to hotel', href: '/services/madinah-airport-transfer' },
     { label: 'Jeddah Airport to Madinah hotel', href: '/routes/jeddah-airport-to-madinah' },
@@ -304,6 +328,7 @@ export const SIM_FAQS: FaqItem[] = [
 export const SIM_RELATED = [
     { label: 'Can’t find your driver at the airport?', href: HELP_PATHS.cantFindDriver },
     { label: 'Flight delayed at Jeddah Airport?', href: HELP_PATHS.flightDelayed },
+    { label: 'Avoid taxi overcharging at Jeddah Airport', href: HELP_PATHS.overcharging },
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Madinah Airport to hotel', href: '/services/madinah-airport-transfer' },
     { label: 'Makkah hotel to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport' },
