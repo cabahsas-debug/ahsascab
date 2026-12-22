@@ -7,7 +7,7 @@ const COMPANY_NAME = "Ahsas Alrihlat";
 const COMPANY_ISLAMIC_NAME = "احساس الرحلات";
 const COMPANY_ADDRESS = "Makkah Al Mukarramah, Saudi Arabia";
 const COMPANY_PHONE = BUSINESS_PHONE.display;
-const COMPANY_EMAIL = "cabahsas@gmail.com";
+const COMPANY_EMAIL = "mooncheema4848@gmail.com";
 const PRIMARY_COLOR = "#0F172A"; // Navy (slate-900)
 
 interface InvoiceData {

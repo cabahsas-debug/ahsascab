@@ -1,8 +1,8 @@
 import dbConnect from '@/lib/mongodb';
 import { Settings as SettingsModel } from '@/models';
 import { Settings } from './validations';
+import { BUSINESS_EMAIL } from './contact';
 import 'server-only';
-import { unstable_cache, revalidateTag } from 'next/cache';
 
 import { DEFAULT_BOOKING_CONFIRMATION_TEMPLATE, DEFAULT_ADMIN_NOTIFICATION_TEMPLATE } from './email-templates';
 
@@ -15,7 +15,7 @@ const DEFAULT_SETTINGS: Settings = {
         googleAnalyticsId: '',
     },
     contact: {
-        email: 'cabahsas@gmail.com',
+        email: BUSINESS_EMAIL,
         phone: '+966 53 286 6430',
         phone2: '',
         address: 'Makkah, Saudi Arabia',

@@ -9,7 +9,7 @@ export const BUSINESS_PHONE = {
     href: 'tel:+966532866430',
 } as const;
 
-export const BUSINESS_EMAIL = 'cabahsas@gmail.com';
+export const BUSINESS_EMAIL = 'mooncheema4848@gmail.com';
 
 /** Google Business Profile / Maps link for the office. */
 export const BUSINESS_MAP_URL = 'https://share.google/qbv6jLPNMZduXqVJp';

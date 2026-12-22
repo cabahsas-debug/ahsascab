@@ -18,14 +18,13 @@ interface Message {
 }
 
 import { useMobileMenu } from '@/context/MobileMenuContext';
-import { BUSINESS_PHONE } from '@/lib/contact';
+import { BUSINESS_EMAIL, BUSINESS_PHONE } from '@/lib/contact';
 
 interface AIChatBoxProps {
     contactPhone?: string;
-    contactEmail?: string;
 }
 
-export default function AIChatBox({ contactPhone, contactEmail }: AIChatBoxProps) {
+export default function AIChatBox({ contactPhone }: AIChatBoxProps) {
     const { isMenuOpen } = useMobileMenu();
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
@@ -134,7 +133,7 @@ export default function AIChatBox({ contactPhone, contactEmail }: AIChatBoxProps
                 action: { label: "Book Now", url: "/booking" }
             },
             contact: {
-                text: `You can reach us 24/7 via WhatsApp at ${contactPhone || BUSINESS_PHONE.display} or email us at ${contactEmail || 'cabahsas@gmail.com'}.`,
+                text: `You can reach us 24/7 via WhatsApp at ${contactPhone || BUSINESS_PHONE.display} or email us at ${BUSINESS_EMAIL}.`,
                 action: {
                     label: "WhatsApp Us",
                     url: `https://api.whatsapp.com/send?phone=${(contactPhone || BUSINESS_PHONE.display).replace(/\D/g, '')}`
