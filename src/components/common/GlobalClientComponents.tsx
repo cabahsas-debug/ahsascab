@@ -30,7 +30,6 @@ export default function GlobalClientComponents({ contactSettings }: GlobalClient
             <ScrollToTop />
             <AIChatBox
                 contactPhone={contactSettings?.phone}
-                contactEmail={contactSettings?.email}
             />
             <FloatingHelpBtn />
             <CookieConsent />

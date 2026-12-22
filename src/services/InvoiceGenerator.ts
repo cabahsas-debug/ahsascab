@@ -51,7 +51,7 @@ export const generateInvoice = async (booking: any) => {
     doc.text("Ahsas Cab", 15, yPos + 6);
     doc.setFont("helvetica", "normal");
     doc.text("Makkah, Saudi Arabia", 15, yPos + 11);
-    doc.text("cabahsas@gmail.com", 15, yPos + 16);
+    doc.text("mooncheema4848@gmail.com", 15, yPos + 16);
 
     // To (Customer)
     doc.setFontSize(10);

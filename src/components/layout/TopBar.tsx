@@ -2,6 +2,7 @@ import React from 'react';
 import { Facebook, Instagram, Twitter, Linkedin, Mail } from 'lucide-react';
 
 import { getSettings } from '@/lib/settings-storage';
+import { BUSINESS_EMAIL } from '@/lib/contact';
 
 const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -37,15 +38,15 @@ const TopBar = async () => {
             <div className="container mx-auto px-4 h-12 flex justify-between items-center text-xs font-medium tracking-wide">
                 {/* Left Side: Contact Info */}
                 <div className="flex items-center gap-6">
-                    {contact.email && (
+                    {BUSINESS_EMAIL && (
                         <a
-                            href={`mailto:${contact.email}`}
+                            href={`mailto:${BUSINESS_EMAIL}`}
                             className="flex items-center gap-2 group transition-colors duration-300"
                         >
                             <div className="w-6 h-6 rounded-full bg-primary/5 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
                                 <Mail size={12} className="text-primary group-hover:text-background transition-colors duration-300" />
                             </div>
-                            <span className="group-hover:text-primary transition-colors duration-300">{contact.email}</span>
+                            <span className="group-hover:text-primary transition-colors duration-300">{BUSINESS_EMAIL}</span>
                         </a>
                     )}
                 </div>
