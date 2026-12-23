@@ -276,7 +276,7 @@ export default function HaramRoadsPage() {
                         </p>
                         <DataTable caption="Good pickup windows by flight time" headers={['Your flight leaves Jeddah', 'Good pickup window from a Haram area hotel']} rows={WINDOWS} stickyFirstColumn />
                         <p className={`mt-4 ${prose}`}>
-                            For an international flight, leave your Makkah hotel at least 4 hours before departure. If the only good window is
+                            For an international flight, leave your Makkah hotel 4 to 5 hours before departure. If the only good window is
                             earlier, take it and wait at the airport, rather than be stuck behind a closure. Book the ride on our{' '}
                             <Link href="/routes/makkah-to-jeddah-airport" className={link}>Makkah hotel to Jeddah Airport</Link> page.
                         </p>

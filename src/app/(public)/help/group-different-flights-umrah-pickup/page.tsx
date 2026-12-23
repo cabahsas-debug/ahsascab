@@ -305,7 +305,7 @@ export default function GroupFlightsPage() {
                     <Card>
                         <SubHeading>Going Home on Different Flights</SubHeading>
                         <p className={prose}>
-                            Plan the return the same way. If the flights leave far apart, book a car for each group and leave each hotel 5 to 6
+                            Plan the return the same way. If the flights leave far apart, book a car for each group and leave each hotel 4 to 5
                             hours before that group’s international flight. Read{' '}
                             <Link href={HELP_PATHS.lateFlight} className={link}>late for your flight from Makkah</Link> for the time you really
                             need.
