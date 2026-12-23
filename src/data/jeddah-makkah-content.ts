@@ -159,6 +159,6 @@ export const JM_FAQS: FaqItem[] = [
     { question: 'Can a 3 adult, 2 child family fit in a sedan?', answer: `No. That is 5 passengers, and a Camry takes 4. Book a Staria for SAR ${P.staria}.` },
     { question: 'Do I pay in advance?', answer: 'No. Pay cash or card after the ride.' },
     { question: 'Can I cancel or change my booking?', answer: 'Yes, free on WhatsApp.' },
-    { question: 'How early should I leave Makkah for my flight?', answer: 'About 4.5 to 5 hours before an international departure.' },
+    { question: 'How early should I leave Makkah for my flight?', answer: 'About 4 to 5 hours before an international departure.' },
     { question: 'Do your drivers speak Urdu?', answer: 'Yes. Our drivers speak Urdu, Arabic and English.' },
 ];

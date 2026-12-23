@@ -376,7 +376,7 @@ export default function JeddahAirportTransferPage() {
                     <Card>
                         <SubHeading>When to Leave Your Makkah Hotel for Your Flight</SubHeading>
                         <p className={prose}>
-                            For an international flight, leave Makkah about 4.5 to 5 hours before departure. That covers the 1 to 1.5 hour
+                            For an international flight, leave Makkah about 4 to 5 hours before departure. That covers the 1 to 1.5 hour
                             drive, traffic around prayer times, check in queues and a stop for Zamzam. On Fridays, roads near the Haram
                             fill up around Jumu&apos;ah, so leave after the crowds clear and add an hour.
                         </p>

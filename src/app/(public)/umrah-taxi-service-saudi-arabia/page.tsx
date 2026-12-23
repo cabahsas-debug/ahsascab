@@ -203,7 +203,7 @@ export default function UmrahTaxiServicePage() {
                         <SubHeading>Makkah Hotel to Jeddah Airport</SubHeading>
                         <p className={prose}>
                             We pick you up from your hotel lobby in Ajyad, Misfalah, Aziziyah, Kudai or Al Shisha. Plan to leave Makkah about
-                            4 hours before an international flight. Traffic near the Haram after Friday prayer and after Isha can add 30
+                            4 to 5 hours before an international flight. Traffic near the Haram after Friday prayer and after Isha can add 30
                             minutes.
                         </p>
                     </Card>

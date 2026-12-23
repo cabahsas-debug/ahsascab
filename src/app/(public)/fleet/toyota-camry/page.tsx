@@ -302,7 +302,7 @@ export default function ToyotaCamryPage() {
                             Camry can often get closer than a van, but your driver still uses the hotel&apos;s vehicle entrance or the nearest
                             open street and sends the point on WhatsApp. In Aziziyah, Kudai and Al Shisha, he usually stops at the door.
                         </p>
-                        <p className={`mt-3 ${prose}`}>Going home, leave your Makkah hotel at least 4 hours before an international flight.</p>
+                        <p className={`mt-3 ${prose}`}>Going home, leave your Makkah hotel 4 to 5 hours before an international flight.</p>
                     </Card>
                 </div>
                 <div className="mt-10">
