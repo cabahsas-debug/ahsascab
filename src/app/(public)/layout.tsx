@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-    manifest: '/manifest.json',
+    manifest: '/manifest.webmanifest',
     title: {
         default: "Umrah Transport Services Saudi Arabia | Jeddah to Makkah Taxi",
         template: `%s | Ahsas Cab`
