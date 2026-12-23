@@ -107,6 +107,7 @@ const RELATED = [
     { label: 'Makkah to Madinah taxi', href: '/services/makkah-madinah-taxi' },
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Can’t find your driver at the airport?', href: HELP_PATHS.cantFindDriver },
+    { label: 'Late for your flight from Makkah', href: HELP_PATHS.lateFlight },
 ];
 
 export async function generateMetadata(): Promise<Metadata> {

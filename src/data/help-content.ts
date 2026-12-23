@@ -13,6 +13,10 @@ export const HELP_PATHS = {
     overcharging: '/help/taxi-overcharging-jeddah-airport',
     luggage: '/help/too-much-luggage-umrah-taxi',
     haramRoads: '/help/haram-road-closures-makkah-hotel-pickup',
+    nusuk: '/help/nusuk-transport-booking-problem',
+    lateFlight: '/help/late-for-flight-makkah-jeddah-airport',
+    groupFlights: '/help/group-different-flights-umrah-pickup',
+    cancelChange: '/help/cancel-change-umrah-taxi-booking',
 } as const;
 
 export const HELP_POSTS = [
@@ -46,6 +50,26 @@ export const HELP_POSTS = [
         title: 'Roads Closed Near the Haram? How Hotel Pickups Work in Makkah',
         summary: 'When roads close at prayer times, where cars can stop in each area and when to book your pickup.',
     },
+    {
+        href: HELP_PATHS.nusuk,
+        title: 'Nusuk Transport Booking Problem? How to Fix It Before You Fly',
+        summary: 'The no booking, no visa rule, which transport legs to book, and how to fix the common errors.',
+    },
+    {
+        href: HELP_PATHS.lateFlight,
+        title: 'Late for Your Flight From Makkah? How to Reach Jeddah Airport in Time',
+        summary: 'How much time you really need, when to leave your hotel, and what to do if you are running late now.',
+    },
+    {
+        href: HELP_PATHS.groupFlights,
+        title: 'Group Arriving on Different Flights? How to Plan One Umrah Pickup',
+        summary: 'When to book one van or separate cars, real costs, and where the first group can wait.',
+    },
+    {
+        href: HELP_PATHS.cancelChange,
+        title: 'Plans Changed? How to Cancel or Change Your Umrah Taxi Booking',
+        summary: 'Change or cancel with one WhatsApp message. No deposit, no cancellation charge, pay after the ride.',
+    },
 ];
 
 /** Shared airport fare table rows: car, passengers, then the fare for each route id. */
@@ -66,8 +90,12 @@ const CAR_LINKS: Record<FareVehicleId, string> = {
 };
 export const airportFares = (routeA: string, routeB: string) => fareRows([routeA, routeB]);
 /** Fare rows per car for any list of route ids, from the homepage rate list. */
-export const fareRows = (routes: string[]) =>
-    CARS.map(([car, pax, v]) => ({ car, href: CAR_LINKS[v], cells: [pax, ...routes.map((r) => `SAR ${fare(r, v)}`)] }));
+export const fareRows = (routes: string[], withTotal = false) =>
+    CARS.map(([car, pax, v]) => {
+        const cells = [pax, ...routes.map((r) => `SAR ${fare(r, v)}`)];
+        if (withTotal) cells.push(`SAR ${routes.reduce((sum, r) => sum + fare(r, v), 0).toLocaleString('en-US')}`);
+        return { car, href: CAR_LINKS[v], cells };
+    });
 export const rateFare = fare;
 
 export const FREE_WAITING = 'free waiting at the airport while you clear immigration and collect your bags';
@@ -136,6 +164,8 @@ export const DELAY_RELATED = [
     { label: 'Can’t find your driver at the airport?', href: HELP_PATHS.cantFindDriver },
     { label: 'Contact your driver without a Saudi SIM', href: HELP_PATHS.noSaudiSim },
     { label: 'Avoid taxi overcharging at Jeddah Airport', href: HELP_PATHS.overcharging },
+    { label: 'Group arriving on different flights', href: HELP_PATHS.groupFlights },
+    { label: 'Late for your flight from Makkah', href: HELP_PATHS.lateFlight },
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Jeddah Airport to Madinah hotel', href: '/routes/jeddah-airport-to-madinah' },
     { label: 'Makkah hotel to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport' },
@@ -254,6 +284,7 @@ export const FIND_RELATED = [
     { label: 'Contact your driver without a Saudi SIM', href: HELP_PATHS.noSaudiSim },
     { label: 'Avoid taxi overcharging at Jeddah Airport', href: HELP_PATHS.overcharging },
     { label: 'Roads closed near the Haram?', href: HELP_PATHS.haramRoads },
+    { label: 'Group arriving on different flights', href: HELP_PATHS.groupFlights },
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Madinah Airport to hotel', href: '/services/madinah-airport-transfer' },
     { label: 'Jeddah Airport to Madinah hotel', href: '/routes/jeddah-airport-to-madinah' },
@@ -329,6 +360,7 @@ export const SIM_RELATED = [
     { label: 'Can’t find your driver at the airport?', href: HELP_PATHS.cantFindDriver },
     { label: 'Flight delayed at Jeddah Airport?', href: HELP_PATHS.flightDelayed },
     { label: 'Avoid taxi overcharging at Jeddah Airport', href: HELP_PATHS.overcharging },
+    { label: 'Group arriving on different flights', href: HELP_PATHS.groupFlights },
     { label: 'Jeddah Airport to Makkah', href: '/services/jeddah-airport-transfer' },
     { label: 'Madinah Airport to hotel', href: '/services/madinah-airport-transfer' },
     { label: 'Makkah hotel to Jeddah Airport', href: '/routes/makkah-to-jeddah-airport' },
