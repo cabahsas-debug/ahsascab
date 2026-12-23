@@ -106,6 +106,7 @@ const RELATED = [
     { label: 'Flight delayed at Jeddah Airport?', href: HELP_PATHS.flightDelayed },
     { label: 'Madinah Airport to hotel', href: '/services/madinah-airport-transfer' },
     { label: 'Toyota Camry for small families', href: '/fleet/toyota-camry' },
+    { label: 'Late for your flight from Makkah', href: HELP_PATHS.lateFlight },
 ];
 
 export async function generateMetadata(): Promise<Metadata> {

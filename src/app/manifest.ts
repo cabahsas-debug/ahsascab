@@ -9,12 +9,11 @@ export default function manifest(): MetadataRoute.Manifest {
         display: 'standalone',
         background_color: '#0f172a', // Navy
         theme_color: '#D4AF37', // Gold
+        // Square icons cut from the logo (public/ahsas-logo-v2.png) on a white background.
         icons: [
-            {
-                src: '/ahsas-logo-v2.png', // Using the v2 logo as the primary icon
-                sizes: 'any',
-                type: 'image/png',
-            },
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
     };
 }

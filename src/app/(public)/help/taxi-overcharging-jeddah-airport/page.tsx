@@ -103,6 +103,7 @@ const RELATED = [
     { label: 'Makkah to Madinah taxi', href: '/services/makkah-madinah-taxi' },
     { label: 'Umrah taxi service in Saudi Arabia', href: '/umrah-taxi-service-saudi-arabia' },
     { label: 'Terms of use', href: '/terms' },
+    { label: 'Late for your flight from Makkah', href: HELP_PATHS.lateFlight },
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
