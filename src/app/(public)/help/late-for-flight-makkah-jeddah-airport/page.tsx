@@ -24,18 +24,18 @@ const TOC = [
 ];
 
 const ENOUGH = [
-    ['More than 6 hours', 'You are fine. Leave at a planned time between prayers'],
-    ['5 to 6 hours', 'Leave now or very soon. Book a car that comes straight away'],
-    ['4 to 5 hours', 'Leave immediately, call your airline on the way'],
-    ['Less than 4 hours', 'Call your airline now. Ask about check in closing time and rebooking'],
+    ['More than 5 hours', 'You are fine. Leave at a planned time between prayers'],
+    ['4 to 5 hours', 'Leave now. Book a car that comes straight away'],
+    ['3 to 4 hours', 'Leave immediately, call your airline on the way'],
+    ['Less than 3 hours', 'Call your airline now. Ask about check in closing time and rebooking'],
 ];
 
 const PICKUP_BY_FLIGHT = [
-    ['02:00', '20:00 to 21:00 the evening before'],
-    ['06:00', 'Midnight to 01:00'],
-    ['10:00', '04:00 to 05:00, around Fajr; check the prayer time'],
-    ['15:00', '09:00 to 10:00'],
-    ['21:00', '15:00 to 16:00; avoid leaving right after Asr'],
+    ['02:00', '21:00 to 22:00 the evening before, after the Isha crowd clears'],
+    ['06:00', '01:00 to 02:00'],
+    ['10:00', '05:00 to 06:00, after Fajr; check the prayer time'],
+    ['15:00', '10:00 to 11:00'],
+    ['21:00', '16:00 to 17:00; avoid leaving right after Asr'],
 ];
 
 const STEPS_TIME = [
@@ -78,19 +78,19 @@ const FROM_MADINAH = [
 
 const PLAN = [
     ['Confirm flight time and terminal', 'Bags packed and in the lobby 15 minutes before pickup'],
-    ['Book or confirm your car and pickup point', 'Leave 5 to 6 hours before an international flight'],
+    ['Book or confirm your car and pickup point', 'Leave 4 to 5 hours before an international flight'],
     ['Count bags and Zamzam', 'Message your driver when you come down'],
     ['Check online check in', 'Last prayer at least 2 hours before pickup'],
 ];
 
 const FAQS: FaqItem[] = [
-    { question: 'How early should I leave Makkah for an international flight from Jeddah?', answer: 'Leave your hotel 5 to 6 hours before departure. Jeddah Airport has asked passengers to arrive at least 4 hours before, and the drive takes about 1 hour 15 minutes plus loading time.' },
+    { question: 'How early should I leave Makkah for an international flight from Jeddah?', answer: 'Leave your hotel 4 to 5 hours before departure, and keep to the 5 hour end in peak season. The drive takes about 1 hour 15 minutes plus loading time, and Jeddah Airport has asked passengers to arrive about 4 hours before in busy periods.' },
     { question: 'How long is the drive from Makkah to Jeddah Airport?', answer: 'About 1 hour 15 minutes for 100 km, longer near the Haram at prayer times or in heavy traffic.' },
     { question: 'Is the Haramain train faster than a taxi to Jeddah Airport?', answer: 'The train takes about 45 minutes from Makkah station to the airport station, but you also need to reach the station in Al Rusayfah and wait for the next train. For families with luggage, a car is often just as fast and easier.' },
     { question: 'What should I do if I am late for my flight?', answer: 'Check the check in closing time, call your airline, do online check in if possible, and take the fastest ride available. If you miss the flight, ask the airline desk for the next flight.' },
     { question: 'Which terminal is my flight from?', answer: 'Check your ticket or airline app. Since 17 October 2026, flights that used the North Terminal moved to Terminal 4 and the Hajj and Umrah Terminal. Send us your flight number and we confirm it.' },
     { question: 'Can I book my airport ride the day before?', answer: 'Yes, and it is the best way to avoid a late start. Book a day ahead with a fixed pickup time between prayers.' },
-    { question: 'What time should I leave Makkah for a 2 am flight?', answer: 'Around 20:00 to 21:00 the evening before, between Maghrib and Isha or after the Isha crowd clears, so you reach the airport about 4 hours before departure.' },
+    { question: 'What time should I leave Makkah for a 2 am flight?', answer: 'Around 21:00 to 22:00 the evening before, after the Isha crowd clears, so you reach the airport in good time for check in.' },
     { question: 'Can I arrive at Jeddah Airport too early?', answer: 'Yes. In peak season the airport has asked passengers not to arrive more than six hours before departure. Aim for four to five hours.' },
     { question: 'How do I get wheelchair help at Jeddah Airport?', answer: 'Request it from your airline in advance. Tell your driver too, so he stops at the departures door and helps you inside.' },
 ];
@@ -130,7 +130,7 @@ export default function LateForFlightPage() {
                 <ShortAnswer>
                     Jeddah Airport asks international passengers to arrive at least 4 hours before departure, and some airlines open check in
                     for international flights 4 hours before take off. The drive from a Makkah hotel takes about 1 hour 15 minutes, plus time
-                    for loading and traffic near the Haram. So leave your hotel at least 5 to 6 hours before an international flight. If you
+                    for loading and traffic near the Haram. So leave your hotel 4 to 5 hours before an international flight, and keep to the 5 hour end in peak season. If you
                     are already late, call your airline first, then take the fastest route: a car waiting at your hotel now, or the Haramain
                     train if you travel light.
                 </ShortAnswer>
@@ -167,12 +167,12 @@ export default function LateForFlightPage() {
                 <div className="mt-4 max-w-3xl space-y-4">
                     <p className={prose}>
                         That is why Jeddah Airport has asked passengers in peak season to report no less than four hours and no more than six
-                        hours before departure. Leaving your Makkah hotel 5 to 6 hours before an international flight gives you the airport’s
-                        four hours plus the drive.
+                        hours before departure. Leaving your Makkah hotel 4 to 5 hours before an international flight covers the drive and
+                        check in; in peak season, take the 5 hour end.
                     </p>
                     <p className={prose}>
                         Do not go too early either. In peak season the airport has also asked passengers not to arrive more than six hours before
-                        departure, because terminals fill up. Five to six hours from your hotel is the balance.
+                        departure, because terminals fill up. Four to five hours from your hotel is the balance.
                     </p>
                 </div>
                 <div className="mt-8 grid gap-5 md:grid-cols-3">

@@ -325,7 +325,7 @@ export default function ToyotaHiacePage() {
                             King Faisal Road, he usually stops at the door.
                         </p>
                         <p className={`mt-3 ${prose}`}>
-                            Going home, leave your Makkah hotel at least 4 hours before an international flight. Loading eleven people&apos;s
+                            Going home, leave your Makkah hotel 4 to 5 hours before an international flight. Loading eleven people&apos;s
                             suitcases and Zamzam takes 15 to 20 minutes on its own.
                         </p>
                     </Card>

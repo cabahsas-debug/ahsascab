@@ -283,7 +283,7 @@ export default function HyundaiStarexPage() {
                             Aziziyah, Kudai, Al Shisha and Madinah&apos;s Central Area inside King Faisal Road, he usually stops at the door.
                         </p>
                         <p className={`mt-3 ${prose}`}>
-                            Going home, leave your Makkah hotel at least 4 hours before an international flight. The drive takes about 1 hour
+                            Going home, leave your Makkah hotel 4 to 5 hours before an international flight. The drive takes about 1 hour
                             15 minutes, and check in and security at Jeddah take time with a family and Zamzam.
                         </p>
                     </Card>
