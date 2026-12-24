@@ -38,6 +38,7 @@ export default function Footer() {
         { href: "/our-process", label: "How It Works" },
         { href: "/feedback", label: "Feedback" },
         { href: "/help", label: "Help" },
+        { href: "/events", label: "Ramadan and Eid" },
     ];
 
     const fleetLinks = [

@@ -47,7 +47,7 @@ export default function Navbar() {
 
     // Routes that have a light background physically at the top (no hero image)
     const lightRoutes = ['/booking', '/track-booking', '/contact', '/privacy', '/terms', '/disclaimer', '/cookie-preferences', '/our-process', '/feedback'];
-    const isLightPage = lightRoutes.includes(pathname) || pathname.startsWith('/help');
+    const isLightPage = lightRoutes.includes(pathname) || pathname.startsWith('/help') || pathname.startsWith('/events');
     const showDarkNav = scrolled || isLightPage || isMenuOpen;
 
     return (
