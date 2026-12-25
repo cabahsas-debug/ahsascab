@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { DataTable, Section, SectionHeading } from '@/components/home/sections/ui';
 import { CallButton, WhatsAppButton } from '@/components/services/ContentBlocks';
-import { BUSINESS_PHONE } from '@/lib/contact';
+import { BUSINESS_ADDRESS_LINE, BUSINESS_EMAIL, BUSINESS_PHONE } from '@/lib/contact';
+import { DRIVERS } from '@/data/home-content';
 
 export const helpLink = 'font-semibold text-amber-700 underline-offset-4 hover:underline';
 export const helpProse = 'leading-relaxed text-slate-700';
@@ -76,6 +77,24 @@ export function HelpFinalCta({ title, text, whatsapp }: { title: string; text: s
                 <WhatsAppButton href={whatsapp} className="px-8 py-4 text-lg">WhatsApp {BUSINESS_PHONE.display}</WhatsAppButton>
                 <CallButton className="px-8 py-4 text-lg" />
             </div>
+        </Section>
+    );
+}
+
+/** Business facts table shown at the end of some guides. */
+export function AboutAhsasCab() {
+    const rows = [
+        ['Business', 'Ahsas Cab (Ahsas Alrihlat), Umrah taxi and transfer service'],
+        ['Office', BUSINESS_ADDRESS_LINE],
+        ['Serving pilgrims since', '2015'],
+        ['Drivers', `${DRIVERS.slice(0, -1).join(', ')} and ${DRIVERS[DRIVERS.length - 1]}`],
+        ['Languages', 'Urdu, Arabic and English'],
+        ['Contact', `WhatsApp and phone ${BUSINESS_PHONE.display}; WhatsApp 24 hours, office 9 am to 10 pm; ${BUSINESS_EMAIL}`],
+    ];
+    return (
+        <Section tone="muted">
+            <SectionHeading title="About Ahsas Cab" />
+            <DataTable caption="About Ahsas Cab" headers={['Detail', 'Ahsas Cab']} rows={rows} stickyFirstColumn />
         </Section>
     );
 }
