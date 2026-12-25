@@ -54,6 +54,8 @@ const STATIC_PAGES = [
     '/events/ramadan-umrah-transport',
     '/events/last-10-nights-ramadan-makkah',
     '/events/eid-ul-fitr-makkah-madinah-transport',
+    '/events/hajj-season-umrah',
+    '/events/umrah-season-opening',
     '/disclaimer',
     '/cookie-preferences',
 ];
@@ -88,6 +90,8 @@ const PAGE_LASTMOD: Record<string, string> = {
     '/events/ramadan-umrah-transport': '2026-12-24',
     '/events/last-10-nights-ramadan-makkah': '2026-12-24',
     '/events/eid-ul-fitr-makkah-madinah-transport': '2026-12-24',
+    '/events/hajj-season-umrah': '2026-12-25',
+    '/events/umrah-season-opening': '2026-12-25',
     '/umrah-taxi-service-saudi-arabia': '2026-12-04',
     '/services/makkah-madinah-taxi': '2026-12-03',
     '/services/jeddah-airport-transfer': '2026-12-03',
