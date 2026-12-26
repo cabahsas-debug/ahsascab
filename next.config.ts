@@ -80,6 +80,27 @@ const nextConfig: NextConfig = {
         destination: '/blog/:slug',
         permanent: true,
       },
+      // Old blog posts replaced by newer guides on the same topic
+      {
+        source: '/blog/private-taxi-vs-haramain-train-umrah',
+        destination: '/blog/jeddah-airport-to-makkah-train-bus-or-taxi',
+        permanent: true,
+      },
+      {
+        source: '/blog/jeddah-airport-makkah-transport-guide',
+        destination: '/blog/landing-at-jeddah-airport-for-umrah',
+        permanent: true,
+      },
+      {
+        source: '/blog/tips-for-umrah-with-elderly-parents',
+        destination: '/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair',
+        permanent: true,
+      },
+      {
+        source: '/blog/accessible-umrah-elderly-transport',
+        destination: '/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair',
+        permanent: true,
+      },
       // Old footer links that never had a page
       {
         source: '/services/jeddah-makkah-taxi',
