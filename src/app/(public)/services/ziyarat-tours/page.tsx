@@ -337,7 +337,7 @@ export default function ZiyaratToursPage() {
                         Women visit every site, and a private car gives more privacy. For elderly parents, skip the climbs at Hira
                         and Thawr. Mu&apos;alla, Masjid al Jinn, Mina, Muzdalifah, Arafat and the Hira Cultural District all work by
                         car, with few steps. More help in our guide to{' '}
-                        <Link href="/blog/tips-for-umrah-with-elderly-parents" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
+                        <Link href="/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
                             Umrah with elderly parents
                         </Link>
                         .
