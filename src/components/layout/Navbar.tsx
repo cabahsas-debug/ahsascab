@@ -8,6 +8,9 @@ import { useMobileMenu } from '@/context/MobileMenuContext';
 import NavBrand from './NavBrand';
 import DesktopNav from './DesktopNav';
 import MobileMenuDrawer from './MobileMenuDrawer';
+import { BLOG_PATHS } from '@/data/blog-guides';
+
+const BLOG_GUIDE_PATHS = new Set<string>(Object.values(BLOG_PATHS));
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -47,7 +50,7 @@ export default function Navbar() {
 
     // Routes that have a light background physically at the top (no hero image)
     const lightRoutes = ['/booking', '/track-booking', '/contact', '/privacy', '/terms', '/disclaimer', '/cookie-preferences', '/our-process', '/feedback'];
-    const isLightPage = lightRoutes.includes(pathname) || pathname.startsWith('/help') || pathname.startsWith('/events');
+    const isLightPage = lightRoutes.includes(pathname) || pathname.startsWith('/help') || pathname.startsWith('/events') || BLOG_GUIDE_PATHS.has(pathname);
     const showDarkNav = scrolled || isLightPage || isMenuOpen;
 
     return (

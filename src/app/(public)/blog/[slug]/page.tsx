@@ -3,7 +3,6 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, User, ChevronRight } from 'lucide-react';
-import type { Metadata } from 'next';
 import { blogService } from '@/services/blogService';
 import FadeIn from '@/components/common/FadeIn';
 import GlassCard from '@/components/ui/GlassCard';
@@ -12,6 +11,7 @@ import ShareButtons from '@/components/blog/ShareButtons';
 import Image from 'next/image';
 
 import { constructMetadata } from '@/lib/metadata';
+import { REPLACED_BLOG_SLUGS } from '@/data/blog-guides';
 
 interface BlogPostPageProps {
     params: Promise<{
@@ -22,7 +22,7 @@ interface BlogPostPageProps {
 // Generate static params for all blog posts
 export async function generateStaticParams() {
     const posts = await blogService.getPosts();
-    return posts.map((post) => ({
+    return posts.filter((post) => !REPLACED_BLOG_SLUGS.has(post.slug)).map((post) => ({
         slug: post.slug,
     }));
 }

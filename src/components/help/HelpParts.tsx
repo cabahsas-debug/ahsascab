@@ -24,6 +24,15 @@ export function HelpHeader({ title, crumb, whatsapp, children }: { title: string
     );
 }
 
+/** Author and date line for blog guides. */
+export function PostedBy({ author, iso, label }: { author: string; iso: string; label: string }) {
+    return (
+        <p className="text-sm font-semibold text-slate-600">
+            Posted by {author} · <time dateTime={iso}>{label}</time>
+        </p>
+    );
+}
+
 export function ShortAnswer({ children }: { children: ReactNode }) {
     return (
         <div className="rounded-[15px] bg-amber-50 p-5 ring-1 ring-amber-200">

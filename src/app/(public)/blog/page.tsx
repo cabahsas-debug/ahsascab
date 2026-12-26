@@ -9,10 +9,10 @@ import TravelTips from '@/components/blog/TravelTips';
 import FAQSection from '@/components/blog/FAQSection';
 import NewsletterSignup from '@/components/blog/NewsletterSignup';
 import { blogService } from '@/services/blogService';
-import { Metadata } from 'next';
 import ResourceCard from '@/components/resources/ResourceCard';
 import FadeIn from '@/components/common/FadeIn';
 import { constructMetadata } from '@/lib/metadata';
+import { BLOG_GUIDES, REPLACED_BLOG_SLUGS } from '@/data/blog-guides';
 
 export async function generateMetadata() {
     return constructMetadata({
@@ -55,10 +55,14 @@ const resources = [
 ];
 
 export default async function BlogPage() {
-    const dbPosts = await blogService.getPosts();
+    const dbPosts = (await blogService.getPosts()).filter((post) => !REPLACED_BLOG_SLUGS.has(post.slug));
+    const formatDate = (date: string | Date) => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+    // Full page guides come first, newest on top; they have their own routes under /blog.
+    const guidePosts = BLOG_GUIDES.map((guide) => ({ ...guide, id: guide.slug, content: guide.excerpt, date: formatDate(guide.date) }));
 
     // Map to match component interface (convert Date to string) and ensure serializable data
-    const posts = dbPosts.map((post: any) => ({
+    const cmsPosts = dbPosts.map((post) => ({
         id: post.slug,
         slug: post.slug,
         title: post.title,
@@ -76,6 +80,7 @@ export default async function BlogPage() {
         author: post.author || 'Ahsas Alrihlat',
         tags: post.tags || [],
     }));
+    const posts = [...guidePosts, ...cmsPosts];
 
     // Sort by date desc (using the original date object from dbPosts for sorting if needed, or just trust the service sort)
     // Service already sorts by date desc.

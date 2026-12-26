@@ -1,4 +1,5 @@
 import { UMRAH_TAXI_HUB } from '@/lib/site-paths';
+import { BLOG_PATHS } from '@/data/blog-guides';
 
 export interface NavLink {
     href: string;
@@ -42,6 +43,18 @@ export const navigationLinks: NavLink[] = [
             { href: '/fleet/hyundai-starex', label: 'Hyundai H1 Starex' },
             { href: '/fleet/toyota-hiace', label: 'Toyota Hiace' },
             { href: '/fleet/toyota-camry', label: 'Toyota Camry' },
+        ]
+    },
+    {
+        href: '/blog',
+        label: 'Blog',
+        children: [
+            { href: '/blog', label: 'All Blog Posts' },
+            { href: BLOG_PATHS.trainBusTaxi, label: 'Jeddah Airport to Makkah: Train, Bus or Taxi' },
+            { href: BLOG_PATHS.landingJeddah, label: 'Landing at Jeddah Airport for Umrah' },
+            { href: BLOG_PATHS.elderlyWheelchair, label: 'Umrah With Elderly Parents' },
+            { href: '/help', label: 'Travel Problems and Help' },
+            { href: '/events', label: 'Ramadan, Eid and Hajj Season' },
         ]
     },
     { href: '/contact', label: 'Contact us' },

@@ -196,7 +196,7 @@ export default function PassengerCare() {
                                     </li>
                                 </ul>
                                 <div className="mt-8">
-                                    <a href="/blog/accessible-umrah-elderly-transport" className="inline-flex items-center text-amber-600 dark:text-amber-500 font-bold hover:underline group">
+                                    <a href="/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair" className="inline-flex items-center text-amber-600 dark:text-amber-500 font-bold hover:underline group">
                                         See Elderly Care Tips <span className="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
                                     </a>
                                 </div>

@@ -1,51 +1,5 @@
 export const staticBlogPosts = [
     {
-        _id: 'static-taxi-vs-train-comparison',
-        slug: 'private-taxi-vs-haramain-train-umrah',
-        title: 'Private Taxi vs. Haramain Train: Which is Better for Umrah?',
-        excerpt: 'Compare the speed of the train with the convenience of a private taxi. Find out which option offers the best peace of mind for your Umrah journey with family and luggage.',
-        content: `
-            <h2>The Great Debate: Comfort vs. Speed</h2>
-            <p>When planning your Umrah trip, one of the biggest questions is: <strong>Should I take the Haramain High-Speed Train or book a private taxi?</strong> Both are excellent options, but the right choice depends on your specific needs, especially if you are traveling with family or heavy luggage.</p>
-
-            <h3>The Haramain Train: Fast but Rigid</h3>
-            <p>The <strong>Haramain High-Speed Train</strong> is a marvel of modern engineering. It connects Jeddah Airport, Makkah, and Madinah at speeds of up to 300 km/h.</p>
-            <ul>
-                <li><strong>Pros:</strong> It is incredibly fast and comfortable.</li>
-                <li><strong>Cons:</strong> The stations are often located far from the main hotels. You will still need to find a taxi from the station to your hotel. Also, there are strict luggage limits and fixed schedules that might not match your flight arrival.</li>
-            </ul>
-
-            <h3>Private Taxi: Door-to-Door Peace of Mind</h3>
-            <p>For most pilgrims, a <strong>private taxi</strong> (like our GMC Yukon or Hyundai Staria) offers unmatched convenience.</p>
-            
-            <h4>1. Door-to-Door Service</h4>
-            <p>Unlike the train, a private car picks you up right outside the airport terminal and drops you off at your hotel lobby. No walking with bags, no waiting for connections.</p>
-
-            <h4>2. 24/7 Availability</h4>
-            <p>Flights land at all times. While trains stop running at night, our <strong>24/7 Umrah taxi service</strong> is always ready. We track your flight and wait for you, even if you are delayed.</p>
-
-            <h4>3. Unlimited Luggage & Privacy</h4>
-            <p>Traveling with family? You need space. Our vehicles accommodate all your suitcases with ease, and you enjoy the privacy of your own vehicle without sharing with strangers.</p>
-
-            <h3>Conclusion: Choose What Fits You</h3>
-            <p>If you are a solo traveler with a backpack, the train is great. But for families, elderly pilgrims, or anyone who values stress-free, direct transport, a <strong>private taxi from Jeddah to Makkah</strong> is the clear winner.</p>
-
-            <p>Experience the difference yourself. <a href="/booking">Book your private ride now</a> and start your Umrah with ease.</p>
-        `,
-        category: 'Travel Guide',
-        date: new Date('2024-12-30'),
-        readTime: '6 min read',
-        image: '/images/blog/spiritual_journey_taxi_vs_train.png',
-        alt: 'Private GMC Yukon Taxi vs Haramain Train for Umrah Transport',
-        author: 'Ahsas Team',
-        tags: ['Haramain Train', 'Private Taxi', 'Makkah Transport', 'Family Travel'],
-        isPublished: true,
-        metaTitle: 'Private Taxi vs Haramain Train for Umrah | 2024 Comparison',
-        metaDescription: 'Speed vs Comfort? We compare the Haramain High-Speed Train with Private Taxis for Umrah pilgrims. Discover why families choose door-to-door car service.',
-        createdAt: new Date('2024-12-30'),
-        updatedAt: new Date('2024-12-30'),
-    },
-    {
         _id: 'static-new-year-2026',
         slug: 'planning-umrah-new-year-2026',
         title: 'Start 2026 with a Clean Heart: The Ultimate Guide to Planning Your New Year Umrah',
@@ -798,70 +752,6 @@ export const staticBlogPosts = [
         updatedAt: new Date('2025-11-01'),
     },
     {
-        _id: 'static-4',
-        slug: 'jeddah-airport-makkah-transport-guide',
-        title: 'Jeddah Airport to Makkah: The Ultimate Transport Guide',
-        excerpt: 'Arriving at KAIA? We compare Haramain Train, Airport Taxis, and Private Transfers to help you choose the fastest and easiest way to Makkah.',
-        content: `
-            <h2>Arriving at Jeddah Airport (KAIA)</h2>
-            <p>King Abdulaziz International Airport (Jeddah Airport) is the gateway for millions of pilgrims. But navigating a massive international airport after a long flight can be overwhelming. The transition from the airport to the Holy City of Makkah (approx 95km) is a critical leg of your trip.</p>
-
-            <h3>Terminal 1 vs. North Terminal</h3>
-            <p>Know where you are landing:</p>
-            <ul>
-                <li><strong>Terminal 1 (New Airport):</strong> Used by Saudia, Flynas, and most major international airlines (Emirates, Qatar, BA). It has the train station attached.</li>
-                <li><strong>North Terminal:</strong> Often used by budget airlines and some charter flights. It is older and further away.</li>
-            </ul>
-
-            <h3>Option 1: The Haramain High-Speed Railway</h3>
-            <p>The train is a fast option (300km/h), taking about 55 minutes to Makkah.</p>
-            <ul>
-                <li><strong>Pros:</strong> Fast, modern, air-conditioned.</li>
-                <li><strong>Cons:</strong> 
-                    <ul>
-                        <li><strong>The "Last Mile" Problem:</strong> The Makkah Station is 10km from the Haram. You <em>will</em> need a taxi to get to your hotel, which can be expensive and chaotic at the station.</li>
-                        <li><strong>Schedules:</strong> Trains don't run 24/7. If your flight is late, you miss it.</li>
-                        <li><strong>Luggage:</strong> Strict limits. Oversized bags are often rejected.</li>
-                    </ul>
-                </li>
-            </ul>
-
-            <h3>Option 2: Official Airport Taxis</h3>
-            <p>Available at the curb. While convenient, pricing can fluctuate wildly based on demand.</p>
-            <ul>
-                <li><strong>Pros:</strong> Available immediately.</li>
-                <li><strong>Cons:</strong> Meters are often ignored; haggling is required. Vehicles vary in quality.</li>
-            </ul>
-
-            <h3>Option 3: Pre-Booked Private Transfers (The Stress-Free Winner)</h3>
-            <p>For peace of mind, pre-booking a <strong>private Umrah taxi</strong> is the top choice. Why?</p>
-            <ul>
-                <li><strong>Meet & Greet:</strong> Our driver waits <em>inside</em> the arrival hall with your name. No wandering around looking for a car.</li>
-                <li><strong>Flight Monitoring:</strong> We track your flight flight. Delayed? We wait. Early? We are there.</li>
-                <li><strong>Ihram Friendly:</strong> Need to change? We can stop at the designated airport prayer areas or drive you to a Miqat point like Dhul Hulaifah if you are going to Madinah first.</li>
-            </ul>
-
-            <h3>Tips for a Smooth Transfer</h3>
-            <ul>
-                <li><strong>Wear Ihram:</strong> If you plan to perform Umrah immediately, many pilgrims wear Ihram before landing or at the airport miqat point.</li>
-                <li><strong>Book Ahead:</strong> Especially during Ramadan and Hajj seasons, transport availability can be scarce. Booking online guarantees your ride.</li>
-                <li><strong>Confirm Luggage Capacity:</strong> Make sure your booked vehicle can handle all your suitcases. A standard sedan might not fit 4 large bags—opt for an SUV or Van.</li>
-            </ul>
-        `,
-        category: 'Guide',
-        date: new Date('2025-11-10'),
-        readTime: '6 min read',
-        image: '/images/blog/jeddah-airport-terminal.png',
-        alt: 'Jeddah International Airport terminal entrance with GMC Yukon',
-        author: 'Sarah Khan',
-        tags: ['Jeddah Airport', 'Makkah Transport', 'Travel Guide', 'Airport Transfer'],
-        isPublished: true,
-        metaTitle: 'Jeddah Airport to Makkah Transport | Train vs Taxi vs Private',
-        metaDescription: 'Complete guide to transport from Jeddah Airport to Makkah. Compare Haramain train, airport taxis, and private transfers to find the best option for your Umrah arrival.',
-        createdAt: new Date('2025-11-10'),
-        updatedAt: new Date('2025-11-10'),
-    },
-    {
         _id: 'static-5',
         slug: 'comfort-safety-spiritual-ease',
         title: 'Comfort, Safety & Spiritual Ease: A Pilgrim\'s Priority',
@@ -906,60 +796,6 @@ export const staticBlogPosts = [
         metaDescription: 'Why comfort and safety matter for your Umrah pilgrimage. Learn how the right transport choices can enhance your spiritual focus and ease.',
         createdAt: new Date('2025-11-20'),
         updatedAt: new Date('2025-11-20'),
-    },
-    {
-        _id: 'static-6',
-        slug: 'tips-for-umrah-with-elderly-parents',
-        title: 'Top 5 Tips for a Comfortable Umrah with Elderly Parents',
-        excerpt: 'Planning Umrah with seniors? Ensure a blessed and stress-free journey with our guide on wheelchair access, transport, and pacing.',
-        content: `
-            <h2>Honoring Our Elders in the Holy Cities</h2>
-            <p>Taking your parents for Umrah is a noble act of kindness (Birr al-Walidayn). However, the physical demands of Tawaf, Sa'i, and travel between cities can be challenging for seniors. Makkah is a city of hills and marble; Madinah is vast. Here is how to ensure a comfortable journey for them.</p>
-
-            <h3>1. The "Door-to-Door" Rule</h3>
-            <p>Walking distances are the #1 enemy of elderly pilgrims. </p>
-            <ul>
-                <li><strong>Avoid Buses:</strong> Shared buses drop you at the distanct Kudai parking or the Train Station, requiring a further 2km walk or expensive taxi.</li>
-                <li><strong>Private Taxis:</strong> A private car drops you right at the hotel lobby. This saves their "step count" for the Tawaf, not the commute.</li>
-            </ul>
-
-            <h3>2. Wheelchair Logistics 101</h3>
-            <p>If your parent cannot walk 5km (the average Umrah distance), plan ahead:</p>
-            <ul>
-                <li><strong>Bring Your Own:</strong> Renting wheelchairs in Haram can be chaotic. Bring a lightweight foldable one.</li>
-                <li><strong>Vehicle Fit:</strong> Ensure your transport provider sends a car with a large trunk (GMC Yukon or Staria). Standard sedans often cannot fit a wheelchair + luggage.</li>
-                <li><strong>Electric Scooters:</strong> In the Haram, electric scooters are available on the mezzanine floors for Sa'i. It is worth the cost (~100 SAR) to save their energy.</li>
-            </ul>
-
-            <h3>3. Choosing Direct Routes</h3>
-            <p>The direct route from <strong>Jeddah Airport to Makkah</strong> takes about 60-75 minutes in a private car. On a shared bus, waiting for 40 other passengers to clear customs can add 2 hours to your trip. For a diabetic or hypertensive parent, this delay can be dangerous.</p>
-
-            <h3>4. Hydration and Climate Control</h3>
-            <p>The Saudi heat causes rapid dehydration in seniors.</p>
-            <ul>
-                <li><strong>AC is Vital:</strong> Ensure your vehicle has powerful rear-cabin air conditioning.</li>
-                <li><strong>Water Access:</strong> We always provide complimentary water bottles. Encourage them to sip constantly, not just when thirsty.</li>
-            </ul>
-
-            <h3>5. Pacing the Rituals</h3>
-            <p>Don't rush to the Haram immediately upon arrival. </p>
-            <ul>
-                <li><strong>Rest First:</strong> Check into the hotel, shower, eat, and sleep for 4 hours.</li>
-                <li><strong>Night Umrah:</strong> Perform Umrah after Isha when it is cooler and less crowded.</li>
-            </ul>
-        `,
-        category: 'Travel Tips',
-        date: new Date('2025-12-05'),
-        readTime: '6 min read',
-        image: '/images/blog/elderly-umrah-care-final.png',
-        alt: 'Senior pilgrim receiving assistance during Umrah',
-        author: 'Hassan Al-Amri',
-        tags: ['Elderly', 'Accessibility', 'Family Travel', 'Umrah Tips', 'Parents'],
-        isPublished: true,
-        metaTitle: 'Umrah with Elderly Parents | Transport & Comfort Tips',
-        metaDescription: 'Essential tips for performing Umrah with elderly parents. Learn about wheelchair accessible transport, direct transfers, and how to minimize walking.',
-        createdAt: new Date('2025-12-05'),
-        updatedAt: new Date('2025-12-05'),
     },
     {
         _id: 'static-7',
@@ -1185,56 +1021,6 @@ export const staticBlogPosts = [
         metaDescription: 'Survival guide for Umrah with children. Why a big car and a kind driver save these trips. Simple tips for parents.',
         createdAt: new Date('2025-12-26'),
         updatedAt: new Date('2025-12-26'),
-    },
-    {
-        _id: 'static-care-3',
-        slug: 'accessible-umrah-elderly-transport',
-        title: 'Caring for Elderly Parents: Making Umrah Easy',
-        excerpt: 'Taking your parents to Umrah? Here is how to make the walking and travel easier on them, so they can enjoy their worship.',
-        content: `
-            <h2>Serving Our Parents: A Noble Duty</h2>
-            <p>Taking your parents to Umrah is a wonderful gift. But walking and traveling can be very tiring for them. Small choices can make a huge difference in how they feel. </p>
-
-            <h3>1. Go Straight to the Hotel</h3>
-            <p>Buses are cheap, but they drop you far away. For an older person, walking an extra 20 minutes in the heat is exhausting. <strong>Private cars drop you right at the hotel door.</strong> This saves their energy for the Kaaba.</p>
-
-            <h3>2. Cars That Keep Them Comfortable</h3>
-            <p>Getting in and out of a car can be hard on stiff knees. We can help:</p>
-            <ul>
-                <li><strong>Wheelchairs fit easily:</strong> Our big cars (GMCs) have plenty of room for a folded wheelchair.</li>
-                <li><strong>Easy Entry:</strong> Our vans have wide sliding doors, making it simple to step inside.</li>
-                <li><strong>Step Stools:</strong> If the car is high, we have a small step to help them climb up.</li>
-            </ul>
-
-            <h3>3. Specialized Equipment Rental</h3>
-            <p>Did you know you can rent specialized equipment in Makkah?</p>
-            <ul>
-                <li><strong>Electric Mobility Scooters:</strong> Available for rent inside the Haram extensions. They allow independent movement for Tawaf and Sa'i.</li>
-                <li><strong>Medical Beds:</strong> Some hotels offer medical-grade mattresses if requested in advance.</li>
-            </ul>
-
-            <h3>4. Medical Prep Pack</h3>
-            <p>Be prepared for common senior ailments:</p>
-            <ul>
-                <li><strong>Anti-Chafing Cream:</strong> Essential for the long walks in Ihram.</li>
-                <li><strong>Electrolytes:</strong> Seniors dehydrate fast. Keep sachets in your bag.</li>
-                <li><strong>Medication List:</strong> Carry a translated list of their medications in English/Arabic in case of emergency.</li>
-            </ul>
-
-            <p>They took care of you when you were small. Now, let's give them the VIP care they deserve.</p>
-        `,
-        category: 'Accessibility',
-        date: new Date('2025-12-25'),
-        readTime: '6 min read',
-        image: '/images/blog/elderly-accessible-transport.png',
-        alt: 'Helping an elderly pilgrim',
-        author: 'Dr. Bilal',
-        tags: ['Elderly', 'Parents', 'Easy Travel', 'Wheelchair', 'Medical Tips'],
-        isPublished: true,
-        metaTitle: 'Easy Umrah for Elders | Transport Guide',
-        metaDescription: 'How to make Umrah easier for older parents. Wheelchair friendly cars, door-to-door service, and helpful drivers.',
-        createdAt: new Date('2025-12-25'),
-        updatedAt: new Date('2025-12-25'),
     },
     {
         _id: 'static-safety-deep-dive',
