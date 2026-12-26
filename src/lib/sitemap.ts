@@ -1,6 +1,7 @@
 import pricingData from '@/data/pricing.json';
 import { staticBlogPosts } from '@/data/blog-posts';
 import { blogService } from '@/services/blogService';
+import { BLOG_GUIDES, REPLACED_BLOG_SLUGS } from '@/data/blog-guides';
 import { getBaseUrl } from '@/lib/url-utils';
 
 export interface SitemapEntry {
@@ -152,12 +153,17 @@ export async function getPostEntries(): Promise<SitemapEntry[]> {
     const siteUrl = getSiteUrl();
     const posts = await loadPosts();
 
-    return posts
-        .filter((post) => post.slug && post.isPublished !== false)
+    const guides = BLOG_GUIDES.map((guide) => ({
+        loc: `${siteUrl}/blog/${guide.slug}`,
+        lastmod: toValidDate(guide.date),
+    }));
+    const cmsPosts = posts
+        .filter((post) => post.slug && post.isPublished !== false && !REPLACED_BLOG_SLUGS.has(post.slug))
         .map((post) => ({
             loc: encodeURI(`${siteUrl}/blog/${post.slug}`),
             lastmod: toValidDate(post.updatedAt) ?? toValidDate(post.date),
         }));
+    return [...guides, ...cmsPosts];
 }
 
 export function latestLastmod(entries: SitemapEntry[]): Date | undefined {
