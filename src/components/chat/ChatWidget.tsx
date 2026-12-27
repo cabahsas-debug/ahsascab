@@ -151,6 +151,7 @@ export default function ChatWidget({ channelId, currentUserId, currentUserRole, 
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder="Type a message..."
+                        aria-label="Type a message to Ahsas Cab"
                     className="flex-1 border border-slate-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
                 />
                 <button

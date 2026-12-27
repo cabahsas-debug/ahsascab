@@ -298,6 +298,7 @@ export default function AIChatBox({ contactPhone }: AIChatBoxProps) {
                         onChange={(e) => setInputValue(e.target.value)}
                         onKeyDown={handleKeyPress}
                         placeholder="Type a message..."
+                        aria-label="Type a message to Ahsas Cab"
                         className={styles.input}
                     />
                     <button
