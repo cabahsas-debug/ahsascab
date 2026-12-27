@@ -9,7 +9,7 @@ import { CtaBox, FaqList, NumberedList, PageToc, type FaqItem } from '@/componen
 import { AboutAhsasCab, HelpFinalCta, HelpHeader, MessageTemplate, PostedBy, RelatedLinks, ShortAnswer, helpLink as link, helpProse as prose } from '@/components/help/HelpParts';
 import { HELP_PATHS, rateFare } from '@/data/help-content';
 import { EVENT_PATHS } from '@/data/events-content';
-import { BLOG_AUTHOR, BLOG_GUIDES, BLOG_GUIDES_PUBLISHED as PUBLISHED, BLOG_PATHS } from '@/data/blog-guides';
+import { BLOG_AUTHOR, BLOG_GUIDES, BLOG_PATHS } from '@/data/blog-guides';
 
 const PATH = BLOG_PATHS.elderlyWheelchair;
 const GUIDE = BLOG_GUIDES.find((g) => `/blog/${g.slug}` === PATH)!;
@@ -145,7 +145,7 @@ export default function ElderlyWheelchairPage() {
     return (
         <main className="overflow-x-hidden bg-white font-sans">
             <HelpHeader title={GUIDE.title} crumb="Elderly parents and wheelchairs" whatsapp={WHATSAPP}>
-                <PostedBy author={BLOG_AUTHOR} iso={PUBLISHED.iso} label={PUBLISHED.label} />
+                <PostedBy author={BLOG_AUTHOR} iso={GUIDE.date} label={GUIDE.dateLabel} />
                 <p className={`text-base md:text-lg ${prose}`}>
                     Bringing your mother, father or grandparents for Umrah is a blessing, and it takes a little more planning. Long walks at
                     the airport, heavy bags, a 90 km drive and the crowds at the Haram are all harder for elders and wheelchair users. This

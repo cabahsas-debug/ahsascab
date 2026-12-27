@@ -9,7 +9,7 @@ import { CtaBox, FaqList, NumberedList, PageToc, type FaqItem } from '@/componen
 import { AboutAhsasCab, FareTable, HelpFinalCta, HelpHeader, MessageTemplate, PostedBy, RelatedLinks, ShortAnswer, helpLink as link, helpProse as prose } from '@/components/help/HelpParts';
 import { HELP_PATHS, fareRows } from '@/data/help-content';
 import { EVENT_PATHS } from '@/data/events-content';
-import { BLOG_AUTHOR, BLOG_GUIDES, BLOG_GUIDES_PUBLISHED as PUBLISHED, BLOG_PATHS } from '@/data/blog-guides';
+import { BLOG_AUTHOR, BLOG_GUIDES, BLOG_PATHS } from '@/data/blog-guides';
 
 const PATH = BLOG_PATHS.landingJeddah;
 const GUIDE = BLOG_GUIDES.find((g) => `/blog/${g.slug}` === PATH)!;
@@ -144,7 +144,7 @@ export default function LandingJeddahPage() {
     return (
         <main className="overflow-x-hidden bg-white font-sans">
             <HelpHeader title={GUIDE.title} crumb="Landing at Jeddah Airport" whatsapp={WHATSAPP}>
-                <PostedBy author={BLOG_AUTHOR} iso={PUBLISHED.iso} label={PUBLISHED.label} />
+                <PostedBy author={BLOG_AUTHOR} iso={GUIDE.date} label={GUIDE.dateLabel} />
                 <p className={`text-base md:text-lg ${prose}`}>
                     Your first Umrah begins the moment the plane touches down in Jeddah. Immigration, bags, a SIM card, finding your driver and
                     the road to Makkah all come before your first Tawaf, and doing them in the right order saves hours. This guide walks you

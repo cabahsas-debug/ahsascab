@@ -7,18 +7,24 @@ export const BLOG_PATHS = {
     trainBusTaxi: '/blog/jeddah-airport-to-makkah-train-bus-or-taxi',
     landingJeddah: '/blog/landing-at-jeddah-airport-for-umrah',
     elderlyWheelchair: '/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair',
+    makkahMadinahTrain: '/blog/makkah-to-madinah-train-bus-or-taxi',
+    abyarAliMiqat: '/blog/madinah-to-makkah-ihram-abyar-ali-miqat',
+    daysItinerary: '/blog/how-many-days-in-makkah-and-madinah',
 } as const;
 
 export const BLOG_AUTHOR = 'Usman';
 
-export const BLOG_GUIDES_PUBLISHED = { iso: '2026-12-26', label: '26 December 2026' };
+const DEC_26 = { iso: '2026-12-26', label: '26 December 2026' };
+const DEC_27 = { iso: '2026-12-27', label: '27 December 2026' };
 
 export interface BlogGuide {
     slug: string;
     title: string;
     excerpt: string;
     category: string;
+    /** ISO date, used for sorting, the sitemap and <time>. */
     date: string;
+    dateLabel: string;
     readTime: string;
     image: string;
     imageSize: { width: number; height: number };
@@ -31,11 +37,54 @@ const slugOf = (path: string) => path.replace('/blog/', '');
 
 export const BLOG_GUIDES: BlogGuide[] = [
     {
+        slug: slugOf(BLOG_PATHS.makkahMadinahTrain),
+        title: 'Makkah to Madinah: Haramain Train vs Taxi vs Bus, Which Is Best?',
+        excerpt: 'Train, bus or a car from hotel to hotel? Real cost by group size, door to door time, when to leave Makkah and which option suits your group.',
+        category: 'Guide',
+        date: DEC_27.iso,
+        dateLabel: DEC_27.label,
+        readTime: '9 min read',
+        image: '/images/real/gmc-yukon-highway-petrol-stop.webp',
+        imageSize: { width: 1000, height: 1333 },
+        alt: 'Ahsas Cab GMC Yukon at a highway stop on the long drive between Makkah and Madinah',
+        author: BLOG_AUTHOR,
+        tags: ['Haramain Train', 'Makkah to Madinah', 'Intercity Bus', 'Umrah Taxi'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.abyarAliMiqat),
+        title: 'Madinah to Makkah for Umrah: Ihram at Masjid Dhul Hulayfah (Abyar Ali), Step by Step',
+        excerpt: 'Where the Madinah Miqat is, what you find there, how long the stop takes and how to plan the day from your Madinah hotel to Umrah in Makkah.',
+        category: 'Guide',
+        date: DEC_27.iso,
+        dateLabel: DEC_27.label,
+        readTime: '9 min read',
+        image: '/images/real/camry-hotel-entrance-night.webp',
+        imageSize: { width: 1000, height: 1333 },
+        alt: 'Ahsas Cab Toyota Camry at a hotel entrance, ready for an early pickup',
+        author: BLOG_AUTHOR,
+        tags: ['Abyar Ali', 'Miqat', 'Ihram', 'Madinah to Makkah'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.daysItinerary),
+        title: 'How Many Days in Makkah and Madinah? Umrah Itineraries for 7, 10 and 14 Days',
+        excerpt: 'Simple night splits for 7, 10 and 14 day trips, Makkah first or Madinah first, sample itineraries and what every ride costs.',
+        category: 'Travel Tips',
+        date: DEC_27.iso,
+        dateLabel: DEC_27.label,
+        readTime: '10 min read',
+        image: '/images/real/hiace-hotel-street.webp',
+        imageSize: { width: 900, height: 675 },
+        alt: 'Ahsas Cab Toyota Hiace outside a hotel, ready for a family Umrah trip',
+        author: BLOG_AUTHOR,
+        tags: ['Umrah Itinerary', 'Makkah', 'Madinah', 'Trip Planning'],
+    },
+    {
         slug: slugOf(BLOG_PATHS.trainBusTaxi),
         title: 'Jeddah Airport to Makkah: Taxi vs Haramain Train vs Bus, Which Is Best?',
         excerpt: 'Haramain train, SAPTCO bus, airport taxi or a prebooked car? Real costs by group size, door to door times and which option suits your group.',
         category: 'Guide',
-        date: BLOG_GUIDES_PUBLISHED.iso,
+        date: DEC_26.iso,
+        dateLabel: DEC_26.label,
         readTime: '9 min read',
         image: '/images/real/camry-makkah.webp',
         imageSize: { width: 900, height: 1200 },
@@ -48,7 +97,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
         title: 'Landing at Jeddah Airport for Umrah: Step by Step From the Plane to Your Makkah Hotel',
         excerpt: 'Ihram, immigration, bags, SIM, meeting your driver and the road to Makkah, in the right order, with a timeline to plan your Nusuk Umrah time.',
         category: 'Guide',
-        date: BLOG_GUIDES_PUBLISHED.iso,
+        date: DEC_26.iso,
+        dateLabel: DEC_26.label,
         readTime: '10 min read',
         image: '/images/real/staria-hotel-entrance.webp',
         imageSize: { width: 900, height: 1200 },
@@ -61,7 +111,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
         title: 'Jeddah Airport to Makkah With Elderly Parents or a Wheelchair: A Family Guide',
         excerpt: 'Airline wheelchair help, the right car, hotel areas, free Haram wheelchairs and Tanaqol carts for Tawaf and Sai, for families travelling with elders.',
         category: 'Accessibility',
-        date: BLOG_GUIDES_PUBLISHED.iso,
+        date: DEC_26.iso,
+        dateLabel: DEC_26.label,
         readTime: '10 min read',
         image: '/images/real/staria-side.webp',
         imageSize: { width: 1400, height: 841 },
@@ -77,4 +128,7 @@ export const REPLACED_BLOG_SLUGS = new Set([
     'jeddah-airport-makkah-transport-guide',
     'tips-for-umrah-with-elderly-parents',
     'accessible-umrah-elderly-transport',
+    'best-way-to-travel-between-makkah-and-madinah-complete-transport-guide',
+    'makkah-to-madinah-road-trip-guide-2025',
+    'best-3-city-umrah-itinerary-jeddah-makkah-madinah',
 ]);
