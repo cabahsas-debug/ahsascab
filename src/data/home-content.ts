@@ -176,7 +176,7 @@ export const VIDEO_REVIEWS: VideoReview[] = [
         poster: '/images/reviews/ahsas-cab-review-1.webp',
         duration: 'PT37S',
         durationLabel: '0:37',
-        uploadDate: '2026-11-30',
+        uploadDate: '2026-11-30T12:00:00+03:00',
     },
 ];
 
