@@ -13,6 +13,8 @@ interface SearchableSelectProps {
     value: string;
     onChange: (e: { target: { name: string; value: string } }) => void;
     name: string;
+    /** Id for the text input, so a <label htmlFor> can name it. */
+    id?: string;
     placeholder?: string;
     className?: string;
     icon?: React.ReactNode;
@@ -26,6 +28,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
     value,
     onChange,
     name,
+    id,
     placeholder,
     className,
     icon,
@@ -103,6 +106,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
                 <input
                     type="text"
                     name={name}
+                    id={id}
                     value={searchTerm}
                     onChange={handleInputChange}
                     onFocus={() => !disabled && setIsOpen(true)}

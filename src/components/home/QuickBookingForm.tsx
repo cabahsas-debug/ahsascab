@@ -501,11 +501,11 @@ const QuickBookingForm = ({
 
                                 {/* Date Input */}
                                 <div className="md:col-span-3 relative">
-                                    <label className={styles.label}>Travel Date</label>
+                                    <label htmlFor="qb-date" className={styles.label}>Travel Date</label>
                                     <div className="relative">
                                         <Calendar size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none z-10" />
                                         <input
-                                            type="date"
+                                            id="qb-date" type="date"
                                             value={formData.date ? formData.date.toISOString().split('T')[0] : ''}
                                             onChange={(e) => {
                                                 if (!e.target.value) { handleDateChange(null); return; }
@@ -520,11 +520,11 @@ const QuickBookingForm = ({
 
                                 {/* Time Input */}
                                 <div className="md:col-span-3 relative">
-                                    <label className={styles.label}>Pickup Time</label>
+                                    <label htmlFor="qb-time" className={styles.label}>Pickup Time</label>
                                     <div className="relative">
                                         <Clock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none z-10" />
                                         <input
-                                            type="time"
+                                            id="qb-time" type="time"
                                             value={formData.time ? formData.time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }) : ''}
                                             onChange={(e) => {
                                                 if (!e.target.value) { handleTimeChange(null); return; }
@@ -540,9 +540,9 @@ const QuickBookingForm = ({
 
                                 {/* Vehicle Select (Simplified) */}
                                 <div className="md:col-span-6 relative">
-                                    <label className={styles.label}>Preferred Vehicle</label>
+                                    <label htmlFor="qb-vehicle" className={styles.label}>Preferred Vehicle</label>
                                     <SearchableSelect
-                                        name="vehicleId"
+                                        id="qb-vehicle" name="vehicleId"
                                         value={formData.vehicleId}
                                         onChange={handleChange}
                                         // @ts-ignore
@@ -559,10 +559,10 @@ const QuickBookingForm = ({
                             {formData.routeId === 'custom' && (
                                 <div className="col-span-full grid grid-cols-2 gap-2 mt-1 animate-in fade-in slide-in-from-top-2 duration-300">
                                     <div className="md:col-span-6 relative">
-                                        <label className={styles.label}>From (Pickup)</label>
+                                        <label htmlFor="qb-pickup" className={styles.label}>From (Pickup)</label>
                                         <div className="relative">
                                             <SearchableSelect
-                                                name="pickup"
+                                                id="qb-pickup" name="pickup"
                                                 value={formData.pickup}
                                                 onChange={handleChange}
                                                 options={pickupLocations}
@@ -574,10 +574,10 @@ const QuickBookingForm = ({
                                         {errors.pickup && <span className="text-[9px] text-red-500 mt-0.5 ml-1 block font-semibold">{errors.pickup}</span>}
                                     </div>
                                     <div className="md:col-span-6 relative">
-                                        <label className={styles.label}>Destination (Drop-off)</label>
+                                        <label htmlFor="qb-dropoff" className={styles.label}>Destination (Drop-off)</label>
                                         <div className="relative">
                                             <SearchableSelect
-                                                name="dropoff"
+                                                id="qb-dropoff" name="dropoff"
                                                 value={formData.dropoff}
                                                 onChange={handleChange}
                                                 options={dropoffLocations}
@@ -594,12 +594,12 @@ const QuickBookingForm = ({
                             {/* Passenger & Luggage (Compact Row) */}
                             <div className="col-span-full grid grid-cols-2 md:grid-cols-4 gap-2 mt-1">
                                 <div className="relative">
-                                    <label className={styles.label}>Vehicles</label>
+                                    <label htmlFor="qb-vehicle-count" className={styles.label}>Vehicles</label>
                                     <div className="relative">
                                         <Car size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none z-10" />
                                         <input
                                             type="number"
-                                            name="vehicleCount"
+                                            id="qb-vehicle-count" name="vehicleCount"
                                             min="1"
                                             max="5"
                                             value={formData.vehicleCount}
@@ -609,12 +609,12 @@ const QuickBookingForm = ({
                                     </div>
                                 </div>
                                 <div className="relative">
-                                    <label className={styles.label}>Passengers</label>
+                                    <label htmlFor="qb-passengers" className={styles.label}>Passengers</label>
                                     <div className="relative">
                                         <User size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none z-10" />
                                         <input
                                             type="number"
-                                            name="passengers"
+                                            id="qb-passengers" name="passengers"
                                             min="1"
                                             value={formData.passengers}
                                             onChange={handleChange}
@@ -632,12 +632,12 @@ const QuickBookingForm = ({
                                     className="col-span-full grid grid-cols-1 md:grid-cols-3 gap-2 mt-1 overflow-hidden"
                                 >
                                     <div className="relative">
-                                        <label className={styles.label}>Full Name</label>
+                                        <label htmlFor="qb-name" className={styles.label}>Full Name</label>
                                         <div className="relative">
                                             <User size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none z-10" />
                                             <input
                                                 type="text"
-                                                name="name"
+                                                id="qb-name" name="name"
                                                 placeholder="Your Name"
                                                 value={formData.name}
                                                 onChange={handleChange}
@@ -647,12 +647,12 @@ const QuickBookingForm = ({
                                         {errors.name && <span className="text-[9px] text-red-500 mt-0.5 ml-1 block font-semibold">{errors.name}</span>}
                                     </div>
                                     <div className="relative">
-                                        <label className={styles.label}>Email</label>
+                                        <label htmlFor="qb-email" className={styles.label}>Email</label>
                                         <div className="relative">
                                             <Mail size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none z-10" />
                                             <input
                                                 type="email"
-                                                name="email"
+                                                id="qb-email" name="email"
                                                 placeholder="email@example.com"
                                                 value={formData.email}
                                                 onChange={handleChange}
@@ -662,12 +662,12 @@ const QuickBookingForm = ({
                                         {errors.email && <span className="text-[9px] text-red-500 mt-0.5 ml-1 block font-semibold">{errors.email}</span>}
                                     </div>
                                     <div className="relative">
-                                        <label className={styles.label}>Phone</label>
+                                        <label htmlFor="qb-phone" className={styles.label}>Phone</label>
                                         <div className="relative">
                                             <Phone size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none z-10" />
                                             <input
                                                 type="tel"
-                                                name="phone"
+                                                id="qb-phone" name="phone"
                                                 placeholder="+966 50..."
                                                 value={formData.phone}
                                                 onChange={handleChange}
@@ -725,7 +725,7 @@ const QuickBookingForm = ({
                         </div>
 
                         {/* Trust Indicators (Footer) */}
-                        <div className="mt-4 flex justify-center gap-6 text-[10px] text-slate-400 font-medium uppercase tracking-wide opacity-80">
+                        <div className="mt-4 flex justify-center gap-6 text-[10px] text-slate-600 font-medium uppercase tracking-wide">
                             <span className="flex items-center gap-1.5"><CreditCard size={12} /> Pay Later</span>
                             <span className="flex items-center gap-1.5"><ShieldCheck size={12} /> Insured Rides</span>
                             <span className="flex items-center gap-1.5"><HeartHandshake size={12} /> 24/7 Support</span>
