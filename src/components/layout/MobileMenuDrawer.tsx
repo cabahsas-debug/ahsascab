@@ -20,8 +20,12 @@ export default function MobileMenuDrawer({
     return (
         <div
             className={`fixed top-0 right-0 h-[100dvh] w-[85%] max-w-sm bg-white shadow-2xl z-40 transform transition-transform duration-500 cubic-bezier(0.16, 1, 0.3, 1) xl:hidden flex flex-col ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+            id="mobile-menu"
             role="dialog"
             aria-modal="true"
+            aria-label="Main menu"
+            aria-hidden={!isMenuOpen}
+            inert={!isMenuOpen}
         >
             <div className="absolute inset-0 bg-noise opacity-5 pointer-events-none"></div>
 

@@ -49,7 +49,7 @@ export default function Navbar() {
     }, [pathname, setIsMenuOpen]);
 
     // Routes that have a light background physically at the top (no hero image)
-    const lightRoutes = ['/booking', '/track-booking', '/contact', '/privacy', '/terms', '/disclaimer', '/cookie-preferences', '/our-process', '/feedback'];
+    const lightRoutes = ['/booking', '/track-booking', '/contact', '/privacy', '/terms', '/disclaimer', '/cookie-preferences', '/our-process', '/feedback', '/faq'];
     const isLightPage = lightRoutes.includes(pathname) || pathname.startsWith('/help') || pathname.startsWith('/events') || BLOG_GUIDE_PATHS.has(pathname);
     const showDarkNav = scrolled || isLightPage || isMenuOpen;
 
@@ -72,6 +72,7 @@ export default function Navbar() {
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isMenuOpen}
+                    aria-controls="mobile-menu"
                 >
                     {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
                 </button>
