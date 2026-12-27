@@ -7,14 +7,15 @@ export const businessSchemaId = (baseUrl: string) => `${baseUrl}/#business`;
 
 const SERVED_CITIES = ['Makkah', 'Madinah', 'Jeddah', 'Taif'];
 
-/** Site-wide LocalBusiness (TaxiService) schema, rendered once in the root layout. */
+/** Site-wide Organization / LocalBusiness / TaxiService schema, rendered once in the root layout. */
 export async function generateLocalBusinessSchema() {
     const settings = await getSettings();
     const baseUrl = getBaseUrl();
 
     return {
         "@context": "https://schema.org",
-        "@type": "TaxiService",
+        // Organization + LocalBusiness carry the contact, address and hours properties; TaxiService says what we do.
+        "@type": ["Organization", "LocalBusiness", "TaxiService"],
         "@id": businessSchemaId(baseUrl),
         "name": settings.general.siteName || "Ahsas Cab",
         "alternateName": ["Ahsas Alrihlat", "إحساس الرحلات"],
