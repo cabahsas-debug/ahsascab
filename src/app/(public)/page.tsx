@@ -17,6 +17,7 @@ import SafetySection from '@/components/home/sections/SafetySection';
 import GuideSection from '@/components/home/sections/GuideSection';
 import AboutSection from '@/components/home/sections/AboutSection';
 import FaqSection, { faqSchema } from '@/components/home/sections/FaqSection';
+import { FAQ_PATH } from '@/data/faq-hub';
 
 const HOME_TITLE = 'Taxi Services in Makkah from SAR 200 | Ahsas Cab';
 const HOME_DESCRIPTION = 'Makkah Taxi services since 2015. Jeddah Airport to Makkah from SAR 200, Madinah and Ziyarat trips. Pay on arrival. WhatsApp +966 53 286 6430';
@@ -63,7 +64,15 @@ export default async function Home() {
         "name": "Ahsas Cab",
         "url": baseUrl,
         "inLanguage": "en",
-        "publisher": { "@id": businessSchemaId(baseUrl) }
+        "publisher": { "@id": businessSchemaId(baseUrl) },
+        "hasPart": {
+          "@type": "WebPage",
+          "@id": `${baseUrl}${FAQ_PATH}#webpage`,
+          "url": `${baseUrl}${FAQ_PATH}`,
+          "name": "Ahsas Cab FAQ Hub: 100 Answers on Umrah Taxi, Fares, Airports and Travel",
+          "description": "Answers on Umrah taxi fares, Jeddah Airport, Makkah to Madinah, Ihram, Nusuk, visas, luggage and families.",
+          "inLanguage": "en"
+        }
       },
       {
         "@type": "WebPage",
