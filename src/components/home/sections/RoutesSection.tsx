@@ -77,7 +77,7 @@ export default function RoutesSection() {
                 <ol className="grid gap-6 md:grid-cols-3">
                     {BOOKING_STEPS.map((step, i) => (
                         <li key={step.title} className="relative rounded-[15px] border border-slate-200 bg-white p-6 md:p-7 shadow-sm">
-                            <span className="font-playfair text-5xl font-bold text-primary/30" aria-hidden>0{i + 1}</span>
+                            <span className="font-playfair text-5xl font-bold text-amber-600" aria-hidden>0{i + 1}</span>
                             <SubHeading>{step.title}</SubHeading>
                             <p className="leading-relaxed">{step.text}</p>
                             {step.online && (
@@ -94,7 +94,7 @@ export default function RoutesSection() {
                         href={getWhatsAppLink('Salam Ahsas Cab, I would like to book a taxi.')}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center rounded-[15px] bg-[#1f8f4e] px-7 py-4 font-bold text-white hover:bg-[#187540] transition-colors"
+                        className="inline-flex items-center justify-center rounded-[15px] bg-[#187540] px-7 py-4 font-bold text-white hover:bg-[#13613a] transition-colors"
                     >
                         WhatsApp {CONTACT.whatsappDisplay}
                     </a>

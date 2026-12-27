@@ -108,7 +108,7 @@ export default function FareCalculator() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-[15px] bg-[#1f8f4e] px-6 py-4 font-bold text-white hover:bg-[#187540] transition-colors"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-[15px] bg-[#187540] px-6 py-4 font-bold text-white hover:bg-[#13613a] transition-colors"
             >
                 <MessageCircle className="w-5 h-5" aria-hidden />
                 Book this fixed fare on WhatsApp

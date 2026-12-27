@@ -35,7 +35,7 @@ export function SectionHeading({ eyebrow, title, intro, dark, center }: SectionH
     return (
         <header className={cn('mb-8 md:mb-10 max-w-3xl', center && 'mx-auto text-center')}>
             {eyebrow && (
-                <p className="text-xs md:text-sm font-bold uppercase tracking-widest text-primary mb-3">{eyebrow}</p>
+                <p className={cn('text-xs md:text-sm font-bold uppercase tracking-widest mb-3', dark ? 'text-primary' : 'text-amber-700')}>{eyebrow}</p>
             )}
             <h2 className={cn('font-playfair font-bold text-3xl md:text-4xl leading-tight', dark ? 'text-white' : 'text-secondary')}>
                 {title}

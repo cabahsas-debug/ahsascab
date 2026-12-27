@@ -101,6 +101,21 @@ const nextConfig: NextConfig = {
         destination: '/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair',
         permanent: true,
       },
+      {
+        source: '/blog/best-way-to-travel-between-makkah-and-madinah-complete-transport-guide',
+        destination: '/blog/makkah-to-madinah-train-bus-or-taxi',
+        permanent: true,
+      },
+      {
+        source: '/blog/makkah-to-madinah-road-trip-guide-2025',
+        destination: '/blog/makkah-to-madinah-train-bus-or-taxi',
+        permanent: true,
+      },
+      {
+        source: '/blog/best-3-city-umrah-itinerary-jeddah-makkah-madinah',
+        destination: '/blog/how-many-days-in-makkah-and-madinah',
+        permanent: true,
+      },
       // Old footer links that never had a page
       {
         source: '/services/jeddah-makkah-taxi',

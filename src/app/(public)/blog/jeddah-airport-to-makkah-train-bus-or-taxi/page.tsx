@@ -8,7 +8,7 @@ import { CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/com
 import { CtaBox, FaqList, NumberedList, PageToc, type FaqItem } from '@/components/services/ContentBlocks';
 import { AboutAhsasCab, FareTable, HelpFinalCta, HelpHeader, MessageTemplate, PostedBy, RelatedLinks, ShortAnswer, helpLink as link, helpProse as prose } from '@/components/help/HelpParts';
 import { HELP_PATHS, fareRows, rateFare } from '@/data/help-content';
-import { BLOG_AUTHOR, BLOG_GUIDES, BLOG_GUIDES_PUBLISHED as PUBLISHED, BLOG_PATHS } from '@/data/blog-guides';
+import { BLOG_AUTHOR, BLOG_GUIDES, BLOG_PATHS } from '@/data/blog-guides';
 
 const PATH = BLOG_PATHS.trainBusTaxi;
 const GUIDE = BLOG_GUIDES.find((g) => `/blog/${g.slug}` === PATH)!;
@@ -155,7 +155,7 @@ export default function TrainBusTaxiPage() {
     return (
         <main className="overflow-x-hidden bg-white font-sans">
             <HelpHeader title={GUIDE.title} crumb="Train, bus or taxi" whatsapp={WHATSAPP}>
-                <PostedBy author={BLOG_AUTHOR} iso={PUBLISHED.iso} label={PUBLISHED.label} />
+                <PostedBy author={BLOG_AUTHOR} iso={GUIDE.date} label={GUIDE.dateLabel} />
                 <p className={`text-base md:text-lg ${prose}`}>
                     You land at Jeddah Airport in Ihram, tired after the flight, with bags and maybe children or elderly parents. Makkah is
                     about 85 to 90 km away, and you have four ways to get there: the Haramain train, the bus, a taxi or app at the airport, or

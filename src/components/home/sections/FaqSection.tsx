@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
+import { FAQ_PATH } from '@/data/faq-hub';
 import { CONTACT, FAQS } from '@/data/home-content';
 import { getWhatsAppLink } from '@/lib/whatsapp';
 import { Section, SectionHeading } from './ui';
@@ -53,6 +55,10 @@ export default function FaqSection() {
                         </details>
                     ))}
                 </div>
+                <p className="mx-auto mt-6 max-w-3xl text-center text-slate-700">
+                    More questions? See all 100 answers in our{' '}
+                    <Link href={FAQ_PATH} className="font-semibold text-amber-700 underline-offset-4 hover:underline">Umrah taxi FAQ hub</Link>.
+                </p>
             </Section>
         </>
     );
