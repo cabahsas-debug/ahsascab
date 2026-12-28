@@ -56,6 +56,9 @@ export const navigationLinks: NavLink[] = [
             { href: BLOG_PATHS.makkahMadinahTrain, label: 'Makkah to Madinah: Train, Bus or Taxi' },
             { href: BLOG_PATHS.abyarAliMiqat, label: 'Madinah to Makkah: Ihram at Abyar Ali' },
             { href: BLOG_PATHS.daysItinerary, label: 'How Many Days in Makkah and Madinah' },
+            { href: BLOG_PATHS.landingMadinah, label: 'Landing at Madinah Airport for Umrah' },
+            { href: BLOG_PATHS.leavingMadinah, label: 'Madinah Hotel to Airport: Departure Guide' },
+            { href: BLOG_PATHS.whereToStayMadinah, label: 'Where to Stay in Madinah' },
             { href: '/help', label: 'Travel Problems and Help' },
             { href: '/events', label: 'Ramadan, Eid and Hajj Season' },
         ]

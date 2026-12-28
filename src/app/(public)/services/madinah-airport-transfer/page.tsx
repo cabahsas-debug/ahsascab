@@ -11,6 +11,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { GOOGLE_RATING } from '@/data/home-content';
+import { BLOG_PATHS } from '@/data/blog-guides';
 import {
     A, ARABIC, ARRIVAL_WALK, CARS, COMPARE, D, DRIVE_TIMES, DROP_ZONES, FARES, FIRST_HOUR, GROUP_COST, MED_FAQS, NEXT_JOURNEY,
     QUICK_FACTS, TIPS, TRUST,
@@ -495,6 +496,11 @@ export default function MadinahAirportTransferPage() {
                     See also our <Link href="/services/ziyarat-tours" className={link}>Makkah ziyarat tours</Link>,{' '}
                     <Link href="/services/vip-transport" className={link}>VIP transport</Link> and all our{' '}
                     <Link href="/" className={link}>taxi services in Makkah</Link>.
+                </p>
+                <p className={`mt-4 ${prose}`}>
+                    Step by step guides: <Link href={BLOG_PATHS.landingMadinah} className={link}>landing at Madinah Airport for Umrah</Link>,{' '}
+                    <Link href={BLOG_PATHS.whereToStayMadinah} className={link}>where to stay in Madinah</Link> and{' '}
+                    <Link href={BLOG_PATHS.leavingMadinah} className={link}>leaving Madinah: hotel to airport departure guide</Link>.
                 </p>
             </Section>
 
