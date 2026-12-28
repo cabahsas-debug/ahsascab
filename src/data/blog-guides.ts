@@ -10,12 +10,16 @@ export const BLOG_PATHS = {
     makkahMadinahTrain: '/blog/makkah-to-madinah-train-bus-or-taxi',
     abyarAliMiqat: '/blog/madinah-to-makkah-ihram-abyar-ali-miqat',
     daysItinerary: '/blog/how-many-days-in-makkah-and-madinah',
+    landingMadinah: '/blog/landing-at-madinah-airport-for-umrah',
+    leavingMadinah: '/blog/madinah-hotel-to-airport-departure-guide',
+    whereToStayMadinah: '/blog/where-to-stay-in-madinah-hotel-areas-gates',
 } as const;
 
 export const BLOG_AUTHOR = 'Usman';
 
 const DEC_26 = { iso: '2026-12-26', label: '26 December 2026' };
 const DEC_27 = { iso: '2026-12-27', label: '27 December 2026' };
+const DEC_28 = { iso: '2026-12-28', label: '28 December 2026' };
 
 export interface BlogGuide {
     slug: string;
@@ -36,6 +40,48 @@ export interface BlogGuide {
 const slugOf = (path: string) => path.replace('/blog/', '');
 
 export const BLOG_GUIDES: BlogGuide[] = [
+    {
+        slug: slugOf(BLOG_PATHS.landingMadinah),
+        title: 'Landing at Madinah Airport for Umrah: Step by Step to Your Hotel Near Masjid an Nabawi',
+        excerpt: 'Immigration, bags, SIM, money, taxi fares and the short drive to Masjid an Nabawi, in the right order, with a plan for your first day in Madinah.',
+        category: 'Guide',
+        date: DEC_28.iso,
+        dateLabel: DEC_28.label,
+        readTime: '9 min read',
+        image: '/images/real/staria-front.webp',
+        imageSize: { width: 1400, height: 1359 },
+        alt: 'Ahsas Cab Hyundai Staria ready to meet a family at Madinah Airport',
+        author: BLOG_AUTHOR,
+        tags: ['Madinah Airport', 'Umrah Arrival', 'Masjid an Nabawi', 'SIM Card'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.leavingMadinah),
+        title: 'Leaving Madinah: Hotel to Madinah Airport Departure Guide for Umrah Pilgrims',
+        excerpt: 'When to leave your hotel, how to pack your bags and Zamzam, and what to expect at Madinah Airport on your last day in Madinah.',
+        category: 'Travel Tips',
+        date: DEC_28.iso,
+        dateLabel: DEC_28.label,
+        readTime: '9 min read',
+        image: '/images/real/gmc-yukon-boot-suitcases.webp',
+        imageSize: { width: 1000, height: 1379 },
+        alt: 'Suitcases loaded in the boot of an Ahsas Cab GMC Yukon for the ride to the airport',
+        author: BLOG_AUTHOR,
+        tags: ['Madinah Airport', 'Umrah Departure', 'Zamzam', 'Airport Taxi'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.whereToStayMadinah),
+        title: 'Where to Stay in Madinah: Hotel Areas Near Masjid an Nabawi, Gates and Airport Transfers',
+        excerpt: 'North or south of Masjid an Nabawi, the women’s gates, outer districts, how walking adds up over a day, and where your car can drop you.',
+        category: 'Guide',
+        date: DEC_28.iso,
+        dateLabel: DEC_28.label,
+        readTime: '10 min read',
+        image: '/images/real/camry-hotel-wide.webp',
+        imageSize: { width: 1400, height: 971 },
+        alt: 'Ahsas Cab Toyota Camry dropping pilgrims at a hotel entrance',
+        author: BLOG_AUTHOR,
+        tags: ['Madinah Hotels', 'Masjid an Nabawi', 'Markaziyah', 'Hotel Transfer'],
+    },
     {
         slug: slugOf(BLOG_PATHS.makkahMadinahTrain),
         title: 'Makkah to Madinah: Haramain Train vs Taxi vs Bus, Which Is Best?',
@@ -131,4 +177,5 @@ export const REPLACED_BLOG_SLUGS = new Set([
     'best-way-to-travel-between-makkah-and-madinah-complete-transport-guide',
     'makkah-to-madinah-road-trip-guide-2025',
     'best-3-city-umrah-itinerary-jeddah-makkah-madinah',
+    'madinah-airport-pickup-and-drop-reliable-affordable-airport-transfer-service',
 ]);
