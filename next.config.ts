@@ -116,6 +116,11 @@ const nextConfig: NextConfig = {
         destination: '/blog/how-many-days-in-makkah-and-madinah',
         permanent: true,
       },
+      {
+        source: '/blog/madinah-airport-pickup-and-drop-reliable-affordable-airport-transfer-service',
+        destination: '/blog/landing-at-madinah-airport-for-umrah',
+        permanent: true,
+      },
       // Old footer links that never had a page
       {
         source: '/services/jeddah-makkah-taxi',
