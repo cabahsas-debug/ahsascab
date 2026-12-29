@@ -31,7 +31,7 @@ const TOC = [
 const KEY_FACTS = [
     'Airport wheelchair help in Jeddah is arranged through your airline; request it early.',
     'Many airlines carry mobility equipment such as a wheelchair free; Saudia allows two pieces for each passenger with reduced mobility.',
-    'From Jeddah Airport to Makkah is about 85 to 90 km, about 1 to 1.5 hours by car.',
+    'From Jeddah Airport to Makkah is about 85 to 100 km, about 1 to 1.5 hours by car.',
     'Free manual wheelchairs at the Haram: at gates such as King Abdulaziz Gate and Ajyad Gate.',
     'Electric carts on Tanaqol: about SAR 57.50 for Tawaf or Sai, SAR 115 for both, single seat.',
     'Ahsas Cab: one fixed price per car, wheelchair and bags included, pay after the ride, no cancellation charge.',

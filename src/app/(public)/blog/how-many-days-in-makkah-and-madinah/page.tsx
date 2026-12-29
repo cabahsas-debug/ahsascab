@@ -94,7 +94,7 @@ const PLAN_10: ReactNode[][] = [
     ['2 to 4', 'Prayers, Rawdah, Madinah Ziyarat on one morning', 'Madinah Ziyarat'],
     ['5', 'Leave after Fajr, Ihram at Abyar Ali, Umrah in the evening', ride(BLOG_PATHS.abyarAliMiqat, 'Madinah to Makkah with a Miqat stop')],
     ['6 to 10', 'Prayers in the Haram, Makkah Ziyarat on one morning', 'Hourly hire for Makkah Ziyarat'],
-    ['11', 'Fly home; leave your hotel 4 to 5 hours before the flight', ride('/routes/makkah-to-jeddah-airport', 'Makkah hotel to Jeddah Airport')],
+    ['11', 'Fly home; leave your hotel about 5.5 to 6 hours before an international flight', ride('/routes/makkah-to-jeddah-airport', 'Makkah hotel to Jeddah Airport')],
 ];
 
 const PLAN_14: ReactNode[][] = [
@@ -165,7 +165,7 @@ const FAQS: FaqItem[] = [
     { question: 'Is 2 days in Madinah enough?', answer: 'It is the least we suggest. Three or four nights give you time for prayers, the Rawdah and Ziyarat without rushing.' },
     { question: 'Can I do more than one Umrah on one trip?', answer: 'Yes. Some pilgrims perform another Umrah from Masjid Aisha at Taneem. Each Umrah needs its own Nusuk permit, so check availability in the app.' },
     { question: 'What are the 40 prayers in Madinah?', answer: 'Some pilgrims try to pray 40 prayers at Masjid an Nabawi, about 8 days, based on a narration that scholars discuss. It is not a requirement; ask your scholar if you want guidance.' },
-    { question: 'Which city should I fly home from?', answer: 'The city where your trip ends. If you finish in Madinah, fly from Madinah Airport; if you finish in Makkah, fly from Jeddah, about 1 to 1.5 hours away by car. Leave your Makkah hotel 4 to 5 hours before an international flight.' },
+    { question: 'Which city should I fly home from?', answer: 'The city where your trip ends. If you finish in Madinah, fly from Madinah Airport; if you finish in Makkah, fly from Jeddah, about 1 to 1.5 hours away by car. Leave your Makkah hotel about 5.5 to 6 hours before an international flight.' },
 ];
 
 const RELATED = [

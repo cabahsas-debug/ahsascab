@@ -76,7 +76,7 @@ export const QUICK_ANSWERS = [
 ];
 
 export const DISTANCES = [
-    ['Jeddah Airport to Masjid al Haram', 'About 85 to 90 km', 'About 1 to 1.5 hours'],
+    ['Jeddah Airport to Masjid al Haram', 'About 85 to 100 km', 'About 1 to 1.5 hours'],
     ['Makkah to Madinah', 'About 450 km', 'About 4.5 to 5 hours'],
     ['Madinah Airport to Masjid an Nabawi', 'Around 20 km', 'A short drive'],
     ['Masjid an Nabawi to Abyar Ali Miqat', 'About 14 km', 'A short drive'],
@@ -129,7 +129,7 @@ export const HUB_TOPICS: HubTopic[] = [
             { q: 'I have no Saudi SIM. How do I contact my driver?', a: 'Connect to the airport’s free WiFi and message us on WhatsApp. WhatsApp messages and voice notes work in Saudi Arabia, but WhatsApp calls are restricted.', see: [L('no Saudi SIM?', HELP_PATHS.noSaudiSim)] },
             { q: 'Can I buy a SIM card at Jeddah Airport?', a: 'Yes. STC, Mobily and Zain counters are in the arrivals hall. You need your passport and a fingerprint, and prices are similar to city shops.' },
             { q: 'How long does immigration take?', a: 'It depends on the season and how many flights land at once. In busy periods allow 30 to 90 minutes. E gates are being used to speed up Umrah entry.' },
-            { q: 'How far is Makkah from Jeddah Airport?', a: 'About 85 to 90 km, about 1 to 1.5 hours by car.' },
+            { q: 'How far is Makkah from Jeddah Airport?', a: 'About 85 to 100 km, about 1 to 1.5 hours by car.' },
             { q: 'Is the Haramain train better than a taxi from Jeddah Airport?', a: 'For one person with a light bag, often yes, at around SAR 40 to 70 a seat plus a station ride. For three or more people, a car is usually cheaper and goes door to door.', see: [L('train, bus or taxi from Jeddah Airport', BLOG_PATHS.trainBusTaxi)] },
             { q: 'How do I avoid being overcharged at the airport?', a: 'Book before you fly or use a licensed taxi with the meter running. If a driver refuses the meter, the trip should be free, and you can complain on 19929.', see: [L('taxi overcharging at Jeddah Airport', HELP_PATHS.overcharging)] },
             { q: 'What should I do first after landing?', a: 'Clear immigration, collect your bags, connect to WiFi or buy a SIM, then meet your driver.', see: [L('landing at Jeddah Airport for Umrah', BLOG_PATHS.landingJeddah)] },

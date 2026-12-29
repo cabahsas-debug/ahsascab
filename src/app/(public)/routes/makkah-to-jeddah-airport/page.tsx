@@ -11,6 +11,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { DRIVERS, GOOGLE_RATING } from '@/data/home-content';
+import { BLOG_PATHS } from '@/data/blog-guides';
 import {
     ARABIC, CAR_PHOTOS, CHECKLIST, COMPARE, DRIVER_PHOTOS, DEPARTURE_TIMES, F, FARE_TABLE, INBOUND_FROM, LUGGAGE, MJ_FAQS, OTHER_ROUTES, PICKUP_AREAS,
     QUICK_FACTS, ROUTE_STEPS, TERMINALS, TIMELINE_16, TIPS, TRUST,
@@ -173,10 +174,16 @@ export default function MakkahToJeddahAirportPage() {
             <Section id="when">
                 <SectionHeading
                     title="When Should I Leave My Makkah Hotel for Jeddah Airport?"
-                    intro="For an international flight, leave your hotel about 4 to 5 hours before departure. That gives you about 1 hour 30 minutes on the road and 3 hours at the airport for check in, the Zamzam counter and passport control."
+                    intro="For an international flight, leave your hotel about 5.5 to 6 hours before departure. That gives you about 1.5 to 2 hours from your room to the terminal, including Haram area traffic, and the 4 hours Jeddah Airport asks you to arrive before your flight for check in, Zamzam and passport control."
                 />
                 <DataTable caption="When to leave your Makkah hotel by flight time" headers={['Your flight leaves at', 'Leave your Makkah hotel by', 'Why']} rows={DEPARTURE_TIMES} stickyFirstColumn />
                 <p className={`mt-4 ${prose}`}>For a domestic flight to Riyadh or Dammam, 3 hours 30 minutes before departure is usually enough.</p>
+                <p className={`mt-4 ${prose}`}>
+                    Step by step guides: <Link href={BLOG_PATHS.leaveMakkahJeddah} className={link}>when to leave Makkah for Jeddah Airport</Link>{' '}
+                    by flight, terminal and season, and <Link href={BLOG_PATHS.jeddahZamzamLuggage} className={link}>Jeddah Airport Zamzam and luggage
+                    rules</Link> for packing and check in. Evening flight? See{' '}
+                    <Link href={BLOG_PATHS.jeddahStopover} className={link}>a few hours in Jeddah before your flight</Link>.
+                </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                     <QA q="Friday, Ramadan and peak season timing">
                         On Friday, police close several roads around the Haram from late morning until after Jumuah prayer. If your

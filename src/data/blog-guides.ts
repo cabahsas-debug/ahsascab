@@ -13,6 +13,9 @@ export const BLOG_PATHS = {
     landingMadinah: '/blog/landing-at-madinah-airport-for-umrah',
     leavingMadinah: '/blog/madinah-hotel-to-airport-departure-guide',
     whereToStayMadinah: '/blog/where-to-stay-in-madinah-hotel-areas-gates',
+    leaveMakkahJeddah: '/blog/when-to-leave-makkah-for-jeddah-airport',
+    jeddahZamzamLuggage: '/blog/jeddah-airport-zamzam-luggage-rules',
+    jeddahStopover: '/blog/jeddah-stopover-before-flight-al-balad-corniche',
 } as const;
 
 export const BLOG_AUTHOR = 'Usman';
@@ -20,6 +23,7 @@ export const BLOG_AUTHOR = 'Usman';
 const DEC_26 = { iso: '2026-12-26', label: '26 December 2026' };
 const DEC_27 = { iso: '2026-12-27', label: '27 December 2026' };
 const DEC_28 = { iso: '2026-12-28', label: '28 December 2026' };
+const DEC_29 = { iso: '2026-12-29', label: '29 December 2026' };
 
 export interface BlogGuide {
     slug: string;
@@ -40,6 +44,48 @@ export interface BlogGuide {
 const slugOf = (path: string) => path.replace('/blog/', '');
 
 export const BLOG_GUIDES: BlogGuide[] = [
+    {
+        slug: slugOf(BLOG_PATHS.leaveMakkahJeddah),
+        title: 'When to Leave Makkah for Jeddah Airport: Departure Time Guide by Flight, Terminal and Season',
+        excerpt: 'The 4 to 6 hour airport window, the time to leave your Makkah hotel for each flight, terminal tips and how to plan around prayer times.',
+        category: 'Guide',
+        date: DEC_29.iso,
+        dateLabel: DEC_29.label,
+        readTime: '9 min read',
+        image: '/images/real/hiace-front.webp',
+        imageSize: { width: 1000, height: 1333 },
+        alt: 'Ahsas Cab Toyota Hiace ready for a ride from a Makkah hotel to Jeddah Airport',
+        author: BLOG_AUTHOR,
+        tags: ['Jeddah Airport', 'Departure Time', 'Makkah to Jeddah', 'Umrah Travel'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.jeddahZamzamLuggage),
+        title: 'Flying Home From Jeddah After Umrah: Zamzam, Luggage and Check In Rules',
+        excerpt: 'The Zamzam allowance, bags Jeddah Airport refuses, weight limits, a packing planner and check in steps, in plain words.',
+        category: 'Travel Tips',
+        date: DEC_29.iso,
+        dateLabel: DEC_29.label,
+        readTime: '10 min read',
+        image: '/images/real/hiace-side.webp',
+        imageSize: { width: 1400, height: 885 },
+        alt: 'Ahsas Cab Toyota Hiace with room for suitcases and Zamzam on the way to Jeddah Airport',
+        author: BLOG_AUTHOR,
+        tags: ['Zamzam', 'Luggage Rules', 'Jeddah Airport', 'Check In'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.jeddahStopover),
+        title: 'A Few Hours in Jeddah Before Your Flight Home: Al Balad, the Corniche and a Makkah to Airport Plan',
+        excerpt: 'Evening flight from Jeddah? When there is time, what to see in Al Balad and on the Corniche, sample plans and how to keep your bags in the car.',
+        category: 'Travel Tips',
+        date: DEC_29.iso,
+        dateLabel: DEC_29.label,
+        readTime: '9 min read',
+        image: '/images/real/camry-makkah.webp',
+        imageSize: { width: 900, height: 1200 },
+        alt: 'Ahsas Cab Toyota Camry used for Makkah to Jeddah rides with sightseeing stops',
+        author: BLOG_AUTHOR,
+        tags: ['Jeddah', 'Al Balad', 'Corniche', 'Jeddah Stopover'],
+    },
     {
         slug: slugOf(BLOG_PATHS.landingMadinah),
         title: 'Landing at Madinah Airport for Umrah: Step by Step to Your Hotel Near Masjid an Nabawi',

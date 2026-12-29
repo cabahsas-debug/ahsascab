@@ -17,7 +17,7 @@ export const QUICK_FACTS = [
     ['Fare', `From SAR ${F.camry} per car (Camry), fixed`],
     ['Distance', 'About 100 km, hotel to terminal'],
     ['Drive time', 'About 1 hour 15 minutes to 1 hour 45 minutes'],
-    ['Leave your hotel', 'About 4 to 5 hours before an international flight'],
+    ['Leave your hotel', 'About 5.5 to 6 hours before an international flight'],
     ['Pickup', 'Your hotel lobby or the nearest open drop point'],
     ['Terminals', 'Terminal 1, Terminal 4, Hajj and Umrah Terminal'],
     ['Payment', 'After the ride, cash or card'],
@@ -36,11 +36,11 @@ export const FARE_TABLE = [
 ];
 
 export const DEPARTURE_TIMES = [
-    ['06:00', '01:30', 'Quiet roads, but check in lines build early'],
-    ['11:00', '06:30', 'Leave after Fajr and breakfast'],
-    ['16:00', '11:00 on most days, 10:00 on Friday', 'Roads near the Haram close before Jumuah'],
-    ['21:00', '16:00', 'Leave before Maghrib traffic'],
-    ['02:00', '21:30', 'After Isha the city is busy, so start early'],
+    ['06:00', '00:00 to 00:30', 'Quiet roads, but check in lines build early'],
+    ['11:00', '05:00 to 05:30', 'Leave after Fajr'],
+    ['16:00', '10:00 to 10:30, and no later than 10:00 on Friday', 'Roads near the Haram close before Jumuah'],
+    ['21:00', '15:00 to 15:30', 'Leave before Maghrib traffic'],
+    ['02:00', '20:00 to 20:30 the evening before', 'After Isha the city is busy, so start early'],
 ];
 
 export const PICKUP_AREAS = [
@@ -146,7 +146,7 @@ export const OTHER_ROUTES = [
 
 export const MJ_FAQS: FaqItem[] = [
     { question: 'How far is Jeddah Airport from Makkah?', answer: 'About 100 km from a hotel near the Haram to the airport terminals, roughly 1 hour 15 minutes to 1 hour 45 minutes by car.' },
-    { question: 'How many hours before my flight should I leave Makkah?', answer: 'About 4 to 5 hours before an international flight, and 3 hours 30 minutes before a domestic one. On Friday, leave before the roads close for Jumuah.' },
+    { question: 'How many hours before my flight should I leave Makkah?', answer: 'About 5.5 to 6 hours before an international flight, so you reach the airport about 4 hours ahead, and 3 hours 30 minutes before a domestic one. On Friday, leave before the roads close for Jumuah.' },
     { question: 'Is the fare per person or per car?', answer: `Per car. Four people in a Camry pay SAR ${F.camry} together, about SAR ${Math.round(F.camry / 4)} each.` },
     { question: 'Can you pick me up at night?', answer: 'Yes. WhatsApp bookings are answered around the clock, and drivers run airport trips at all hours, including 1 am pickups for early flights.' },
     { question: 'Will the driver help with Zamzam and suitcases?', answer: 'Yes. Your driver loads and unloads every bag and stops at your terminal door, close to the Zamzam counter.' },

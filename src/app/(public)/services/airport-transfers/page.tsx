@@ -290,8 +290,8 @@ export default function AirportTransfersPage() {
                         <SubHeading>Return Transfers: Makkah Hotel to Jeddah Airport</SubHeading>
                         <p className="leading-relaxed text-slate-700">
                             Book your return when you book your arrival. For an international flight, we pick you up from your
-                            Makkah hotel about 5 hours before departure. That covers the drive, Haram area traffic and the 3 hour
-                            check in time airlines ask for. If you are carrying Zamzam home, keep your passport and boarding pass
+                            Makkah hotel about 5.5 to 6 hours before departure. That covers the drive, Haram area traffic and the 4 hours
+                            Jeddah Airport asks passengers to arrive before their flight. If you are carrying Zamzam home, keep your passport and boarding pass
                             handy, because airport shops ask for both.
                         </p>
                         <Link href="/routes/makkah-to-jeddah-airport" className={`mt-4 inline-block ${link}`}>
