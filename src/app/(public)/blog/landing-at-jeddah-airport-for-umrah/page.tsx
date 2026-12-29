@@ -34,7 +34,7 @@ const KEY_FACTS = [
     'Immigration: fingerprints and a photo are taken; e gates are being used at Jeddah to speed up entry.',
     'SIM cards: STC, Mobily and Zain counters are in the arrivals hall; you need your passport and a fingerprint.',
     'Umrah permit: you must have a Nusuk permit before you go to Masjid al Haram.',
-    'Makkah: about 85 to 90 km from the airport.',
+    'Makkah: about 85 to 100 km from the airport.',
 ];
 
 const TIMELINE = [
@@ -113,7 +113,7 @@ const FAQS: FaqItem[] = [
     { question: 'Can I buy a SIM card at Jeddah Airport?', answer: 'Yes. STC, Mobily and Zain counters are in the arrivals hall. You need your passport and a fingerprint, and prices are similar to city shops.' },
     { question: 'How do I find my driver at Jeddah Airport?', answer: 'Your Ahsas Cab driver calls you after you land and meets you at the arrivals exit. Use the free WiFi to message us on WhatsApp if you have no SIM.' },
     { question: 'Can I do Umrah straight after landing?', answer: 'Yes, once you have a Nusuk Umrah permit for that time. Many pilgrims check in, rest briefly in Ihram, and then go to the Haram.' },
-    { question: 'How far is Makkah from Jeddah Airport?', answer: 'About 85 to 90 km, or about 1 to 1.5 hours by car.' },
+    { question: 'How far is Makkah from Jeddah Airport?', answer: 'About 85 to 100 km, or about 1 to 1.5 hours by car.' },
     { question: 'When should I book my Nusuk Umrah time after landing?', answer: 'At least 3 hours after landing in quiet periods, and 5 hours or more in busy seasons. Immigration, bags, the drive and check in can take from about 2.5 to almost 5 hours.' },
     { question: 'Which Miqat does my flight from Pakistan cross?', answer: 'Flights from Pakistan usually cross Yalamlam or Qarn al Manazil. Follow the crew’s announcement, and enter Ihram earlier if you are unsure.' },
     { question: 'Can I call my driver on WhatsApp?', answer: 'WhatsApp calls are restricted in Saudi Arabia, but messages and voice notes work. Use the airport’s free WiFi to message us if you have no SIM.' },
@@ -328,7 +328,7 @@ export default function LandingJeddahPage() {
                     <Card>
                         <SubHeading>Step 8: The Drive to Makkah</SubHeading>
                         <p className={prose}>
-                            The drive is about 85 to 90 km and takes about 1 to 1.5 hours, longer in Ramadan and at busy times. The road enters
+                            The drive is about 85 to 100 km and takes about 1 to 1.5 hours, longer in Ramadan and at busy times. The road enters
                             Makkah through security checkpoints, where officers may check documents. Pilgrims in Ihram often recite the Talbiyah on
                             the way. Our drivers drop you as close to the Haram as the roads allow and help carry your luggage to the hotel; some
                             hotels sit in the pedestrian zone, so the last stretch is on foot. See{' '}

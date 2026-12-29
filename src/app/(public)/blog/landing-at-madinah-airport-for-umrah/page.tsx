@@ -51,7 +51,7 @@ const TIMELINE = [
 const AIRPORTS = [
     ['Ihram on the plane', 'Not needed', 'Needed, before the Miqat'],
     ['Terminals', 'One main terminal, plus a seasonal Hajj terminal', 'Terminal 1, Terminal 4 and the Hajj and Umrah Terminal'],
-    ['Distance to the mosque', 'About 15 to 20 km to Masjid an Nabawi', 'About 85 to 90 km to Masjid al Haram'],
+    ['Distance to the mosque', 'About 15 to 20 km to Masjid an Nabawi', 'About 85 to 100 km to Masjid al Haram'],
     ['Drive to the hotel', 'About 20 to 30 minutes', 'About 1 to 1.5 hours'],
     ['Best for', 'A calm start in Madinah', 'Umrah straight after landing'],
 ];

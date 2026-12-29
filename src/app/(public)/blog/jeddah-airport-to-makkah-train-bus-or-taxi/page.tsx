@@ -34,7 +34,7 @@ const TOC = [
 ];
 
 const KEY_FACTS = [
-    'Distance: about 85 to 90 km from the airport to Masjid al Haram.',
+    'Distance: about 85 to 100 km from the airport to Masjid al Haram.',
     'Train: about 45 to 55 minutes from the airport station to Makkah station; the station is in Al Rusaifah, a few km from the Haram.',
     'Bus: SAPTCO buses leave from Terminal 1; slower, at 90 minutes or more with stops.',
     'Prebooked car: about 1 to 1.5 hours, airport door to hotel door.',
@@ -158,7 +158,7 @@ export default function TrainBusTaxiPage() {
                 <PostedBy author={BLOG_AUTHOR} iso={GUIDE.date} label={GUIDE.dateLabel} />
                 <p className={`text-base md:text-lg ${prose}`}>
                     You land at Jeddah Airport in Ihram, tired after the flight, with bags and maybe children or elderly parents. Makkah is
-                    about 85 to 90 km away, and you have four ways to get there: the Haramain train, the bus, a taxi or app at the airport, or
+                    about 85 to 100 km away, and you have four ways to get there: the Haramain train, the bus, a taxi or app at the airport, or
                     a car you booked before you flew. This guide compares them on real cost, time and effort, so you can pick the right one
                     for your group. For the ride itself, see our <Link href="/services/jeddah-airport-transfer" className={link}>Jeddah Airport
                     to Makkah taxi</Link> page.

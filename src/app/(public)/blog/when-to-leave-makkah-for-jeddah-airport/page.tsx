@@ -31,7 +31,7 @@ const TOC = [
 
 const KEY_FACTS = [
     'Jeddah Airport window: arrive at least 4 hours, and not more than 6 hours, before departure.',
-    'Drive: about 85 to 90 km, about 1 to 1.5 hours, longer in Ramadan and peak weeks.',
+    'Drive: about 85 to 100 km, about 1 to 1.5 hours, longer in Ramadan and peak weeks.',
     'Leave your Makkah hotel: about 5.5 to 6 hours before an international flight.',
     'Terminals: Terminal 1, Terminal 4 and the Hajj and Umrah Terminal; check yours before you leave.',
     `Fare: Makkah hotel to Jeddah Airport from SAR ${CAMRY} for the whole car.`,
@@ -102,7 +102,7 @@ const AFTER_MESSAGE = [
 const FAQS: FaqItem[] = [
     { question: 'How many hours before my flight should I leave Makkah?', answer: 'About 5.5 to 6 hours before an international flight on a normal day, and about 6.5 to 7 hours in busy seasons, so you reach Jeddah Airport about 4 hours before departure.' },
     { question: 'How early can I enter Jeddah Airport?', answer: 'The airport has asked passengers not to arrive more than 6 hours before their flight, and at least 4 hours before.' },
-    { question: 'How long is the drive from Makkah to Jeddah Airport?', answer: 'About 1 to 1.5 hours for about 85 to 90 km, plus time to leave the Haram area.' },
+    { question: 'How long is the drive from Makkah to Jeddah Airport?', answer: 'About 1 to 1.5 hours for about 85 to 100 km, plus time to leave the Haram area.' },
     { question: 'Is the Haramain train faster to Jeddah Airport?', answer: 'The ride from Makkah station to the airport station is about 45 to 55 minutes, but you first need a ride to the station in Al Rusaifah, and the airport station is at Terminal 1. For families with bags, a car from the hotel is usually simpler.' },
     { question: 'What if traffic is bad on the way?', answer: 'That is why the busy season times include extra road time. If you are worried, message us and we will advise an earlier pickup.' },
     {
