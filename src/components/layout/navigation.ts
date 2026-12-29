@@ -59,6 +59,9 @@ export const navigationLinks: NavLink[] = [
             { href: BLOG_PATHS.landingMadinah, label: 'Landing at Madinah Airport for Umrah' },
             { href: BLOG_PATHS.leavingMadinah, label: 'Madinah Hotel to Airport: Departure Guide' },
             { href: BLOG_PATHS.whereToStayMadinah, label: 'Where to Stay in Madinah' },
+            { href: BLOG_PATHS.leaveMakkahJeddah, label: 'When to Leave Makkah for Jeddah Airport' },
+            { href: BLOG_PATHS.jeddahZamzamLuggage, label: 'Jeddah Airport Zamzam and Luggage Rules' },
+            { href: BLOG_PATHS.jeddahStopover, label: 'A Few Hours in Jeddah Before Your Flight' },
             { href: '/help', label: 'Travel Problems and Help' },
             { href: '/events', label: 'Ramadan, Eid and Hajj Season' },
         ]
