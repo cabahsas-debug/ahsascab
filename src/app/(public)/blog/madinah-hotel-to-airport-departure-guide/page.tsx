@@ -106,7 +106,7 @@ const FAQS: FaqItem[] = [
         question: 'How much is a taxi from my Madinah hotel to the airport?',
         answer: `With Ahsas Cab: Camry SAR ${CAMRY}, Staria or Starex SAR ${rateFare(DEPARTURE, 'staria')}, Hiace SAR ${rateFare(DEPARTURE, 'hiace')}, GMC Yukon SAR ${rateFare(DEPARTURE, 'gmc')} and Coaster SAR ${rateFare(DEPARTURE, 'coaster')}, for the whole car.`,
     },
-    { question: 'My flight leaves from Jeddah. When should I leave Madinah?', answer: 'Allow about 4 to 5 hours for the drive, plus about 4 hours at Jeddah Airport before an international flight. For a 20:00 flight, leaving Madinah around 10:00 to 11:00 gives a safe margin.' },
+    { question: 'My flight leaves from Jeddah. When should I leave Madinah?', answer: 'Allow about 4 to 5 hours for the drive, plus about 4 hours at Jeddah Airport before an international flight, so leave Madinah about 8 to 9 hours before take off. For a 20:00 flight, leave around 11:00 to 12:00.' },
     { question: 'Can I leave my bags at the hotel after checkout?', answer: 'Ask at reception the day before whether they can keep your bags after checkout, so you can pray at the mosque before your pickup.' },
     { question: 'What if my flight is delayed or changed?', answer: 'Message us on WhatsApp with the new time, and we move the pickup. There is no cancellation charge, and you pay after the ride.' },
     { question: 'Can I visit Jannat al Baqi on my last day?', answer: 'Jannat al Baqi is right next to Masjid an Nabawi, so a short visit fits easily into a departure morning. Check the visiting times locally, as they can be limited.' },
