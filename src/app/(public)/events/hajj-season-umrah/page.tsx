@@ -61,7 +61,7 @@ const BACKWARDS = [
     ['Land in Saudi Arabia', `By ${U.lastEntry}`],
     ['Book a flight out at least 5 days before the exit deadline', 'By 2 April 2027 or earlier'],
     ['Book your Makkah hotel to Jeddah Airport ride', 'When your flight is booked'],
-    ['Leave your Makkah hotel', '4 to 5 hours before an international flight'],
+    ['Leave your Makkah hotel', 'About 6.5 to 7 hours before an international flight in these busy last weeks'],
 ];
 
 const WHEN_TO_TRAVEL = [
@@ -290,7 +290,7 @@ export default function HajjSeasonPage() {
                         <p className={prose}>
                             The last weeks before the Umrah exit deadline are busy on the Makkah to Jeddah Airport road, as Umrah pilgrims leave
                             together. Book your <Link href="/routes/makkah-to-jeddah-airport" className={link}>Makkah hotel to Jeddah Airport ride</Link>{' '}
-                            early and leave your Makkah hotel 4 to 5 hours before an international flight. Do not book a flight on the exit deadline
+                            early and leave your Makkah hotel about 6.5 to 7 hours before an international flight in these busy weeks. Do not book a flight on the exit deadline
                             day itself.
                         </p>
                     </Card>

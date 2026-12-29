@@ -65,7 +65,7 @@ const MEET = [
 
 const LEAVING = [
     ['Makkah to Madinah', 'Mid morning, after the Fajr crowd has cleared'],
-    ['Makkah to Jeddah Airport', 'Between about 8 am and 3 pm, and 4 to 5 hours before an international flight'],
+    ['Makkah to Jeddah Airport', 'Between about 8 am and 3 pm, and about 6.5 to 7 hours before an international flight'],
     ['Any ride on Friday 5 March 2027', 'Before Jumuah, or wait until after Saturday’s Fajr crowd'],
     ['Any ride on an odd night', 'Choose the day after an even night if you can'],
 ];
@@ -74,7 +74,7 @@ const EID_DAYS = [
     ['Monday 8 March, evening', 'Avoid car rides near the Haram; Eid announcement and Itikaf ending'],
     ['Tuesday 9 March, Eid morning', 'Avoid until late morning'],
     ['Tuesday 9 March, afternoon onward', 'Departures start; leave early for the airport'],
-    ['The days after Eid', 'Airport peak; leave your hotel 4 to 5 hours before your flight, at the 5 hour end'],
+    ['The days after Eid', 'Airport peak; leave your hotel about 6.5 to 7 hours before an international flight'],
 ];
 
 const FAQS: FaqItem[] = [

@@ -174,7 +174,7 @@ export default function MakkahToJeddahAirportPage() {
             <Section id="when">
                 <SectionHeading
                     title="When Should I Leave My Makkah Hotel for Jeddah Airport?"
-                    intro="For an international flight, leave your hotel about 4 to 5 hours before departure. That gives you about 1 hour 30 minutes on the road and 3 hours at the airport for check in, the Zamzam counter and passport control."
+                    intro="For an international flight, leave your hotel about 5.5 to 6 hours before departure. That gives you about 1.5 to 2 hours from your room to the terminal, including Haram area traffic, and the 4 hours Jeddah Airport asks you to arrive before your flight for check in, Zamzam and passport control."
                 />
                 <DataTable caption="When to leave your Makkah hotel by flight time" headers={['Your flight leaves at', 'Leave your Makkah hotel by', 'Why']} rows={DEPARTURE_TIMES} stickyFirstColumn />
                 <p className={`mt-4 ${prose}`}>For a domestic flight to Riyadh or Dammam, 3 hours 30 minutes before departure is usually enough.</p>

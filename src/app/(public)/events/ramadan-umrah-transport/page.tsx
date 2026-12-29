@@ -306,7 +306,7 @@ export default function RamadanEventPage() {
                         <p className={prose}>
                             Right after Ramadan and Eid, departures from Jeddah peak. In past years, Jeddah Airport has asked passengers to arrive
                             at least four hours, and not more than six hours, before their flight because of the post Ramadan outflow. Leave your
-                            Makkah hotel 4 to 5 hours before an international flight, keep to the 5 hour end in this peak, and book that ride
+                            Makkah hotel about 6.5 to 7 hours before an international flight in this peak, and book that ride
                             before Ramadan even begins. More on timing in{' '}
                             <Link href={HELP_PATHS.lateFlight} className={link}>late for your flight from Makkah</Link>.
                         </p>

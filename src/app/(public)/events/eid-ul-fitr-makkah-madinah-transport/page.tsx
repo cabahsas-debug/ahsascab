@@ -40,16 +40,16 @@ const WHEN = [
 ];
 
 const LEAVE = [
-    ['Jeddah Airport, international, from a Makkah hotel', '4 to 5 hours before the flight, at the 5 hour end after Eid'],
+    ['Jeddah Airport, international, from a Makkah hotel', 'About 5.5 to 6 hours before the flight, and about 6.5 to 7 hours in the days after Eid'],
     ['Jeddah Airport, from a Madinah hotel by road', '8 to 9 hours before the flight'],
-    ['Madinah Airport, international, from the Central Area', '4 to 5 hours before the flight'],
+    ['Madinah Airport, international, from the Central Area', 'About 4 hours before the flight, earlier in the days after Eid'],
 ];
 
 const EID_FLIGHTS = [
     ['Tue 9 Mar, 02:00 (Eid night)', 'Meet your driver outside the central area around 20:00 on Mon 8 Mar, or leave before Maghrib and accept a long wait at the airport', 'Leave about 20:00 to 21:00 on Mon 8 Mar'],
     ['Tue 9 Mar, 10:00 (Eid morning)', 'Hard. Leave around 03:00, before the Eid crowd peaks, or move to a later flight', 'Leave around 04:00 to 05:00'],
     ['Tue 9 Mar, 18:00 (Eid evening)', 'Leave around midday, after the Eid crowd clears', 'Leave around 12:00'],
-    ['Wed 10 Mar or later', 'Leave 4 to 5 hours before, between prayers, at the 5 hour end', 'Leave 4 to 5 hours before'],
+    ['Wed 10 Mar or later', 'Leave about 6.5 to 7 hours before, between prayers', 'Leave about 4 to 5 hours before'],
 ];
 
 const PLAN = [
@@ -58,13 +58,13 @@ const PLAN = [
     ['Makkah Ziyarat', 'Morning of day 2 or 3 of Eid'],
     ['Makkah to Madinah', 'Morning of day 2 or 3 of Eid'],
     ['Madinah Ziyarat', 'Morning of day 2 or 3 of Eid'],
-    ['Airport', '4 to 5 hours before the flight, at the 5 hour end, never on Eid morning unless the flight forces it'],
+    ['Airport', 'From Makkah, about 6.5 to 7 hours before an international flight; never on Eid morning unless the flight forces it'],
 ];
 
 const FAQS: FaqItem[] = [
     { question: 'When is Eid al Fitr 2027 in Saudi Arabia?', answer: `Eid al Fitr 1448 is expected on ${R.eid} under the Umm al Qura calendar. The moon is expected to be announced on the evening of Monday 8 March, and the date can move by a day.` },
     { question: 'Can I take a taxi to the Haram for the Eid prayer?', answer: 'Not to the door. Cars cannot reach the area on Eid morning. From hotels near the Haram, walk; from further out, a car can take you towards the centre in the early hours, and you walk the rest.' },
-    { question: 'When should I leave Makkah for my flight after Eid?', answer: 'Leave your hotel 4 to 5 hours before an international flight from Jeddah, and keep to the 5 hour end in the days after Eid. Avoid Eid morning, and book the ride before Ramadan begins.' },
+    { question: 'When should I leave Makkah for my flight after Eid?', answer: 'Leave your hotel about 5.5 to 6 hours before an international flight from Jeddah, and about 6.5 to 7 hours in the days after Eid. Avoid Eid morning, and book the ride before Ramadan begins.' },
     { question: 'Are taxi fares higher at Eid?', answer: 'Street prices can rise. Ahsas Cab fares stay the same all year.' },
     { question: 'Is it a good idea to travel from Makkah to Madinah on Eid day?', answer: 'No. Travel on the morning of day 2 or 3 of Eid, and allow about 5 hours for the drive.' },
     { question: 'What if Eid moves by a day and my ride is booked?', answer: 'Your ride stays on the date and time you booked. If you want it moved because of the new Eid date, message us and we change it at no charge.' },
@@ -109,8 +109,8 @@ export default function EidEventPage() {
                 <ShortAnswer>
                     Eid al Fitr 1448 is expected on {R.eid}, with the moon expected to be announced on the evening of Monday 8 March. The date
                     can move by a day: in 2026, the crescent was not seen on the expected evening and Eid came a day later. Do not plan car rides
-                    near the Haram on Eid night or Eid morning. For flights home, leave your Makkah hotel 4 to 5 hours before an international
-                    departure, keeping to the 5 hour end after Eid, and book that ride before Ramadan begins. With Ahsas Cab, the fares stay the
+                    near the Haram on Eid night or Eid morning. For flights home, leave your Makkah hotel about 5.5 to 6 hours before an international
+                    departure, or about 6.5 to 7 hours in the days after Eid, and book that ride before Ramadan begins. With Ahsas Cab, the fares stay the
                     same at Eid, and you pay after the ride.
                 </ShortAnswer>
                 <p className="text-sm text-slate-500">

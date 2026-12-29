@@ -21,7 +21,7 @@ const ROUTE_NOTES = [
     },
     {
         title: 'Makkah to Jeddah Airport: when to leave your hotel',
-        text: 'Leave your Makkah hotel at least 4 to 4.5 hours before an international flight. The drive is 60 to 90 minutes, and airlines usually ask international passengers to check in about 3 hours before departure (check with your airline). After Jumu\'ah and in Ramadan, add another 30 minutes.',
+        text: 'Leave your Makkah hotel about 5.5 to 6 hours before an international flight. The drive is 60 to 90 minutes, plus time to leave the Haram area, and Jeddah Airport asks passengers to arrive at least 4 hours, and not more than 6 hours, before departure. In Ramadan, Eid and the busiest weeks, leave about 6.5 to 7 hours before.',
     },
     {
         title: 'Makkah to Taif and back',
