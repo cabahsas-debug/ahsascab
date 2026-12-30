@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, Phone, User, ArrowRight, Car, Navigation, Clock, CheckCircle, Bus, Mail, MapPin, PlaneLanding, PlaneTakeoff, Building2, ShieldCheck, HeartHandshake, CreditCard, Headphones } from 'lucide-react';
+import { Calendar, Phone, User, ArrowRight, Car, Clock, CheckCircle, Bus, Mail, MapPin, ShieldCheck, HeartHandshake, CreditCard } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import SearchableSelect from '@/components/ui/SearchableSelect';
@@ -52,7 +52,6 @@ const SkeletonLoader = () => (
 
 const QuickBookingForm = ({
     title,
-    subtitle,
     className = '',
     variant = 'default',
     initialRoutes,
@@ -71,7 +70,9 @@ const QuickBookingForm = ({
     // Use initial data if provided, otherwise fallback to context
     const routes = initialRoutes || contextRoutes;
     const vehicles = initialVehicles ? attachIcons(initialVehicles) : contextVehicles;
-    const isLoading = (initialRoutes && initialVehicles) ? false : contextLoading;
+    // The context starts with the default routes and vehicles, so render the form at once and let the
+    // fetched prices fill in later. Swapping a skeleton for the form after load shifted the layout (CLS).
+    const isLoading = (initialRoutes && initialVehicles) ? false : contextLoading && routes.length === 0;
 
 
     const [formData, setFormData] = useState({
@@ -139,17 +140,7 @@ const QuickBookingForm = ({
         }
     }, [formData.pickup, formData.dropoff, routes, errors.routeId]);
 
-    // Filter routes to include all available routes
-    const filteredRoutes = routes;
-
-    // Enhanced Dropdown Data Preparation
-    const routeOptions = [
-        ...filteredRoutes.map(r => ({ value: r.id, label: r.name })),
-        { value: 'custom', label: 'Other / Custom Route' }
-    ];
-
     const vehicleOptions = vehicles.map(vehicle => {
-        let priceDisplay = '';
         let originalPriceDisplay = '';
         let discountAppliedDisplay = 0;
         let finalPrice = 0;
@@ -157,9 +148,6 @@ const QuickBookingForm = ({
         if (formData.routeId && formData.routeId !== 'custom') {
             const { price, originalPrice, discountApplied } = calculatePrice(formData.routeId, vehicle.id);
             if (price > 0) {
-                // priceDisplay = ` - ${price} SAR${discountApplied > 0 ? ' (Offer)' : ''}`;
-                // We'll handle display in custom renderer, but keep label simple for the input text
-                priceDisplay = `${price} SAR`;
                 finalPrice = price;
                 originalPriceDisplay = originalPrice > price ? `${originalPrice}` : '';
                 discountAppliedDisplay = discountApplied;
@@ -179,42 +167,6 @@ const QuickBookingForm = ({
             isVip: vehicle.name.includes('GMC')
         };
     });
-
-    // Update Pickup/Dropoff when Route changes
-    const handleRouteChange = (e: { target: { name?: string; value: string } } | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const routeId = e.target.value;
-
-        let newPickup = formData.pickup;
-        let newDropoff = formData.dropoff;
-
-        if (routeId === 'custom') {
-            // If custom, clear fields or keep as is? Let's clear to let user type fresh or keep if they switched back
-            // Keeping them empty is safer for "Custom" feeling
-            newPickup = '';
-            newDropoff = '';
-        } else {
-            const selectedRoute = routes.find(r => r.id === routeId);
-            if (selectedRoute) {
-                // Use same split logic as auto-detect for consistency
-                const parts = selectedRoute.name.split(/\u2192|\u2194| to /);
-                if (parts.length >= 2) {
-                    newPickup = parts[0].trim();
-                    newDropoff = parts[1].trim();
-                } else {
-                    newDropoff = selectedRoute.name;
-                }
-            }
-        }
-
-        setFormData(prev => ({
-            ...prev,
-            routeId,
-            pickup: newPickup,
-            dropoff: newDropoff
-        }));
-
-        if (errors.routeId) setErrors(prev => ({ ...prev, routeId: '' }));
-    };
 
     const handleChange = (e: { target: { name: string; value: string } } | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -545,7 +497,6 @@ const QuickBookingForm = ({
                                         id="qb-vehicle" name="vehicleId"
                                         value={formData.vehicleId}
                                         onChange={handleChange}
-                                        // @ts-ignore
                                         options={vehicleOptions}
                                         placeholder="Select Vehicle"
                                         className="w-full bg-slate-50 border border-slate-200 rounded-xl text-xs !py-2 shadow-sm text-navy placeholder-white/50 backdrop-blur-md h-[40px]"
