@@ -11,6 +11,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { GOOGLE_RATING } from '@/data/home-content';
+import { BLOG_PATHS } from '@/data/blog-guides';
 import {
     ARABIC, BACK, CAR_VS_TRAIN, CARS, COMPARE, DROP_AREAS, F, FAMILY_NOTES, FARE_TABLE, JMD_FAQS, NIGHT_TIMELINE, OTHER_ROUTES,
     QUICK_FACTS, TERMINALS, TIPS, TRIP_PLAN, TRIP_TOTAL, TRUST, USD,
@@ -91,7 +92,7 @@ export default function JeddahAirportToMadinahPage() {
             <Hero
                 title={`Jeddah Airport to Madinah Hotel Taxi: Fixed Fare From SAR ${F.camry}`}
                 titleClassName="text-3xl md:text-5xl lg:text-6xl"
-                subtitle={`Landing in Jeddah but starting your Umrah in Madinah? Ahsas Cab meets you at Jeddah arrivals and drives you straight to your hotel near Masjid an Nabawi, about 420 km, for one fixed price per car. A Camry costs SAR ${F.camry}, about USD ${USD.camry}, paid after the ride.`}
+                subtitle={`Landing in Jeddah but starting your Umrah in Madinah? Ahsas Cab meets you at Jeddah arrivals and drives you straight to your hotel near Masjid an Nabawi, about 400 to 420 km, for one fixed price per car. A Camry costs SAR ${F.camry}, about USD ${USD.camry}, paid after the ride.`}
                 bgImage={HERO_IMAGE}
                 ctaText="Get my fixed fare on WhatsApp"
                 ctaLink={WHATSAPP}
@@ -194,7 +195,7 @@ export default function JeddahAirportToMadinahPage() {
             <Section id="road" tone="muted">
                 <SectionHeading
                     title="The Road From Jeddah Airport to Madinah"
-                    intro="The drive is about 420 km of wide desert highway north from Jeddah, and most of it has light traffic. In a car it takes about 4 to 5 hours, including one rest stop. Your driver keeps to the speed limits and takes a break whenever you ask."
+                    intro="The drive is about 400 to 420 km of wide desert highway north from Jeddah, and most of it has light traffic. In a car it takes about 4 to 5 hours, including one rest stop. Your driver keeps to the speed limits and takes a break whenever you ask."
                 />
                 <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
                     <div className="space-y-8">
@@ -265,7 +266,7 @@ export default function JeddahAirportToMadinahPage() {
             <Section id="cars">
                 <SectionHeading
                     title="Which Car for a 4 Hour Drive?"
-                    intro="On a short city ride you can squeeze in. On a 420 km highway trip after a long flight, comfort matters. Choose a car with room to stretch, not only enough seats."
+                    intro="On a short city ride you can squeeze in. On a 400 km highway trip after a long flight, comfort matters. Choose a car with room to stretch, not only enough seats."
                 />
                 <DataTable
                     caption="Cars for the Jeddah Airport to Madinah drive"
@@ -284,6 +285,13 @@ export default function JeddahAirportToMadinahPage() {
                 <SectionHeading title="Car vs Haramain Train vs Bus vs Flight" />
                 <DataTable caption="Private car, train, bus and flight compared" headers={['Point', 'Ahsas Cab private car', 'Haramain train', 'Northwest bus', 'Domestic flight']} rows={COMPARE} stickyFirstColumn />
                 <p className="mt-3 text-sm text-slate-500">Train and bus fares change by date and class. Check sar.hhr.sa and the bus company&apos;s site before you travel.</p>
+                <p className={`mt-4 ${prose}`}>
+                    Full comparison by group size and bags:{' '}
+                    <Link href={BLOG_PATHS.jeddahMadinahOptions} className={link}>Jeddah Airport to Madinah: train, car, bus or flight</Link>. For the
+                    drive itself, stops and a landing time planner, see{' '}
+                    <Link href={BLOG_PATHS.jeddahMadinahRoad} className={link}>Jeddah Airport to Madinah by road</Link>. Not sure which city should come first? See{' '}
+                    <Link href={BLOG_PATHS.madinahOrMakkahFirst} className={link}>Madinah first or Makkah first</Link>.
+                </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                     <QA q="Is the Haramain train cheaper than a taxi to Madinah?">
                         For one person, yes. For a family of four, four economy tickets cost about SAR 560 to 600, plus a taxi from Madinah
@@ -373,7 +381,7 @@ export default function JeddahAirportToMadinahPage() {
                     <DataTable caption="Ahsas Cab trust points" headers={['Ahsas Cab', 'Details']} rows={TRUST} stickyFirstColumn />
                     <p className={prose}>
                         Guests in our Google reviews most often mention punctual, polite drivers, comfortable trips and clean cars. On a
-                        420 km drive, that comfort is what you will remember.
+                        400 km drive, that comfort is what you will remember.
                     </p>
                 </div>
                 <div className="mt-10">
