@@ -100,7 +100,7 @@ export const TIPS = [
 ];
 
 export const COMPARE = [
-    ['Price', `SAR ${F.camry} per car`, 'From about SAR 34 per person, economy', 'About SAR 120 to 200 reported', 'About SAR 35 per person reported'],
+    ['Price', `SAR ${F.camry} per car`, 'About SAR 40 to 70 per person, economy', 'About SAR 120 to 200 reported', 'About SAR 35 per person reported'],
     ['Hotel pickup', 'Yes, at your lobby', 'No, you travel to Makkah station in Al Rusayfah', 'Yes, if the app can reach your street', 'No'],
     ['Time on the move', 'About 1 hour 30 minutes', '35 to 50 minutes on the train, plus the ride to the station and waiting', 'About 1 hour 30 minutes', '1 hour 30 minutes or more with stops'],
     ['Drop point', 'Your terminal door', 'The airport train station', 'Your terminal', 'A set airport stop'],

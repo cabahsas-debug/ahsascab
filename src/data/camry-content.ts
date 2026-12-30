@@ -73,10 +73,10 @@ export const GROUP_SIZES = [1, 2, 3, 4].map((n) => {
 });
 
 export const TRAIN_VS_CAR = [
-    ['Jeddah Airport to Makkah, 2 people', 'SAR 68, plus a taxi from the Makkah station in Al Rusayfah', `SAR ${C.jedMak}, hotel door`],
-    ['Jeddah Airport to Makkah, 4 people', 'SAR 136, plus a taxi from the station', `SAR ${C.jedMak}, hotel door`],
-    ['Jeddah Airport to Madinah, 2 people', 'SAR 276 to 300, plus a taxi from Madinah station', `SAR ${C.jedMad}, hotel door`],
-    ['Jeddah Airport to Madinah, 4 people', 'SAR 552 to 600, plus a taxi from Madinah station', `SAR ${C.jedMad}, hotel door`],
+    ['Jeddah Airport to Makkah, 2 people', 'About SAR 80 to 140, plus a taxi from the Makkah station in Al Rusayfah', `SAR ${C.jedMak}, hotel door`],
+    ['Jeddah Airport to Makkah, 4 people', 'About SAR 160 to 280, plus a taxi from the station', `SAR ${C.jedMak}, hotel door`],
+    ['Jeddah Airport to Madinah, 2 people', 'About SAR 280 to 300, plus a taxi from Madinah station', `SAR ${C.jedMad}, hotel door`],
+    ['Jeddah Airport to Madinah, 4 people', 'About SAR 560 to 600, plus a taxi from Madinah station', `SAR ${C.jedMad}, hotel door`],
 ];
 
 export const SPECS = [

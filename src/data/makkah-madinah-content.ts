@@ -48,11 +48,11 @@ export const FARES = [
 ];
 
 export const TRAIN_VS_CAR = [
-    ['2 people', '240 to 300', 'Taxi to Al Rusaifah station and from Madinah station', 'Camry, 400 to 460'],
-    ['4 people', '480 to 600', 'Two station rides, one bag each', 'Camry, 400 to 460'],
-    ['5 people', '600 to 750', 'Two station rides, often two cars each time', 'Staria, 550 to 600'],
-    ['7 people', '840 to 1,050', 'Two station rides in two cars', 'Staria or GMC, 550 to 1,100'],
-    ['11 people', '1,320 to 1,650', 'Group transfers at both stations', 'Hiace, 600 to 700'],
+    ['2 people', '290 to 380', 'Taxi to Al Rusaifah station and from Madinah station', 'Camry, 400 to 460'],
+    ['4 people', '580 to 760', 'Two station rides, one bag each', 'Camry, 400 to 460'],
+    ['5 people', '725 to 950', 'Two station rides, often two cars each time', 'Staria, 550 to 600'],
+    ['7 people', '1,015 to 1,330', 'Two station rides in two cars', 'Staria or GMC, 550 to 1,100'],
+    ['11 people', '1,595 to 2,090', 'Group transfers at both stations', 'Hiace, 600 to 700'],
 ];
 
 export const STANDS = [
@@ -100,7 +100,7 @@ export const MIQAT_STEPS = [
 
 export const MODES = [
     ['Time on the move', '4 to 5 hours', 'About 2 hours 15 minutes', '5.5 to 6 hours'],
-    ['Price', 'One fare per car', 'About SAR 120 to 150 economy per seat', 'About SAR 30 to 170 per seat, by class'],
+    ['Price', 'One fare per car', 'About SAR 145 to 190 economy per seat', 'About SAR 30 to 170 per seat, by class'],
     ['Start point', 'Your Makkah hotel', 'Makkah station, Al Rusaifah, about 6 km from the Haram', 'Jarwal or Al Haram bus station'],
     ['End point', 'Your Madinah hotel', 'Madinah station, about 9 km from the city centre', 'Madinah bus station'],
     ['Luggage', 'Whatever fits the car', 'One suitcase up to 25 kg plus one hand bag', 'Hold luggage, limits vary'],

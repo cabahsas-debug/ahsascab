@@ -220,7 +220,7 @@ export default function UmrahTaxiServicePage() {
                         <SubHeading>Jeddah Airport to Madinah</SubHeading>
                         <p className={prose}>
                             If your Umrah starts with Madinah, you can ride straight from Jeddah arrivals to your Madinah hotel. That costs
-                            SAR {P.jedMad} in a Camry, and the drive is about 420 km.
+                            SAR {P.jedMad} in a Camry, and the drive is about 400 to 420 km.
                         </p>
                     </Card>
                     <Card>

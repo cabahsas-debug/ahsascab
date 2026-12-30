@@ -74,8 +74,8 @@ export const FLEET = [
 ];
 
 export const COMPARE = [
-    ['Jeddah Airport to Makkah', `SAR ${P.jedMak.camry} per car`, 'From about SAR 34 per person, economy', 'About SAR 35 per person', 'SAR 117 to 200 reported, airport taxis ask SAR 250 to 350'],
-    ['Makkah to Madinah', `SAR ${P.makMad.camry} per car`, 'From about SAR 150 per person, economy', 'SAR 50 to 110 per person', 'Rarely available'],
+    ['Jeddah Airport to Makkah', `SAR ${P.jedMak.camry} per car`, 'About SAR 40 to 70 per person, economy', 'About SAR 35 per person', 'SAR 117 to 200 reported, airport taxis ask SAR 250 to 350'],
+    ['Makkah to Madinah', `SAR ${P.makMad.camry} per car`, 'About SAR 145 to 190 per person, economy', 'SAR 50 to 110 per person', 'Rarely available'],
     ['Time, Makkah to Madinah', '4 to 5 hours', 'About 2 hours 20 minutes', '6 to 8 hours', 'Varies'],
     ['Door to door', 'Yes', 'No, station to station', 'No', 'Yes'],
     ['Large luggage', 'Yes', 'Limited', 'Yes', 'Depends on car'],

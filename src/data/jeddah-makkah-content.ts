@@ -96,10 +96,10 @@ export const ARABIC = [
 ];
 
 export const TRAIN_VS_CAR = [
-    ['1 person', '69', '40 to 60', '109 to 129', `Camry, ${P.camry}`],
-    ['2 people', '138', '40 to 60', '178 to 198', `Camry, ${P.camry}`],
-    ['4 people', '276', '40 to 60', '316 to 336', `Camry, ${P.camry}`],
-    ['6 people', '414', '80 to 120, two cars', '494 to 534', `Staria, ${P.staria}`],
+    ['1 person', '40 to 70', '40 to 60', '80 to 130', `Camry, ${P.camry}`],
+    ['2 people', '80 to 140', '40 to 60', '120 to 200', `Camry, ${P.camry}`],
+    ['4 people', '160 to 280', '40 to 60', '200 to 340', `Camry, ${P.camry}`],
+    ['6 people', '240 to 420', '80 to 120, two cars', '320 to 540', `Staria, ${P.staria}`],
 ];
 
 export const BUS_NOTES = [
@@ -110,7 +110,7 @@ export const BUS_NOTES = [
 ];
 
 export const COMPARE = [
-    ['Price', `From SAR ${P.camry} per car, fixed`, 'About SAR 69 per seat, economy', 'About SAR 40 to 60 per seat', 'Changes with demand'],
+    ['Price', `From SAR ${P.camry} per car, fixed`, 'About SAR 40 to 70 per seat, economy', 'About SAR 40 to 60 per seat', 'Changes with demand'],
     ['Time', '1 to 1.5 hours', 'About 54 minutes plus station transfer', 'About 1 hour 25 minutes plus wait', '1 to 1.5 hours plus wait for a car'],
     ['Pickup', 'Arrivals hall, any terminal', 'Terminal 1 only', 'Terminal 1 ground floor', 'Pickup zone outside'],
     ['Drop', 'Your hotel door', 'Al Rusaifah, about 6 km from the Haram', 'Jarwal bus station', 'Your hotel'],
