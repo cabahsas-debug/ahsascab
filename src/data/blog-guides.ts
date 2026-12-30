@@ -16,6 +16,9 @@ export const BLOG_PATHS = {
     leaveMakkahJeddah: '/blog/when-to-leave-makkah-for-jeddah-airport',
     jeddahZamzamLuggage: '/blog/jeddah-airport-zamzam-luggage-rules',
     jeddahStopover: '/blog/jeddah-stopover-before-flight-al-balad-corniche',
+    jeddahMadinahOptions: '/blog/jeddah-airport-to-madinah-train-car-bus-or-flight',
+    jeddahMadinahRoad: '/blog/jeddah-airport-to-madinah-by-road',
+    madinahOrMakkahFirst: '/blog/madinah-first-or-makkah-first-umrah-route',
 } as const;
 
 export const BLOG_AUTHOR = 'Usman';
@@ -24,6 +27,7 @@ const DEC_26 = { iso: '2026-12-26', label: '26 December 2026' };
 const DEC_27 = { iso: '2026-12-27', label: '27 December 2026' };
 const DEC_28 = { iso: '2026-12-28', label: '28 December 2026' };
 const DEC_29 = { iso: '2026-12-29', label: '29 December 2026' };
+const DEC_30 = { iso: '2026-12-30', label: '30 December 2026' };
 
 export interface BlogGuide {
     slug: string;
@@ -44,6 +48,48 @@ export interface BlogGuide {
 const slugOf = (path: string) => path.replace('/blog/', '');
 
 export const BLOG_GUIDES: BlogGuide[] = [
+    {
+        slug: slugOf(BLOG_PATHS.jeddahMadinahOptions),
+        title: 'Jeddah Airport to Madinah: Haramain Train vs Car vs Bus vs Flight, Which Is Best?',
+        excerpt: 'Train from the airport, bus, a domestic flight or a car to your hotel? Real cost by group size, door to door time and the train luggage limit.',
+        category: 'Guide',
+        date: DEC_30.iso,
+        dateLabel: DEC_30.label,
+        readTime: '10 min read',
+        image: '/images/real/staria-hotel-entrance.webp',
+        imageSize: { width: 900, height: 1200 },
+        alt: 'Ahsas Cab Hyundai Staria at a hotel entrance after the drive from Jeddah Airport',
+        author: BLOG_AUTHOR,
+        tags: ['Jeddah Airport', 'Madinah', 'Haramain Train', 'Airport Transfer'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.jeddahMadinahRoad),
+        title: 'Jeddah Airport to Madinah by Road: Distance, Drive Time, Stops and What to Expect',
+        excerpt: 'About 410 km and 4 to 5 hours door to door: the route, prayer stops, night or day driving, a landing time planner and fares by car.',
+        category: 'Travel Tips',
+        date: DEC_30.iso,
+        dateLabel: DEC_30.label,
+        readTime: '10 min read',
+        image: '/images/real/gmc-yukon-highway-petrol-stop.webp',
+        imageSize: { width: 1000, height: 1333 },
+        alt: 'Ahsas Cab GMC Yukon at a highway petrol stop on the road to Madinah',
+        author: BLOG_AUTHOR,
+        tags: ['Jeddah to Madinah', 'Road Trip', 'Drive Time', 'Umrah Taxi'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.madinahOrMakkahFirst),
+        title: 'Madinah First or Makkah First After Landing in Jeddah? Route Plans, Ihram and Costs',
+        excerpt: 'Both plans side by side: when you wear Ihram, how tired you are for Umrah, time on the road and the full taxi cost for each car.',
+        category: 'Guide',
+        date: DEC_30.iso,
+        dateLabel: DEC_30.label,
+        readTime: '10 min read',
+        image: '/images/real/staria-side.webp',
+        imageSize: { width: 1400, height: 841 },
+        alt: 'Ahsas Cab Hyundai Staria ready for the ride from Jeddah Airport to Madinah or Makkah',
+        author: BLOG_AUTHOR,
+        tags: ['Umrah Route', 'Madinah First', 'Makkah First', 'Ihram'],
+    },
     {
         slug: slugOf(BLOG_PATHS.leaveMakkahJeddah),
         title: 'When to Leave Makkah for Jeddah Airport: Departure Time Guide by Flight, Terminal and Season',
@@ -224,4 +270,6 @@ export const REPLACED_BLOG_SLUGS = new Set([
     'makkah-to-madinah-road-trip-guide-2025',
     'best-3-city-umrah-itinerary-jeddah-makkah-madinah',
     'madinah-airport-pickup-and-drop-reliable-affordable-airport-transfer-service',
+    'jeddah-to-madinah-transport-service-comfortable-hassle-free-travel',
+    'jeddah-to-madinah-taxi',
 ]);

@@ -121,6 +121,16 @@ const nextConfig: NextConfig = {
         destination: '/blog/landing-at-madinah-airport-for-umrah',
         permanent: true,
       },
+      {
+        source: '/blog/jeddah-to-madinah-transport-service-comfortable-hassle-free-travel',
+        destination: '/blog/jeddah-airport-to-madinah-train-car-bus-or-flight',
+        permanent: true,
+      },
+      {
+        source: '/blog/jeddah-to-madinah-taxi',
+        destination: '/blog/jeddah-airport-to-madinah-by-road',
+        permanent: true,
+      },
       // Old footer links that never had a page
       {
         source: '/services/jeddah-makkah-taxi',
