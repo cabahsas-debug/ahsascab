@@ -66,7 +66,7 @@ export const ROUTES = [
     ['Jeddah airport (KAIA) to Makkah hotel', 'about 100 km', '1 h 15 min', 'up to 2 h before iftar', ...VEH.map((v) => `SAR ${num(jedMak[v])}`)],
     ['Makkah to Madinah', 'about 450 km', '4 h 30 min', '5 h 30 min', ...quote('Quote on WhatsApp')],
     ['Madinah airport to Masjid an Nabawi hotels', 'about 20 km', '25 min', '45 min', ...quote('Quote')],
-    ['Madinah to Jeddah airport', 'about 420 km', '4 h 15 min', '5 h', ...quote('Quote')],
+    ['Madinah to Jeddah airport', 'about 400 to 420 km', '4 h 15 min', '5 h', ...quote('Quote')],
     ['Makkah hotel to Haram drop point', '2 to 10 km', '10 to 20 min', '30 to 60 min', ...hourlyRow],
     ['Makkah to Taif', 'about 90 km via Al Hada', '1 h 30 min', '2 h', ...quote('Quote')],
     ['Makkah Ziyarah (Hira, Thawr, Mina, Arafat)', 'city loop', '2 to 3 h', '3 h', ...hourlyRow],

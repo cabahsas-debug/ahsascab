@@ -23,7 +23,7 @@ export const USD = { camry: usd(F.camry), hiace: usd(F.hiace) };
 
 export const QUICK_FACTS = [
     ['Fare', `From SAR ${F.camry} per car (Camry), fixed`],
-    ['Distance', 'About 420 km'],
+    ['Distance', 'About 400 to 420 km'],
     ['Drive time', 'About 4 to 5 hours with one rest stop'],
     ['Pickup', 'Arrivals exit at Terminal 1, Terminal 4 or the Hajj and Umrah Terminal'],
     ['Drop', 'Your hotel door in the Central Area or any Madinah district'],
@@ -150,7 +150,7 @@ export const OTHER_ROUTES = [
 ];
 
 export const JMD_FAQS: FaqItem[] = [
-    { question: 'How far is Madinah from Jeddah Airport?', answer: 'About 420 km. By car it takes about 4 to 5 hours to a hotel near Masjid an Nabawi, including one rest stop.' },
+    { question: 'How far is Madinah from Jeddah Airport?', answer: 'About 400 to 420 km. By car it takes about 4 to 5 hours to a hotel near Masjid an Nabawi, including one rest stop.' },
     { question: 'Is the fare per person or per car?', answer: `Per car. Four people in a Camry pay SAR ${F.camry} together, SAR ${F.camry / 4} each.` },
     { question: 'Can I go straight to Madinah after landing at night?', answer: 'Yes. Drivers meet flights at any hour, and WhatsApp bookings are answered around the clock.' },
     { question: 'Do I need to wear Ihram if I go to Madinah first?', answer: 'Not if your plan is Madinah first. You can make Ihram at Dhul Hulayfah when you later leave Madinah for Makkah. If you plan Umrah straight from Jeddah, wear Ihram on the plane.' },

@@ -301,7 +301,7 @@ export default function JeddahAirportTransferPage() {
                         <p className={prose}>
                             The airport station sits inside Terminal 1. Walk straight out of arrivals, past the aquarium, and the station is
                             ahead of you. Trains reach Makkah station in Al Rusaifah, which Gulf News places about 6 km from the Grand Mosque.
-                            Economy fares are listed at SAR 69, with business at SAR 109.25 (KSA Expats). Children get 50% off economy. The
+                            Economy fares are about SAR 40 to 70 a seat, depending on the date, and business costs more. Children get 50% off economy. The
                             train does not run from the Hajj Terminal or the North Terminal.
                         </p>
                     </Card>
@@ -324,7 +324,7 @@ export default function JeddahAirportTransferPage() {
                 </div>
                 <div className="mt-10">
                     <SubHeading>Train or Taxi: Which Costs Less for Your Group?</SubHeading>
-                    <DataTable caption="Train versus private car cost by group size" headers={['Group', 'Train seats at SAR 69', 'Plus station taxi', 'Total by train', 'One private car']} rows={TRAIN_VS_CAR} stickyFirstColumn />
+                    <DataTable caption="Train versus private car cost by group size" headers={['Group', 'Train seats at about SAR 40 to 70', 'Plus station taxi', 'Total by train', 'One private car']} rows={TRAIN_VS_CAR} stickyFirstColumn />
                     <p className={`mt-4 ${prose}`}>From 3 people up, one car usually costs less than the train, and it starts at arrivals and ends at your door.</p>
                 </div>
             </Section>

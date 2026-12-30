@@ -207,7 +207,7 @@ export default function MakkahMadinahTaxiPage() {
                     <SubHeading>Taxi or Train: What Does Each Group Really Pay?</SubHeading>
                     <p className={`mb-4 ${prose}`}>
                         The train is priced per seat, so the bigger your group, the better a single car looks. The table uses economy
-                        train seats at about SAR 120 to 150 (Rome2Rio) and the market car ranges above.
+                        train seats at about SAR 145 to 190, depending on the date, and the market car ranges above.
                     </p>
                     <DataTable caption="Train versus private car cost by group size" headers={['Group size', 'Train seats only (SAR)', 'Plus on the train', 'One private car (SAR)']} rows={TRAIN_VS_CAR} stickyFirstColumn />
                     <p className={`mt-4 ${prose}`}>

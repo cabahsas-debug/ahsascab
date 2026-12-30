@@ -33,8 +33,8 @@ export default function GuideSection() {
                 </Card>
                 <Card>
                     <SubHeading>Makkah to Madinah by road or by train</SubHeading>
-                    <p className="leading-relaxed">The Haramain train runs Makkah to Madinah in about 2 hours 20 minutes, with Economy fares from SAR 162 before VAT. Each passenger may carry one bag up to 25 kg and one hand item. You will also need a taxi at each end, from your Makkah hotel to Rusaifah and from Madinah station to your hotel.</p>
-                    <p className="mt-3 leading-relaxed">For a family of five, compare five train tickets plus two taxis against one car from door to door. The car takes longer but needs no bag limits, no platform walking and no second taxi. Five Economy train tickets at SAR 162 or more each come to at least SAR 810 before VAT, plus a taxi at each end. A 7 seat Staria from your Makkah hotel to your Madinah hotel costs SAR 400 for the whole family.</p>
+                    <p className="leading-relaxed">The Haramain train runs Makkah to Madinah in about 2 hours 20 minutes, with Economy fares of about SAR 145 to 190 a seat, depending on the date. Each passenger may carry one bag up to 25 kg and one hand item. You will also need a taxi at each end, from your Makkah hotel to Rusaifah and from Madinah station to your hotel.</p>
+                    <p className="mt-3 leading-relaxed">For a family of five, compare five train tickets plus two taxis against one car from door to door. The car takes longer but needs no bag limits, no platform walking and no second taxi. Five Economy train tickets at about SAR 145 to 190 each come to about SAR 725 to 950, plus a taxi at each end. A 7 seat Staria from your Makkah hotel to your Madinah hotel costs SAR 400 for the whole family.</p>
                 </Card>
             </div>
         </Section>

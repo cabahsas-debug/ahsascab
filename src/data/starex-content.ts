@@ -53,7 +53,7 @@ export const RIDE_TIMES = [
     ['Jeddah Airport to Makkah hotel', '100 km', '1 hour 15 minutes'],
     ['Makkah hotel to Jeddah Airport', '100 km', '1 hour 15 minutes, plus traffic near the Haram'],
     ['Makkah hotel to Madinah hotel', '450 km', '4 to 5 hours with one rest stop'],
-    ['Jeddah Airport to Madinah hotel', '420 km', '4 to 5 hours'],
+    ['Jeddah Airport to Madinah hotel', '400 to 420 km', '4 to 5 hours'],
     ['Madinah Airport to Masjid an Nabawi area', '20 km', '25 to 30 minutes'],
 ];
 
@@ -67,8 +67,8 @@ export const TRIP_TOTAL = tripLegs.reduce((s, [, f]) => s + f, 0);
 export const TRIP_TABLE = [...tripLegs.map(([leg, f]) => [leg, `SAR ${f}`]), ['Total', `SAR ${TRIP_TOTAL}`]];
 
 export const TRAIN_VS_VAN = [
-    ['Jeddah Airport to Makkah', 'SAR 34 a seat, about SAR 238 for seven, plus a taxi from the Makkah station in Al Rusayfah to your hotel', `SAR ${X.jedMak}, hotel door`],
-    ['Jeddah Airport to Madinah', 'SAR 138 to 150 a seat, about SAR 970 to 1,050 for seven, plus a taxi from Madinah station', `SAR ${X.jedMad}, hotel door`],
+    ['Jeddah Airport to Makkah', 'About SAR 40 to 70 a seat, about SAR 280 to 490 for seven, plus a taxi from the Makkah station in Al Rusayfah to your hotel', `SAR ${X.jedMak}, hotel door`],
+    ['Jeddah Airport to Madinah', 'About SAR 140 to 150 a seat, about SAR 980 to 1,050 for seven, plus a taxi from Madinah station', `SAR ${X.jedMad}, hotel door`],
 ];
 
 export const SPECS = [

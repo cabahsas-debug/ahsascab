@@ -167,7 +167,7 @@ export default function GroupFlightsPage() {
                         <SubHeading>Option 4: The Early Group Takes the Train</SubHeading>
                         <p className={prose}>
                             If the first group travels light, the Haramain train from the airport station in Terminal 1 reaches Makkah in about 45
-                            minutes, for about SAR 34 a seat in economy. They then need a ride from Makkah station in Al Rusayfah to the hotel.
+                            minutes, for about SAR 40 to 70 a seat in economy. They then need a ride from Makkah station in Al Rusayfah to the hotel.
                             This works for one or two people, not for elders with heavy bags.
                         </p>
                     </Card>

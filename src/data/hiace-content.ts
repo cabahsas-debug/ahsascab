@@ -68,8 +68,8 @@ export const GROUP_SIZES = [8, 9, 10, 11].map((n) => [`${n} people`, `${per(H.je
 export const GROUP_HEADERS = ['Group size', `Jeddah Airport to Makkah (SAR ${H.jedMak})`, `Whole Umrah (${sar(TRIP_TOTAL)})`];
 
 export const TRAIN_VS_VAN = [
-    ['Jeddah Airport to Makkah', 'SAR 34 a seat, about SAR 374 for eleven, plus taxis from the Makkah station in Al Rusayfah', `SAR ${H.jedMak}, hotel door`],
-    ['Jeddah Airport to Madinah', 'SAR 138 to 150 a seat, about SAR 1,518 to 1,650 for eleven, plus taxis from Madinah station', `SAR ${H.jedMad}, hotel door`],
+    ['Jeddah Airport to Makkah', 'About SAR 40 to 70 a seat, about SAR 440 to 770 for eleven, plus taxis from the Makkah station in Al Rusayfah', `SAR ${H.jedMak}, hotel door`],
+    ['Jeddah Airport to Madinah', 'About SAR 140 to 150 a seat, about SAR 1,540 to 1,650 for eleven, plus taxis from Madinah station', `SAR ${H.jedMad}, hotel door`],
 ];
 
 export const SPECS = [
@@ -117,7 +117,7 @@ export const RIDE_TIMES = [
     ['Jeddah Airport to Makkah hotel', '100 km', '1 hour 15 minutes'],
     ['Makkah hotel to Jeddah Airport', '100 km', '1 hour 15 minutes, plus traffic near the Haram'],
     ['Makkah hotel to Madinah hotel', '450 km', '4 to 5 hours with one rest stop'],
-    ['Jeddah Airport to Madinah hotel', '420 km', '4 to 5 hours'],
+    ['Jeddah Airport to Madinah hotel', '400 to 420 km', '4 to 5 hours'],
     ['Madinah Airport to Masjid an Nabawi area', '20 km', '25 to 30 minutes'],
 ];
 

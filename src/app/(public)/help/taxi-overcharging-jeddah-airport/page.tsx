@@ -31,7 +31,7 @@ const FAIR = [
     ['Jeddah Airport to Makkah hotel, sedan', 'SAR 180 to 300', 'More than SAR 350 for a sedan'],
     ['Jeddah Airport to Makkah hotel, 7 seat van', 'SAR 250 to 400', 'Price quoted per person'],
     ['Jeddah Airport to Madinah hotel, sedan', 'SAR 400 to 500', 'More than SAR 600 for a sedan'],
-    ['Haramain train, Jeddah Airport to Makkah', 'SAR 34 a seat, economy', 'Buy only at the station or in the official app'],
+    ['Haramain train, Jeddah Airport to Makkah', 'About SAR 40 to 70 a seat, economy', 'Buy only at the station or in the official app'],
 ];
 
 const BY_GROUP = [
@@ -52,7 +52,7 @@ const WARNINGS = [
 const OPTIONS = [
     ['Official green taxi', 'Agree before you load bags', 'Yes', 'Sometimes'],
     ['Uber or Careem', 'Shown in the app', 'Yes', 'No'],
-    ['Haramain train', 'SAR 170 for five, plus a taxi from the station', 'No', 'No'],
+    ['Haramain train', 'About SAR 200 to 350 for five, plus a taxi from the station', 'No', 'No'],
     ['Ahsas Cab, Staria or Starex', `SAR ${vanJM} for the whole van`, 'Yes', 'No'],
     ['Unlicensed driver at the exit', 'Whatever he says', 'Maybe', 'Always'],
 ];
@@ -254,7 +254,7 @@ export default function OverchargingPage() {
                     <Card>
                         <SubHeading>Haramain Train</SubHeading>
                         <p className={prose}>
-                            From the station inside the Terminal 1 complex, the economy fare to Makkah is about SAR 34 a seat. It is cheap for
+                            From the station inside the Terminal 1 complex, the economy fare to Makkah is about SAR 40 to 70 a seat, depending on the date. It is cheap for
                             one or two people with light bags. You then need a second ride from the Makkah station in Al Rusayfah to your hotel.
                         </p>
                     </Card>
