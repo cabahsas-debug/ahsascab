@@ -74,7 +74,7 @@ export const FARES = [
     ['Makkah hotel to Jeddah airport', 'about 100 km', '1 h 15 min', ...Q, 'about SAR 250'],
     ['Makkah hotel to Madinah hotel', 'about 450 km', '4 h 30 min', ...Q, 'SAR 300 to 350 sedan, 400 to 500 van'],
     ['Madinah airport to Madinah hotel', 'about 20 km', '25 min', ...Q, 'SAR 150 to 200'],
-    ['Madinah hotel to Jeddah airport', 'about 420 km', '4 h 15 min', ...Q, 'SAR 400 to 500'],
+    ['Madinah hotel to Jeddah airport', 'about 400 to 420 km', '4 h 15 min', ...Q, 'SAR 400 to 500'],
     ['Makkah hotel to Haramain station (Rusaifah)', '5 to 8 km', '15 min', ...H, 'about SAR 100'],
     ["Makkah hotel to Masjid al Ji'ranah and back", 'about 25 km each way', '1 h 30 min with waiting', ...H, 'about SAR 200'],
     ['Hotel to hotel in the same city', '2 to 10 km', '10 to 30 min', ...H, 'from SAR 50'],

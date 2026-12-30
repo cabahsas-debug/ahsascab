@@ -32,7 +32,7 @@ const row = (route: string, distance: string, time: string, fares?: Record<FareV
 export const PRICE_ROWS = [
     row('Makkah, Haram area hotels', '90 to 100 km', '60 to 90 min', toMakkah),
     row('Makkah, Aziziyah and Shisha', '95 km', '70 to 90 min', toMakkah),
-    row('Madinah hotels', 'about 420 km', '4 to 5 hours', toMadinah),
+    row('Madinah hotels', 'about 400 to 420 km', '4 to 5 hours', toMadinah),
     row('Jeddah Corniche and Al Hamra', 'about 20 km', '25 to 35 min', toJeddahHotel),
     row('Al Balad (Old Jeddah)', 'about 25 km', '30 to 40 min', toJeddahHotel),
     row('Obhur resorts', 'about 30 km', '30 to 40 min', toJeddahHotel),
