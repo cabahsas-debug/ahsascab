@@ -303,7 +303,7 @@ export default function MadinahAirportTransferPage() {
                     <Card>
                         <SubHeading>Careem, Uber and Rehla</SubHeading>
                         <p className={prose}>
-                            App prices change with demand. Uber says UberXL fits up to 7 riders and about 3 suitcases, so families with
+                            App prices change with demand. Uber says UberXL fits up to 6 riders and about 3 suitcases, so families with
                             more bags often need a van.
                         </p>
                     </Card>
