@@ -82,38 +82,8 @@ const nextConfig: NextConfig = {
       },
       // Old blog posts replaced by newer guides on the same topic
       {
-        source: '/blog/private-taxi-vs-haramain-train-umrah',
-        destination: '/blog/jeddah-airport-to-makkah-train-bus-or-taxi',
-        permanent: true,
-      },
-      {
-        source: '/blog/jeddah-airport-makkah-transport-guide',
-        destination: '/blog/landing-at-jeddah-airport-for-umrah',
-        permanent: true,
-      },
-      {
-        source: '/blog/tips-for-umrah-with-elderly-parents',
-        destination: '/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair',
-        permanent: true,
-      },
-      {
-        source: '/blog/accessible-umrah-elderly-transport',
-        destination: '/blog/jeddah-airport-to-makkah-elderly-parents-wheelchair',
-        permanent: true,
-      },
-      {
         source: '/blog/best-way-to-travel-between-makkah-and-madinah-complete-transport-guide',
         destination: '/blog/makkah-to-madinah-train-bus-or-taxi',
-        permanent: true,
-      },
-      {
-        source: '/blog/makkah-to-madinah-road-trip-guide-2025',
-        destination: '/blog/makkah-to-madinah-train-bus-or-taxi',
-        permanent: true,
-      },
-      {
-        source: '/blog/best-3-city-umrah-itinerary-jeddah-makkah-madinah',
-        destination: '/blog/how-many-days-in-makkah-and-madinah',
         permanent: true,
       },
       {
