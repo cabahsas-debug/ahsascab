@@ -1,4 +1,7 @@
+import { restoredBlogPosts } from './restored-blog-posts';
+
 export const staticBlogPosts = [
+    ...restoredBlogPosts,
     {
         _id: 'static-new-year-2026',
         slug: 'planning-umrah-new-year-2026',
