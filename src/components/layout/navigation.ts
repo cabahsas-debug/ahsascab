@@ -65,6 +65,9 @@ export const navigationLinks: NavLink[] = [
             { href: BLOG_PATHS.jeddahMadinahOptions, label: 'Jeddah Airport to Madinah: Train, Car, Bus or Flight' },
             { href: BLOG_PATHS.jeddahMadinahRoad, label: 'Jeddah Airport to Madinah by Road' },
             { href: BLOG_PATHS.madinahOrMakkahFirst, label: 'Madinah First or Makkah First?' },
+            { href: BLOG_PATHS.bookUmrahTaxi, label: 'How to Book an Umrah Taxi' },
+            { href: BLOG_PATHS.taxiVsApps, label: 'Umrah Taxi vs Uber and Careem' },
+            { href: BLOG_PATHS.transportPlan, label: 'Complete Umrah Transport Plan' },
             { href: '/help', label: 'Travel Problems and Help' },
             { href: '/events', label: 'Ramadan, Eid and Hajj Season' },
         ]
