@@ -308,13 +308,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
 
 /** Old posts that were replaced by a newer guide on the same topic (301 in next.config.ts). */
 export const REPLACED_BLOG_SLUGS = new Set([
-    'private-taxi-vs-haramain-train-umrah',
-    'jeddah-airport-makkah-transport-guide',
-    'tips-for-umrah-with-elderly-parents',
-    'accessible-umrah-elderly-transport',
     'best-way-to-travel-between-makkah-and-madinah-complete-transport-guide',
-    'makkah-to-madinah-road-trip-guide-2025',
-    'best-3-city-umrah-itinerary-jeddah-makkah-madinah',
     'madinah-airport-pickup-and-drop-reliable-affordable-airport-transfer-service',
     'jeddah-to-madinah-transport-service-comfortable-hassle-free-travel',
     'jeddah-to-madinah-taxi',
