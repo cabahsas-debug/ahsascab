@@ -19,6 +19,9 @@ export const BLOG_PATHS = {
     jeddahMadinahOptions: '/blog/jeddah-airport-to-madinah-train-car-bus-or-flight',
     jeddahMadinahRoad: '/blog/jeddah-airport-to-madinah-by-road',
     madinahOrMakkahFirst: '/blog/madinah-first-or-makkah-first-umrah-route',
+    bookUmrahTaxi: '/blog/how-to-book-umrah-taxi-saudi-arabia',
+    taxiVsApps: '/blog/umrah-taxi-vs-uber-careem-airport-taxi',
+    transportPlan: '/blog/umrah-transport-plan-every-ride',
 } as const;
 
 export const BLOG_AUTHOR = 'Usman';
@@ -28,6 +31,7 @@ const DEC_27 = { iso: '2026-12-27', label: '27 December 2026' };
 const DEC_28 = { iso: '2026-12-28', label: '28 December 2026' };
 const DEC_29 = { iso: '2026-12-29', label: '29 December 2026' };
 const DEC_30 = { iso: '2026-12-30', label: '30 December 2026' };
+const DEC_31 = { iso: '2026-12-31', label: '31 December 2026' };
 
 export interface BlogGuide {
     slug: string;
@@ -48,6 +52,48 @@ export interface BlogGuide {
 const slugOf = (path: string) => path.replace('/blog/', '');
 
 export const BLOG_GUIDES: BlogGuide[] = [
+    {
+        slug: slugOf(BLOG_PATHS.bookUmrahTaxi),
+        title: 'How to Book an Umrah Taxi in Saudi Arabia: Step by Step Guide and What to Check',
+        excerpt: 'Five booking steps, the details to send, licence checks, red flags to avoid and fixed fares for every main Umrah route.',
+        category: 'Guide',
+        date: DEC_31.iso,
+        dateLabel: DEC_31.label,
+        readTime: '10 min read',
+        image: '/images/real/ahsas-cab-rate-list.webp',
+        imageSize: { width: 1100, height: 924 },
+        alt: 'Ahsas Cab rate list with fixed fares per car for every Umrah route',
+        author: BLOG_AUTHOR,
+        tags: ['Umrah Taxi', 'Booking', 'Licensed Taxi', 'Fares'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.taxiVsApps),
+        title: 'Umrah Taxi vs Uber, Careem and Airport Taxis in Saudi Arabia: Which Is Best for Pilgrims?',
+        excerpt: 'An honest ride by ride comparison: where an app is cheaper, where the airport taxi wins, and where a booked Umrah taxi is worth it.',
+        category: 'Guide',
+        date: DEC_31.iso,
+        dateLabel: DEC_31.label,
+        readTime: '10 min read',
+        image: '/images/real/camry-hotel-wide.webp',
+        imageSize: { width: 1400, height: 971 },
+        alt: 'Ahsas Cab Toyota Camry waiting outside a hotel for pilgrims',
+        author: BLOG_AUTHOR,
+        tags: ['Uber', 'Careem', 'Airport Taxi', 'Umrah Taxi'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.transportPlan),
+        title: 'Your Complete Umrah Transport Plan: Every Ride From Landing to Flying Home',
+        excerpt: 'Every ride of a typical Umrah trip, with timing, Ihram notes, ziyarat routes and the full taxi budget for each car.',
+        category: 'Travel Tips',
+        date: DEC_31.iso,
+        dateLabel: DEC_31.label,
+        readTime: '11 min read',
+        image: '/images/real/hiace-front.webp',
+        imageSize: { width: 1000, height: 1333 },
+        alt: 'Ahsas Cab Toyota Hiace ready for a full Umrah trip',
+        author: BLOG_AUTHOR,
+        tags: ['Umrah Transport', 'Itinerary', 'Ziyarat', 'Fares'],
+    },
     {
         slug: slugOf(BLOG_PATHS.jeddahMadinahOptions),
         title: 'Jeddah Airport to Madinah: Haramain Train vs Car vs Bus vs Flight, Which Is Best?',
@@ -272,4 +318,6 @@ export const REPLACED_BLOG_SLUGS = new Set([
     'madinah-airport-pickup-and-drop-reliable-affordable-airport-transfer-service',
     'jeddah-to-madinah-transport-service-comfortable-hassle-free-travel',
     'jeddah-to-madinah-taxi',
+    'how-to-get-a-taxi-in-saudi-arabia',
+    'best-taxi-apps-in-saudi-arabia',
 ]);

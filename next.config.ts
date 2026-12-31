@@ -131,6 +131,16 @@ const nextConfig: NextConfig = {
         destination: '/blog/jeddah-airport-to-madinah-by-road',
         permanent: true,
       },
+      {
+        source: '/blog/how-to-get-a-taxi-in-saudi-arabia',
+        destination: '/blog/how-to-book-umrah-taxi-saudi-arabia',
+        permanent: true,
+      },
+      {
+        source: '/blog/best-taxi-apps-in-saudi-arabia',
+        destination: '/blog/umrah-taxi-vs-uber-careem-airport-taxi',
+        permanent: true,
+      },
       // Old footer links that never had a page
       {
         source: '/services/jeddah-makkah-taxi',
