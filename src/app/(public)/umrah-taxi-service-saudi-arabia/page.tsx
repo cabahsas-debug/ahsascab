@@ -12,6 +12,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, ReviewCards, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { DRIVERS, GOOGLE_RATING } from '@/data/home-content';
+import { BLOG_PATHS } from '@/data/blog-guides';
 import {
     ARABIC, COMPARE, ESSENTIAL_CAMRY, FAMILY_SAVER, FARE_HEADERS, FARE_ROWS, FIRST_NIGHT, FLEET, LEG_GUIDES, P, PACKAGES, PER_PERSON,
     PKG_HEADERS, QUICK_FACTS, TIPS, TRUST, UMRAH_FAQS,
@@ -396,6 +397,10 @@ export default function UmrahTaxiServicePage() {
                 />
                 <DataTable caption="Private car, Haramain train, bus and ride apps compared" headers={['', 'Ahsas Cab private car', 'Haramain train', 'Intercity bus', 'Uber or airport taxi']} rows={COMPARE} stickyFirstColumn />
                 <p className="mt-3 text-sm text-slate-500">Train and bus fares change by date and class. Check sar.hhr.sa before you travel.</p>
+                <p className={`mt-4 max-w-3xl ${prose}`}>
+                    Thinking of Uber, Careem or the airport taxi rank instead? See our ride by ride guide,{' '}
+                    <Link href={BLOG_PATHS.taxiVsApps} className={link}>Umrah taxi vs Uber, Careem and airport taxis</Link>.
+                </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-3">
                     <QA q="Is the Haramain train cheaper than a taxi from Jeddah Airport?">
                         For one or two people, often yes. But the train stops at Makkah station in Al Rusayfah, and you still need a car to
@@ -467,6 +472,12 @@ export default function UmrahTaxiServicePage() {
                                 'Pay after each ride, in cash or by card.',
                             ]}
                         />
+                        <p className={`mt-4 ${prose}`}>
+                            For the full checklist and red flags, see{' '}
+                            <Link href={BLOG_PATHS.bookUmrahTaxi} className={link}>how to book an Umrah taxi in Saudi Arabia</Link>. To
+                            plan every ride from landing to flying home, see{' '}
+                            <Link href={BLOG_PATHS.transportPlan} className={link}>your complete Umrah transport plan</Link>.
+                        </p>
                     </div>
                     <div className="space-y-4">
                         <QA q="Can I cancel my booking?">
