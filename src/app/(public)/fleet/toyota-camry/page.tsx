@@ -11,6 +11,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { GOOGLE_RATING } from '@/data/home-content';
+import { BLOG_PATHS } from '@/data/blog-guides';
 import {
     ARABIC, C, CAMRY_FAQS, COMPARE, DRIVER_TIPS, FARE_MAX, FARE_MIN, FARE_TABLE, GROUP_HEADERS, GROUP_SIZES, HOURLY_PLACES, NUMBERS_MATTER,
     PICKUP_POINTS, QUICK_FACTS, RELATED, RELIABLE, RIDE_TIMES, ROUTE_FARES, SAMPLE_MESSAGE, SPECS, SUITS, TRAIN_VS_CAR, TRIP_TABLE, TRIP_TOTAL, TRUST,
@@ -278,6 +279,13 @@ export default function ToyotaCamryPage() {
                         at the lowest fare.
                     </QA>
                 </div>
+                <p className={`mt-6 max-w-3xl ${prose}`}>
+                    Not sure your group fits? See{' '}
+                    <Link href={BLOG_PATHS.camryPeopleBags} className={link}>Toyota Camry for Umrah: how many people and bags fit</Link>, or
+                    compare the two cars in <Link href={BLOG_PATHS.camryOrStaria} className={link}>Camry or Staria for Umrah</Link>.
+                    Travelling as a couple? See <Link href={BLOG_PATHS.umrahForTwo} className={link}>Umrah for two: Camry or Haramain
+                    train</Link>.
+                </p>
             </Section>
 
             {/* Step by step */}
