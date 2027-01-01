@@ -22,6 +22,9 @@ export const BLOG_PATHS = {
     bookUmrahTaxi: '/blog/how-to-book-umrah-taxi-saudi-arabia',
     taxiVsApps: '/blog/umrah-taxi-vs-uber-careem-airport-taxi',
     transportPlan: '/blog/umrah-transport-plan-every-ride',
+    camryPeopleBags: '/blog/toyota-camry-umrah-people-and-bags',
+    camryOrStaria: '/blog/camry-or-staria-for-umrah',
+    umrahForTwo: '/blog/umrah-for-two-camry-or-train',
 } as const;
 
 export const BLOG_AUTHOR = 'Usman';
@@ -32,6 +35,7 @@ const DEC_28 = { iso: '2026-12-28', label: '28 December 2026' };
 const DEC_29 = { iso: '2026-12-29', label: '29 December 2026' };
 const DEC_30 = { iso: '2026-12-30', label: '30 December 2026' };
 const DEC_31 = { iso: '2026-12-31', label: '31 December 2026' };
+const JAN_1 = { iso: '2027-01-01', label: '1 January 2027' };
 
 export interface BlogGuide {
     slug: string;
@@ -52,6 +56,48 @@ export interface BlogGuide {
 const slugOf = (path: string) => path.replace('/blog/', '');
 
 export const BLOG_GUIDES: BlogGuide[] = [
+    {
+        slug: slugOf(BLOG_PATHS.camryPeopleBags),
+        title: 'Toyota Camry for Umrah: How Many People and Bags Really Fit?',
+        excerpt: 'Seats, boot space and a fit planner from our own trips: when a Camry takes your group and bags, and when you need a bigger car.',
+        category: 'Guide',
+        date: JAN_1.iso,
+        dateLabel: JAN_1.label,
+        readTime: '9 min read',
+        image: '/images/real/camry-hotel-entrance-night.webp',
+        imageSize: { width: 1000, height: 1333 },
+        alt: 'Ahsas Cab Toyota Camry waiting at a hotel entrance at night',
+        author: BLOG_AUTHOR,
+        tags: ['Toyota Camry', 'Luggage', 'Umrah Taxi', 'Fleet'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.camryOrStaria),
+        title: 'Camry or Staria for Umrah? How to Choose the Right Car for Your Group',
+        excerpt: 'Seats, bags, comfort and fares side by side, with a simple checklist and how mixing cars by ride can save money.',
+        category: 'Guide',
+        date: JAN_1.iso,
+        dateLabel: JAN_1.label,
+        readTime: '9 min read',
+        image: '/images/real/staria-front.webp',
+        imageSize: { width: 1400, height: 1359 },
+        alt: 'Ahsas Cab Hyundai Staria family van, front view',
+        author: BLOG_AUTHOR,
+        tags: ['Toyota Camry', 'Hyundai Staria', 'Which Car', 'Family Travel'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.umrahForTwo),
+        title: 'Umrah for Two: When a Camry Beats the Train, and When It Does Not',
+        excerpt: 'For a couple, leg by leg: the train fare for two plus station rides against one Camry fare, with four sample trip plans.',
+        category: 'Guide',
+        date: JAN_1.iso,
+        dateLabel: JAN_1.label,
+        readTime: '9 min read',
+        image: '/images/real/camry-makkah.webp',
+        imageSize: { width: 900, height: 1200 },
+        alt: 'Ahsas Cab Toyota Camry on a road in Makkah',
+        author: BLOG_AUTHOR,
+        tags: ['Couples', 'Toyota Camry', 'Haramain Train', 'Umrah Cost'],
+    },
     {
         slug: slugOf(BLOG_PATHS.bookUmrahTaxi),
         title: 'How to Book an Umrah Taxi in Saudi Arabia: Step by Step Guide and What to Check',
