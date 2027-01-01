@@ -68,6 +68,9 @@ export const navigationLinks: NavLink[] = [
             { href: BLOG_PATHS.bookUmrahTaxi, label: 'How to Book an Umrah Taxi' },
             { href: BLOG_PATHS.taxiVsApps, label: 'Umrah Taxi vs Uber and Careem' },
             { href: BLOG_PATHS.transportPlan, label: 'Complete Umrah Transport Plan' },
+            { href: BLOG_PATHS.camryPeopleBags, label: 'Camry for Umrah: People and Bags' },
+            { href: BLOG_PATHS.camryOrStaria, label: 'Camry or Staria for Umrah?' },
+            { href: BLOG_PATHS.umrahForTwo, label: 'Umrah for Two: Camry or Train' },
             { href: '/help', label: 'Travel Problems and Help' },
             { href: '/events', label: 'Ramadan, Eid and Hajj Season' },
         ]
