@@ -11,6 +11,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Card, CheckList, DataTable, Section, SectionHeading, SubHeading } from '@/components/home/sections/ui';
 import { CallButton, CtaBox, FaqList, NumberedList, PageToc, QA, WhatsAppButton, faqPageSchema } from '@/components/services/ContentBlocks';
 import { GOOGLE_RATING } from '@/data/home-content';
+import { BLOG_PATHS } from '@/data/blog-guides';
 import {
     COMMON_TRIPS, COMPARE, DRIVER_TIPS, FARE_MAX, FARE_MIN, FARE_TABLE, FIT_CHECK, GMC_MAK_MAD, QUICK_FACTS, RELATED, ROUTE_FARES, S, SIZE_POINTS,
     SPECS, STARIA_FAQS, SUITS, TRIP_TABLE, TRIP_THREE_LEGS, TRIP_TOTAL, TRUST,
@@ -237,6 +238,12 @@ export default function HyundaiStariaPage() {
                         quieter cabin and a smoother ride. When you book, ask for the Staria by name and we confirm it in writing.
                     </QA>
                 </div>
+                <p className={`mt-6 max-w-3xl ${prose}`}>
+                    Not sure your family fits? See{' '}
+                    <Link href={BLOG_PATHS.stariaPeopleBags} className={link}>Hyundai Staria for Umrah: how many people and bags fit</Link>.
+                    For bigger groups, see <Link href={BLOG_PATHS.stariaOrHiace} className={link}>Staria or Hiace for Umrah</Link>, and for
+                    the two Hyundai vans, <Link href={BLOG_PATHS.stariaOrStarex} className={link}>Staria or H1 Starex for Umrah</Link>.
+                </p>
             </Section>
 
             {/* Common trips */}

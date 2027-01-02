@@ -25,6 +25,9 @@ export const BLOG_PATHS = {
     camryPeopleBags: '/blog/toyota-camry-umrah-people-and-bags',
     camryOrStaria: '/blog/camry-or-staria-for-umrah',
     umrahForTwo: '/blog/umrah-for-two-camry-or-train',
+    stariaPeopleBags: '/blog/hyundai-staria-umrah-people-and-bags',
+    stariaOrHiace: '/blog/staria-or-hiace-for-umrah',
+    stariaOrStarex: '/blog/staria-or-h1-starex-for-umrah',
 } as const;
 
 export const BLOG_AUTHOR = 'Usman';
@@ -36,6 +39,7 @@ const DEC_29 = { iso: '2026-12-29', label: '29 December 2026' };
 const DEC_30 = { iso: '2026-12-30', label: '30 December 2026' };
 const DEC_31 = { iso: '2026-12-31', label: '31 December 2026' };
 const JAN_1 = { iso: '2027-01-01', label: '1 January 2027' };
+const JAN_2 = { iso: '2027-01-02', label: '2 January 2027' };
 
 export interface BlogGuide {
     slug: string;
@@ -56,6 +60,48 @@ export interface BlogGuide {
 const slugOf = (path: string) => path.replace('/blog/', '');
 
 export const BLOG_GUIDES: BlogGuide[] = [
+    {
+        slug: slugOf(BLOG_PATHS.stariaPeopleBags),
+        title: 'Hyundai Staria for Umrah: How Many People and Bags Fit in a Family Van?',
+        excerpt: 'Seats, luggage space, a group planner and Staria fares on every Umrah route, from our own loading experience.',
+        category: 'Guide',
+        date: JAN_2.iso,
+        dateLabel: JAN_2.label,
+        readTime: '9 min read',
+        image: '/images/real/staria-side.webp',
+        imageSize: { width: 1400, height: 841 },
+        alt: 'Hyundai Staria family van for Umrah, side view with sliding doors',
+        author: BLOG_AUTHOR,
+        tags: ['Hyundai Staria', 'Luggage', 'Family Travel', 'Which Car'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.stariaOrHiace),
+        title: 'Staria or Hiace for Umrah? When 7 Seats Are Not Enough',
+        excerpt: 'Where a Staria stops working for a big family: a people and bags table, spare seats, and fares on every route.',
+        category: 'Guide',
+        date: JAN_2.iso,
+        dateLabel: JAN_2.label,
+        readTime: '9 min read',
+        image: '/images/real/hiace-side.webp',
+        imageSize: { width: 1400, height: 885 },
+        alt: 'White Toyota Hiace high roof van, side view',
+        author: BLOG_AUTHOR,
+        tags: ['Hyundai Staria', 'Toyota Hiace', 'Large Families', 'Which Car'],
+    },
+    {
+        slug: slugOf(BLOG_PATHS.stariaOrStarex),
+        title: 'Staria or H1 Starex for Umrah? What Is the Difference and Which to Book',
+        excerpt: 'Two generations of the same Hyundai family van, at the same fare: what changes, what does not, and how to ask for one.',
+        category: 'Guide',
+        date: JAN_2.iso,
+        dateLabel: JAN_2.label,
+        readTime: '8 min read',
+        image: '/images/fleet/starex.png',
+        imageSize: { width: 1024, height: 509 },
+        alt: 'Hyundai H1 Starex family van',
+        author: BLOG_AUTHOR,
+        tags: ['Hyundai Staria', 'Hyundai H1 Starex', 'Which Car', 'Family Travel'],
+    },
     {
         slug: slugOf(BLOG_PATHS.camryPeopleBags),
         title: 'Toyota Camry for Umrah: How Many People and Bags Really Fit?',
